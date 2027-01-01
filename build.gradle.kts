@@ -2,9 +2,9 @@
 // This file is machine-generated from your OpenAPI spec.
 
 plugins {
-    kotlin("jvm") version "2.4.10"
+    kotlin("jvm") version "2.5.0"
     `maven-publish`
-    id("dev.detekt") version "2.0.0-alpha.5"
+    id("dev.detekt") version "2.0.0-alpha.8"
 }
 
 group = "dev.octri.showcase"
@@ -17,14 +17,14 @@ repositories {
 val ktfmt by configurations.creating
 
 dependencies {
-    implementation("com.squareup.okhttp3:okhttp:4.12.0")
-    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.15.2")
-    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.15.2")
-    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.4.10")
+    implementation("com.squareup.okhttp3:okhttp:5.5.1")
+    implementation("com.fasterxml.jackson.module:jackson-module-kotlin:2.23.1")
+    implementation("com.fasterxml.jackson.datatype:jackson-datatype-jsr310:2.23.1")
+    implementation("org.jetbrains.kotlin:kotlin-stdlib:2.5.0")
     ktfmt("com.facebook:ktfmt:0.64")
-    testImplementation("org.jetbrains.kotlin:kotlin-test:2.4.10")
-    testImplementation("org.junit.jupiter:junit-jupiter:5.11.4")
-    testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.11.4")
+    testImplementation("org.jetbrains.kotlin:kotlin-test:2.5.0")
+    testImplementation("org.junit.jupiter:junit-jupiter:6.1.3")
+    testRuntimeOnly("org.junit.platform:junit-platform-launcher:6.1.3")
 }
 
 // Official ktfmt CLI JAR. Java bytecode keeps this formatter portable across
