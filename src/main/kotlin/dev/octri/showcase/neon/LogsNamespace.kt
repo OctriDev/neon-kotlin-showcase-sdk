@@ -14,11 +14,12 @@ import java.time.OffsetDateTime
 
 class LogsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`.
-     * All supplied filters are combined with `AND`: a record is returned only when it matches every filter.
-     * `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the
-     * severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw
-     * LogQL expression. Combining it with…
+     * Returns logs emitted by services running on the specified branch, ordered by timestamp
+     * according to `sort_order`. All supplied filters are combined with `AND`: a record is returned
+     * only when it matches every filter. `minimum_severity` and `severity_text` are independent
+     * filters, so setting both requires a record to clear the severity floor *and* match the exact
+     * severity text. Supply `logql` instead of the structured filters to run a raw LogQL
+     * expression. Combining it with…
      */
     fun query(
         projectId: String,
@@ -37,7 +38,7 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
         bodyContains: String? = null,
         traceId: String? = null,
         logql: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectBranchLogsQueryResponse {
         return dev.octri.showcase.neon.methods.Logs.queryLogs(
             clientConfig,
@@ -57,30 +58,37 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
             bodyContains,
             traceId,
             logql,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the log
-     * field-values endpoint. The set is computed per branch and grows as new fields are observed, so treat it as data
-     * rather than a fixed list: discover a field here, then pass it as `field_name` to the field-values endpoint.
-     * **Note**: This endpoint is currently in Private Beta.
+     * Lists the low-cardinality log fields observed on this branch whose distinct values can be
+     * discovered with the log field-values endpoint. The set is computed per branch and grows as
+     * new fields are observed, so treat it as data rather than a fixed list: discover a field here,
+     * then pass it as `field_name` to the field-values endpoint. **Note**: This endpoint is
+     * currently in Private Beta.
      */
     fun listFields(
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectBranchLogFieldsResponse {
-        return dev.octri.showcase.neon.methods.Logs.listLogsFields(clientConfig, projectId, branchId, options)
+        return dev.octri.showcase.neon.methods.Logs.listLogsFields(
+            clientConfig,
+            projectId,
+            branchId,
+            options,
+        )
     }
 
     /**
-     * Lists the distinct values observed for a low-cardinality log field in the requested time range. Call the log
-     * fields endpoint first to learn which `field_name` values this branch supports; a field that branch has never
-     * emitted is rejected with `unknown_field`. Give the window either as `since` or as an explicit `start_time`;
-     * supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time
-     * range is seven days. **Note**: This endpoint…
+     * Lists the distinct values observed for a low-cardinality log field in the requested time
+     * range. Call the log fields endpoint first to learn which `field_name` values this branch
+     * supports; a field that branch has never emitted is rejected with `unknown_field`. Give the
+     * window either as `since` or as an explicit `start_time`; supplying both is rejected. If
+     * neither is given, the previous six hours are used. The maximum supported time range is seven
+     * days. **Note**: This endpoint…
      */
     fun listFieldValues(
         projectId: String,
@@ -91,7 +99,7 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
         endTime: OffsetDateTime? = null,
         source: ProjectBranchLogSource? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectBranchLogFieldValuesResponse {
         return dev.octri.showcase.neon.methods.Logs.listLogsFieldValues(
             clientConfig,
@@ -103,21 +111,27 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
             endTime,
             source,
             limit,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [LogsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [LogsNamespace], returning the [SdkResponse] envelope around each result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Returns logs emitted by services running on the specified branch, ordered by timestamp according to
-         * `sort_order`. All supplied filters are combined with `AND`: a record is returned only when it matches every
-         * filter. `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to
-         * clear the severity floor *and* match the exact severity text. Supply `logql` instead of the structured
-         * filters to run a raw LogQL expression. Combining it with…
+         * Returns logs emitted by services running on the specified branch, ordered by timestamp
+         * according to `sort_order`. All supplied filters are combined with `AND`: a record is
+         * returned only when it matches every filter. `minimum_severity` and `severity_text` are
+         * independent filters, so setting both requires a record to clear the severity floor *and*
+         * match the exact severity text. Supply `logql` instead of the structured filters to run a
+         * raw LogQL expression. Combining it with…
          */
         fun query(
             projectId: String,
@@ -136,7 +150,7 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
             bodyContains: String? = null,
             traceId: String? = null,
             logql: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectBranchLogsQueryResponse> {
             return dev.octri.showcase.neon.methods.Logs.queryLogsWithRawResponse(
                 clientConfig,
@@ -156,35 +170,37 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
                 bodyContains,
                 traceId,
                 logql,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the
-         * log field-values endpoint. The set is computed per branch and grows as new fields are observed, so treat it
-         * as data rather than a fixed list: discover a field here, then pass it as `field_name` to the field-values
-         * endpoint. **Note**: This endpoint is currently in Private Beta.
+         * Lists the low-cardinality log fields observed on this branch whose distinct values can be
+         * discovered with the log field-values endpoint. The set is computed per branch and grows
+         * as new fields are observed, so treat it as data rather than a fixed list: discover a
+         * field here, then pass it as `field_name` to the field-values endpoint. **Note**: This
+         * endpoint is currently in Private Beta.
          */
         fun listFields(
             projectId: String,
             branchId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectBranchLogFieldsResponse> {
             return dev.octri.showcase.neon.methods.Logs.listLogsFieldsWithRawResponse(
                 clientConfig,
                 projectId,
                 branchId,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the distinct values observed for a low-cardinality log field in the requested time range. Call the log
-         * fields endpoint first to learn which `field_name` values this branch supports; a field that branch has never
-         * emitted is rejected with `unknown_field`. Give the window either as `since` or as an explicit `start_time`;
-         * supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time
-         * range is seven days. **Note**: This endpoint…
+         * Lists the distinct values observed for a low-cardinality log field in the requested time
+         * range. Call the log fields endpoint first to learn which `field_name` values this branch
+         * supports; a field that branch has never emitted is rejected with `unknown_field`. Give
+         * the window either as `since` or as an explicit `start_time`; supplying both is rejected.
+         * If neither is given, the previous six hours are used. The maximum supported time range is
+         * seven days. **Note**: This endpoint…
          */
         fun listFieldValues(
             projectId: String,
@@ -195,7 +211,7 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
             endTime: OffsetDateTime? = null,
             source: ProjectBranchLogSource? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ProjectBranchLogFieldValuesResponse> {
             return dev.octri.showcase.neon.methods.Logs.listLogsFieldValuesWithRawResponse(
                 clientConfig,
@@ -207,9 +223,8 @@ class LogsNamespace(private val clientConfig: ClientConfig) {
                 endTime,
                 source,
                 limit,
-                options
+                options,
             )
         }
-
     }
 }

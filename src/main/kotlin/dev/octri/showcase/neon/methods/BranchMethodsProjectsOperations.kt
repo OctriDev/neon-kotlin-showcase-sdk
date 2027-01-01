@@ -33,22 +33,22 @@ import java.time.OffsetDateTime
 
 internal object BranchMethodsCreateBranchOperation {
     /**
-     * Creates a branch in the specified project. No request body is required, but you can specify one to create a
-     * compute endpoint or select a non-default parent branch. By default, the branch is created from the project's
-     * default branch with no compute endpoint, and the branch name is auto-generated. To access the branch, add a
-     * `read_write` endpoint. Each branch supports one read-write endpoint and multiple read-only endpoints. For related
-     * information, see Manage branches.
+     * Creates a branch in the specified project. No request body is required, but you can specify
+     * one to create a compute endpoint or select a non-default parent branch. By default, the
+     * branch is created from the project's default branch with no compute endpoint, and the branch
+     * name is auto-generated. To access the branch, add a `read_write` endpoint. Each branch
+     * supports one read-write endpoint and multiple read-only endpoints. For related information,
+     * see Manage branches.
      *
      * @param projectId The Neon project ID
-     * @param endpoints Compute endpoints to create together with the branch. If
-     *   omitted, the branch is created without any compute endpoint. Endpoints can be
-     *   added to the branch separately after creation.
-     * @param branch Optional configuration for the new branch, for example `name`,
-     *   `parent_id` (fork from a branch), `parent_lsn` or `parent_timestamp`
-     *   (point-in-time branching), and `protected`.
-     * @param annotationValue A free-form map of string key-value pairs for attaching
-     *   metadata to a resource (for example, a git commit reference). Maximum 50
-     *   entries.
+     * @param endpoints Compute endpoints to create together with the branch. If omitted, the branch
+     *   is created without any compute endpoint. Endpoints can be added to the branch separately
+     *   after creation.
+     * @param branch Optional configuration for the new branch, for example `name`, `parent_id`
+     *   (fork from a branch), `parent_lsn` or `parent_timestamp` (point-in-time branching), and
+     *   `protected`.
+     * @param annotationValue A free-form map of string key-value pairs for attaching metadata to a
+     *   resource (for example, a git commit reference). Maximum 50 entries.
      */
     fun createBranch(
         clientConfig: ClientConfig,
@@ -56,19 +56,30 @@ internal object BranchMethodsCreateBranchOperation {
         endpoints: List<BranchCreateRequestEndpointOptions>? = null,
         branch: BranchMethods.CreateBranchBranch? = null,
         annotationValue: AnnotationValueData? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBranchResponse {
-        return createBranchWithRawResponse(clientConfig, projectId, endpoints, branch, annotationValue, options).data
+        return createBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                endpoints,
+                branch,
+                annotationValue,
+                options,
+            )
+            .data
     }
 
-    /** [createBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun createBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         endpoints: List<BranchCreateRequestEndpointOptions>? = null,
         branch: BranchMethods.CreateBranchBranch? = null,
         annotationValue: AnnotationValueData? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateBranchResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -78,14 +89,15 @@ internal object BranchMethodsCreateBranchOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "endpoints" to SdkClient.omitIfNull(endpoints),
-                    "branch" to SdkClient.omitIfNull(branch),
-                    "annotation_value" to SdkClient.omitIfNull(annotationValue)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "endpoints" to SdkClient.omitIfNull(endpoints),
+                        "branch" to SdkClient.omitIfNull(branch),
+                        "annotation_value" to SdkClient.omitIfNull(annotationValue),
+                    ),
                 operationId = "createBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -93,25 +105,25 @@ internal object BranchMethodsCreateBranchOperation {
 
 internal object BranchMethodsListBranchOperation {
     /**
-     * Retrieves a list of branches for the specified project. Each Neon project has a root branch named `main`. A
-     * `branch_id` value has a `br-` prefix. A project may contain child branches that were branched from `main` or from
-     * another branch. A parent branch is identified by the `parent_id` value, which is the `id` of the parent branch.
-     * For related information, see Manage branches.
+     * Retrieves a list of branches for the specified project. Each Neon project has a root branch
+     * named `main`. A `branch_id` value has a `br-` prefix. A project may contain child branches
+     * that were branched from `main` or from another branch. A parent branch is identified by the
+     * `parent_id` value, which is the `id` of the parent branch. For related information, see
+     * Manage branches.
      *
      * @param projectId The Neon project ID
-     * @param search Search by branch `name` or `id`. You can specify partial `name`
-     *   or `id` values to filter results.
-     * @param sortBy Sort the branches by sort_field. If not provided, branches will
-     *   be sorted by updated_at descending order
-     * @param cursor A cursor to use in pagination. A cursor defines your place in
-     *   the data list. Include `response.pagination.next` in subsequent API calls to
-     *   fetch next page of the list.
+     * @param search Search by branch `name` or `id`. You can specify partial `name` or `id` values
+     *   to filter results.
+     * @param sortBy Sort the branches by sort_field. If not provided, branches will be sorted by
+     *   updated_at descending order
+     * @param cursor A cursor to use in pagination. A cursor defines your place in the data list.
+     *   Include `response.pagination.next` in subsequent API calls to fetch next page of the list.
      * @param sortOrder Defines the sorting order of entities.
      * @param limit The maximum number of records to be returned in the response
-     * @param includeDeleted If true, return recoverable deleted branches too
-     *   (soft-deleted within the recovery window). If false or not provided, return
-     *   only active (non-deleted) branches. This parameter is part of the Branch
-     *   Recovery feature, which is in preview and not available to all users.
+     * @param includeDeleted If true, return recoverable deleted branches too (soft-deleted within
+     *   the recovery window). If false or not provided, return only active (non-deleted) branches.
+     *   This parameter is part of the Branch Recovery feature, which is in preview and not
+     *   available to all users.
      */
     fun listBranch(
         clientConfig: ClientConfig,
@@ -122,22 +134,26 @@ internal object BranchMethodsListBranchOperation {
         sortOrder: ListBranchSortOrder? = null,
         limit: Long? = null,
         includeDeleted: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBranchResponse {
         return listBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            search,
-            sortBy,
-            cursor,
-            sortOrder,
-            limit,
-            includeDeleted,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                search,
+                sortBy,
+                cursor,
+                sortOrder,
+                limit,
+                includeDeleted,
+                options,
+            )
+            .data
     }
 
-    /** [listBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -147,7 +163,7 @@ internal object BranchMethodsListBranchOperation {
         sortOrder: ListBranchSortOrder? = null,
         limit: Long? = null,
         includeDeleted: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListBranchResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -161,17 +177,18 @@ internal object BranchMethodsListBranchOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches",
                 config = clientConfig,
-                query = mapOf(
-                    "search" to SdkClient.queryValue(search),
-                    "sort_by" to SdkClient.queryValue(sortBy),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "sort_order" to SdkClient.queryValue(sortOrder),
-                    "limit" to SdkClient.queryValue(limit),
-                    "include_deleted" to SdkClient.queryValue(includeDeleted)
-                ),
+                query =
+                    mapOf(
+                        "search" to SdkClient.queryValue(search),
+                        "sort_by" to SdkClient.queryValue(sortBy),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "sort_order" to SdkClient.queryValue(sortOrder),
+                        "limit" to SdkClient.queryValue(limit),
+                        "include_deleted" to SdkClient.queryValue(includeDeleted),
+                    ),
                 operationId = "listBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -179,16 +196,18 @@ internal object BranchMethodsListBranchOperation {
 
 internal object BranchMethodsCreateBranchAnonymizedOperation {
     /**
-     * Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply `branch_create` to
-     * configure the branch and optionally provide `masking_rules` or set `start_anonymization` to true to apply masking
-     * rules and start anonymization during creation. This endpoint is in beta; the response includes the created
-     * branch, operations, and any endpoints specified in the request.
+     * Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply
+     * `branch_create` to configure the branch and optionally provide `masking_rules` or set
+     * `start_anonymization` to true to apply masking rules and start anonymization during creation.
+     * This endpoint is in beta; the response includes the created branch, operations, and any
+     * endpoints specified in the request.
      *
-     * Creates a new branch with anonymized data using PostgreSQL Anonymizer for static masking. This allows developers
-     * to work with masked production data. Optionally, provide `masking_rules` to set initial masking rules for the
-     * branch and `start_anonymization` to automatically start anonymization after creation. This combines functionality
-     * of updating masking rules and starting anonymization into the branch creation request. **Note**: This endpoint is
-     * currently in Beta.
+     * Creates a new branch with anonymized data using PostgreSQL Anonymizer for static masking.
+     * This allows developers to work with masked production data. Optionally, provide
+     * `masking_rules` to set initial masking rules for the branch and `start_anonymization` to
+     * automatically start anonymization after creation. This combines functionality of updating
+     * masking rules and starting anonymization into the branch creation request. **Note**: This
+     * endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      */
@@ -196,17 +215,20 @@ internal object BranchMethodsCreateBranchAnonymizedOperation {
         clientConfig: ClientConfig,
         projectId: String,
         body: BranchAnonymizedCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBranchResponse {
         return createBranchAnonymizedWithRawResponse(clientConfig, projectId, body, options).data
     }
 
-    /** [createBranchAnonymized], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBranchAnonymized], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun createBranchAnonymizedWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         body: BranchAnonymizedCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateBranchResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -219,7 +241,7 @@ internal object BranchMethodsCreateBranchAnonymizedOperation {
                 body = body,
                 operationId = "createBranchAnonymized",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -227,8 +249,8 @@ internal object BranchMethodsCreateBranchAnonymizedOperation {
 
 internal object BranchMethodsCountBranchOperation {
     /**
-     * Retrieves the total number of branches in the specified project. Supports an optional `search` parameter to count
-     * branches matching a name filter.
+     * Retrieves the total number of branches in the specified project. Supports an optional
+     * `search` parameter to count branches matching a name filter.
      *
      * @param projectId The Neon project ID
      * @param search Count branches matching the `name` in search query
@@ -237,17 +259,20 @@ internal object BranchMethodsCountBranchOperation {
         clientConfig: ClientConfig,
         projectId: String,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchesCountResponse {
         return countBranchWithRawResponse(clientConfig, projectId, search, options).data
     }
 
-    /** [countBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [countBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun countBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchesCountResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -260,7 +285,7 @@ internal object BranchMethodsCountBranchOperation {
                 query = mapOf("search" to SdkClient.queryValue(search)),
                 operationId = "countBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -268,10 +293,10 @@ internal object BranchMethodsCountBranchOperation {
 
 internal object BranchMethodsGetBranchOperation {
     /**
-     * Retrieves information about the specified branch. A `branch_id` value has a `br-` prefix. Each Neon project is
-     * initially created with a root and default branch named `main`. A project can contain one or more branches. A
-     * parent branch is identified by a `parent_id` value, which is the `id` of the parent branch. For related
-     * information, see Manage branches.
+     * Retrieves information about the specified branch. A `branch_id` value has a `br-` prefix.
+     * Each Neon project is initially created with a root and default branch named `main`. A project
+     * can contain one or more branches. A parent branch is identified by a `parent_id` value, which
+     * is the `id` of the parent branch. For related information, see Manage branches.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -280,17 +305,20 @@ internal object BranchMethodsGetBranchOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetBranchResponse {
         return getBranchWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetBranchResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -304,7 +332,7 @@ internal object BranchMethodsGetBranchOperation {
                 config = clientConfig,
                 operationId = "getBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -312,10 +340,11 @@ internal object BranchMethodsGetBranchOperation {
 
 internal object BranchMethodsDeleteBranchOperation {
     /**
-     * Deletes the specified branch from a project and places all compute endpoints into an idle state, breaking
-     * existing client connections. The deletion completes after all operations finish. You cannot delete a project's
-     * root or default branch, or a branch that has a child branch. A project must have at least one branch. For related
-     * information, see Manage branches.
+     * Deletes the specified branch from a project and places all compute endpoints into an idle
+     * state, breaking existing client connections. The deletion completes after all operations
+     * finish. You cannot delete a project's root or default branch, or a branch that has a child
+     * branch. A project must have at least one branch. For related information, see Manage
+     * branches.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -324,17 +353,20 @@ internal object BranchMethodsDeleteBranchOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations {
         return deleteBranchWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [deleteBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun deleteBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -348,7 +380,7 @@ internal object BranchMethodsDeleteBranchOperation {
                 config = clientConfig,
                 operationId = "deleteBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -360,26 +392,29 @@ internal object BranchMethodsUpdateBranchOperation {
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
-     * @param branch Branch attributes to update. Supply only the fields you want to
-     *   change, for example `name` or `protected`.
+     * @param branch Branch attributes to update. Supply only the fields you want to change, for
+     *   example `name` or `protected`.
      */
     fun updateBranch(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         branch: BranchMethods.BranchUpdateRequestBranch,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations {
         return updateBranchWithRawResponse(clientConfig, projectId, branchId, branch, options).data
     }
 
-    /** [updateBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun updateBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         branch: BranchMethods.BranchUpdateRequestBranch,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -394,7 +429,7 @@ internal object BranchMethodsUpdateBranchOperation {
                 body = SdkClient.bodyMap("branch" to branch),
                 operationId = "updateBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -402,26 +437,23 @@ internal object BranchMethodsUpdateBranchOperation {
 
 internal object BranchMethodsRestoreBranchOperation {
     /**
-     * Restores a branch to an earlier state in its own or another branch's history by specifying an LSN or timestamp.
-     * Creates a new branch from the historical state.
+     * Restores a branch to an earlier state in its own or another branch's history by specifying an
+     * LSN or timestamp. Creates a new branch from the historical state.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
-     * @param sourceBranchId The `branch_id` of the restore source branch. If
-     *   `source_timestamp` and `source_lsn` are omitted, the branch will be restored
-     *   to head. If `source_branch_id` is equal to the branch's id, `source_timestamp`
-     *   or `source_lsn` is required.
-     * @param sourceLsn A Postgres LSN (for example, `0/1A2B3C4`) on the source
-     *   branch to restore from. Mutually exclusive with `source_timestamp`. Omit both
-     *   to restore to head.
-     * @param sourceTimestamp A point in time on the source branch to restore from,
-     *   in RFC 3339 format. When omitted alongside `source_lsn`, the branch is
-     *   restored to the latest available state of the source branch.
-     * @param preserveUnderName Name under which to save the current branch state
-     *   before restoring. Required when the branch has children or when
-     *   `source_branch_id` equals the branch being restored; in those cases all
-     *   existing child branches are moved to the newly created branch. If omitted and
-     *   not required, the previous state is not preserved.
+     * @param sourceBranchId The `branch_id` of the restore source branch. If `source_timestamp` and
+     *   `source_lsn` are omitted, the branch will be restored to head. If `source_branch_id` is
+     *   equal to the branch's id, `source_timestamp` or `source_lsn` is required.
+     * @param sourceLsn A Postgres LSN (for example, `0/1A2B3C4`) on the source branch to restore
+     *   from. Mutually exclusive with `source_timestamp`. Omit both to restore to head.
+     * @param sourceTimestamp A point in time on the source branch to restore from, in RFC 3339
+     *   format. When omitted alongside `source_lsn`, the branch is restored to the latest available
+     *   state of the source branch.
+     * @param preserveUnderName Name under which to save the current branch state before restoring.
+     *   Required when the branch has children or when `source_branch_id` equals the branch being
+     *   restored; in those cases all existing child branches are moved to the newly created branch.
+     *   If omitted and not required, the previous state is not preserved.
      */
     fun restoreBranch(
         clientConfig: ClientConfig,
@@ -431,21 +463,25 @@ internal object BranchMethodsRestoreBranchOperation {
         sourceLsn: String? = null,
         sourceTimestamp: OffsetDateTime? = null,
         preserveUnderName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations {
         return restoreBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            sourceBranchId,
-            sourceLsn,
-            sourceTimestamp,
-            preserveUnderName,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                sourceBranchId,
+                sourceLsn,
+                sourceTimestamp,
+                preserveUnderName,
+                options,
+            )
+            .data
     }
 
-    /** [restoreBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [restoreBranch], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun restoreBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -454,7 +490,7 @@ internal object BranchMethodsRestoreBranchOperation {
         sourceLsn: String? = null,
         sourceTimestamp: OffsetDateTime? = null,
         preserveUnderName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -472,15 +508,16 @@ internal object BranchMethodsRestoreBranchOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/restore",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "source_branch_id" to sourceBranchId,
-                    "source_lsn" to SdkClient.omitIfNull(sourceLsn),
-                    "source_timestamp" to SdkClient.omitIfNull(sourceTimestamp),
-                    "preserve_under_name" to
-                            SdkClient.omitIfNull(preserveUnderName)),
+                body =
+                    SdkClient.bodyMap(
+                        "source_branch_id" to sourceBranchId,
+                        "source_lsn" to SdkClient.omitIfNull(sourceLsn),
+                        "source_timestamp" to SdkClient.omitIfNull(sourceTimestamp),
+                        "preserve_under_name" to SdkClient.omitIfNull(preserveUnderName),
+                    ),
                 operationId = "restoreBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -488,16 +525,16 @@ internal object BranchMethodsRestoreBranchOperation {
 
 internal object BranchMethodsGetBranchSchemaOperation {
     /**
-     * Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in time; omit both to
-     * read from the database's head.
+     * Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in
+     * time; omit both to read from the database's head.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
      * @param dbName Name of the database for which the schema is retrieved
      * @param lsn The Log Sequence Number (LSN) for which the schema is retrieved
      * @param timestamp The point in time for which the schema is retrieved
-     * @param format The format of the schema to retrieve. Possible values: - `sql`
-     *   (default) - `json`
+     * @param format The format of the schema to retrieve. Possible values: - `sql` (default) -
+     *   `json`
      */
     fun getBranchSchema(
         clientConfig: ClientConfig,
@@ -507,21 +544,25 @@ internal object BranchMethodsGetBranchSchemaOperation {
         lsn: String? = null,
         timestamp: OffsetDateTime? = null,
         format: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchSchemaResponse {
         return getBranchSchemaWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            dbName,
-            lsn,
-            timestamp,
-            format,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                dbName,
+                lsn,
+                timestamp,
+                format,
+                options,
+            )
+            .data
     }
 
-    /** [getBranchSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBranchSchema], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getBranchSchemaWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -530,7 +571,7 @@ internal object BranchMethodsGetBranchSchemaOperation {
         lsn: String? = null,
         timestamp: OffsetDateTime? = null,
         format: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchSchemaResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -546,15 +587,16 @@ internal object BranchMethodsGetBranchSchemaOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/schema",
                 config = clientConfig,
-                query = mapOf(
-                    "db_name" to SdkClient.queryValue(dbName),
-                    "lsn" to SdkClient.queryValue(lsn),
-                    "timestamp" to
-                            SdkClient.queryValue(timestamp, format = "date-time"),
-                            "format" to SdkClient.queryValue(format)),
+                query =
+                    mapOf(
+                        "db_name" to SdkClient.queryValue(dbName),
+                        "lsn" to SdkClient.queryValue(lsn),
+                        "timestamp" to SdkClient.queryValue(timestamp, format = "date-time"),
+                        "format" to SdkClient.queryValue(format),
+                    ),
                 operationId = "getBranchSchema",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -583,23 +625,27 @@ internal object BranchMethodsCompareBranchSchemaOperation {
         timestamp: OffsetDateTime? = null,
         baseLsn: String? = null,
         baseTimestamp: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchSchemaCompareResponse {
         return compareBranchSchemaWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            dbName,
-            baseBranchId,
-            lsn,
-            timestamp,
-            baseLsn,
-            baseTimestamp,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                dbName,
+                baseBranchId,
+                lsn,
+                timestamp,
+                baseLsn,
+                baseTimestamp,
+                options,
+            )
+            .data
     }
 
-    /** [compareBranchSchema], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [compareBranchSchema], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun compareBranchSchemaWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -610,7 +656,7 @@ internal object BranchMethodsCompareBranchSchemaOperation {
         timestamp: OffsetDateTime? = null,
         baseLsn: String? = null,
         baseTimestamp: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchSchemaCompareResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -635,18 +681,19 @@ internal object BranchMethodsCompareBranchSchemaOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}" +
                     "/compare_schema",
                 config = clientConfig,
-                query = mapOf(
-                    "db_name" to SdkClient.queryValue(dbName),
-                    "base_branch_id" to SdkClient.queryValue(baseBranchId),
-                    "lsn" to SdkClient.queryValue(lsn),
-                    "timestamp" to
-                            SdkClient.queryValue(timestamp, format = "date-time"),
-                            "base_lsn" to SdkClient.queryValue(baseLsn),
-                            "base_timestamp" to
-                            SdkClient.queryValue(baseTimestamp, format = "date-time")),
+                query =
+                    mapOf(
+                        "db_name" to SdkClient.queryValue(dbName),
+                        "base_branch_id" to SdkClient.queryValue(baseBranchId),
+                        "lsn" to SdkClient.queryValue(lsn),
+                        "timestamp" to SdkClient.queryValue(timestamp, format = "date-time"),
+                        "base_lsn" to SdkClient.queryValue(baseLsn),
+                        "base_timestamp" to
+                            SdkClient.queryValue(baseTimestamp, format = "date-time"),
+                    ),
                 operationId = "compareBranchSchema",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -654,8 +701,9 @@ internal object BranchMethodsCompareBranchSchemaOperation {
 
 internal object BranchMethodsGetMaskingRulesOperation {
     /**
-     * Retrieves the masking rules for the specified anonymized branch. Masking rules define how sensitive data should
-     * be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is currently in Beta.
+     * Retrieves the masking rules for the specified anonymized branch. Masking rules define how
+     * sensitive data should be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is
+     * currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -664,17 +712,20 @@ internal object BranchMethodsGetMaskingRulesOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MaskingRulesResponse {
         return getMaskingRulesWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getMaskingRules], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getMaskingRules], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getMaskingRulesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MaskingRulesResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -689,7 +740,7 @@ internal object BranchMethodsGetMaskingRulesOperation {
                 config = clientConfig,
                 operationId = "getMaskingRules",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -697,31 +748,42 @@ internal object BranchMethodsGetMaskingRulesOperation {
 
 internal object BranchMethodsUpdateMaskingRulesOperation {
     /**
-     * Updates the masking rules for the specified anonymized branch. Masking rules define how sensitive data should be
-     * anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is currently in Beta.
+     * Updates the masking rules for the specified anonymized branch. Masking rules define how
+     * sensitive data should be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is
+     * currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
-     * @param maskingRules List of masking rules to apply to the branch. This will
-     *   replace all existing masking rules for the branch.
+     * @param maskingRules List of masking rules to apply to the branch. This will replace all
+     *   existing masking rules for the branch.
      */
     fun updateMaskingRules(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         maskingRules: List<MaskingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MaskingRulesResponse {
-        return updateMaskingRulesWithRawResponse(clientConfig, projectId, branchId, maskingRules, options).data
+        return updateMaskingRulesWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                maskingRules,
+                options,
+            )
+            .data
     }
 
-    /** [updateMaskingRules], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateMaskingRules], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun updateMaskingRulesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         maskingRules: List<MaskingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MaskingRulesResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -737,7 +799,7 @@ internal object BranchMethodsUpdateMaskingRulesOperation {
                 body = SdkClient.bodyMap("masking_rules" to maskingRules),
                 operationId = "updateMaskingRules",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -745,9 +807,10 @@ internal object BranchMethodsUpdateMaskingRulesOperation {
 
 internal object BranchMethodsGetAnonymizedBranchStatusOperation {
     /**
-     * Retrieves the current status of an anonymized branch, including its state and progress information. This endpoint
-     * allows you to monitor the anonymization process from initialization through completion. Only anonymized branches
-     * will have status information available. **Note**: This endpoint is currently in Beta.
+     * Retrieves the current status of an anonymized branch, including its state and progress
+     * information. This endpoint allows you to monitor the anonymization process from
+     * initialization through completion. Only anonymized branches will have status information
+     * available. **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -756,19 +819,21 @@ internal object BranchMethodsGetAnonymizedBranchStatusOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AnonymizedBranchStatusResponse {
-        return getAnonymizedBranchStatusWithRawResponse(clientConfig, projectId, branchId, options).data
+        return getAnonymizedBranchStatusWithRawResponse(clientConfig, projectId, branchId, options)
+            .data
     }
 
     /**
-     * [getAnonymizedBranchStatus], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getAnonymizedBranchStatus], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun getAnonymizedBranchStatusWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AnonymizedBranchStatusResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -783,7 +848,7 @@ internal object BranchMethodsGetAnonymizedBranchStatusOperation {
                 config = clientConfig,
                 operationId = "getAnonymizedBranchStatus",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -791,9 +856,10 @@ internal object BranchMethodsGetAnonymizedBranchStatusOperation {
 
 internal object BranchMethodsStartAnonymizationOperation {
     /**
-     * Starts the anonymization process for an anonymized branch that is in the initialized, error, or anonymized state.
-     * This will apply all defined masking rules to anonymize sensitive data in the branch databases. The branch must be
-     * an anonymized branch to start anonymization. **Note**: This endpoint is currently in Beta.
+     * Starts the anonymization process for an anonymized branch that is in the initialized, error,
+     * or anonymized state. This will apply all defined masking rules to anonymize sensitive data in
+     * the branch databases. The branch must be an anonymized branch to start anonymization.
+     * **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -802,17 +868,20 @@ internal object BranchMethodsStartAnonymizationOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AnonymizedBranchStatusResponse {
         return startAnonymizationWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [startAnonymization], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [startAnonymization], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun startAnonymizationWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AnonymizedBranchStatusResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -826,7 +895,7 @@ internal object BranchMethodsStartAnonymizationOperation {
                 config = clientConfig,
                 operationId = "startAnonymization",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -834,8 +903,9 @@ internal object BranchMethodsStartAnonymizationOperation {
 
 internal object BranchMethodsSetBranchDefaultOperation {
     /**
-     * Sets the specified branch as the project's default branch. The default designation is automatically removed from
-     * the previous default branch. For more information, see Manage branches.
+     * Sets the specified branch as the project's default branch. The default designation is
+     * automatically removed from the previous default branch. For more information, see Manage
+     * branches.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -844,17 +914,20 @@ internal object BranchMethodsSetBranchDefaultOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations {
         return setBranchDefaultWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [setBranchDefault], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [setBranchDefault], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun setBranchDefaultWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -869,7 +942,7 @@ internal object BranchMethodsSetBranchDefaultOperation {
                 config = clientConfig,
                 operationId = "setBranchDefault",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -877,39 +950,50 @@ internal object BranchMethodsSetBranchDefaultOperation {
 
 internal object BranchMethodsFinalizeRestoreBranchOperation {
     /**
-     * Finalizes a branch restore from a snapshot, making the restored branch function as the original branch it
-     * replaced. Use this operation only for branches created with `restoreSnapshot` and `finalize_restore` set to
-     * `false`; you can optionally provide a replacement name with `name`. The operation reassigns computes to the
-     * restored branch, restarting them, and renames both branches.
+     * Finalizes a branch restore from a snapshot, making the restored branch function as the
+     * original branch it replaced. Use this operation only for branches created with
+     * `restoreSnapshot` and `finalize_restore` set to `false`; you can optionally provide a
+     * replacement name with `name`. The operation reassigns computes to the restored branch,
+     * restarting them, and renames both branches.
      *
-     * Finalize the restore operation for a branch created from a snapshot. This operation updates the branch so it
-     * functions as the original branch it replaced. This includes: - Reassigning any computes from the original branch
-     * to the restored branch (this will restart the computes) - Renaming the restored branch to the original branch's
-     * name - Renaming the original branch so it no longer uses the original name This operation only applies to
+     * Finalize the restore operation for a branch created from a snapshot. This operation updates
+     * the branch so it functions as the original branch it replaced. This includes: - Reassigning
+     * any computes from the original branch to the restored branch (this will restart the
+     * computes) - Renaming the restored branch to the original branch's name - Renaming the
+     * original branch so it no longer uses the original name This operation only applies to
      * branches created using the…
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
-     * @param name Name for the replaced branch. If omitted, a unique name is
-     *   generated.
+     * @param name Name for the replaced branch. If omitted, a unique name is generated.
      */
     fun finalizeRestoreBranch(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OperationsResponse {
-        return finalizeRestoreBranchWithRawResponse(clientConfig, projectId, branchId, name, options).data
+        return finalizeRestoreBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [finalizeRestoreBranch], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [finalizeRestoreBranch], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun finalizeRestoreBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OperationsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -925,7 +1009,7 @@ internal object BranchMethodsFinalizeRestoreBranchOperation {
                 body = SdkClient.bodyMap("name" to SdkClient.omitIfNull(name)),
                 operationId = "finalizeRestoreBranch",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -933,8 +1017,9 @@ internal object BranchMethodsFinalizeRestoreBranchOperation {
 
 internal object BranchMethodsListBranchEndpointsOperation {
     /**
-     * Retrieves a list of compute endpoints for the specified branch. Neon permits only one read-write compute endpoint
-     * per branch. A branch can have multiple read-only compute endpoints.
+     * Retrieves a list of compute endpoints for the specified branch. Neon permits only one
+     * read-write compute endpoint per branch. A branch can have multiple read-only compute
+     * endpoints.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -943,17 +1028,20 @@ internal object BranchMethodsListBranchEndpointsOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EndpointsResponse {
         return listBranchEndpointsWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listBranchEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBranchEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun listBranchEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EndpointsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -967,7 +1055,7 @@ internal object BranchMethodsListBranchEndpointsOperation {
                 config = clientConfig,
                 operationId = "listBranchEndpoints",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -975,8 +1063,8 @@ internal object BranchMethodsListBranchEndpointsOperation {
 
 internal object BranchMethodsListBranchDatabasesOperation {
     /**
-     * Retrieves a list of databases for the specified branch. A branch can have multiple databases. For related
-     * information, see Manage databases.
+     * Retrieves a list of databases for the specified branch. A branch can have multiple databases.
+     * For related information, see Manage databases.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -985,17 +1073,20 @@ internal object BranchMethodsListBranchDatabasesOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabasesResponse {
         return listBranchDatabasesWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listBranchDatabases], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBranchDatabases], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun listBranchDatabasesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabasesResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1009,7 +1100,7 @@ internal object BranchMethodsListBranchDatabasesOperation {
                 config = clientConfig,
                 operationId = "listBranchDatabases",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1017,8 +1108,8 @@ internal object BranchMethodsListBranchDatabasesOperation {
 
 internal object BranchMethodsCreateBranchDatabaseOperation {
     /**
-     * Creates a database in the specified branch. A branch can have multiple databases. For related information, see
-     * Manage databases.
+     * Creates a database in the specified branch. A branch can have multiple databases. For related
+     * information, see Manage databases.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -1029,18 +1120,28 @@ internal object BranchMethodsCreateBranchDatabaseOperation {
         projectId: String,
         branchId: String,
         database: BranchMethods.DatabaseCreateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseOperations {
-        return createBranchDatabaseWithRawResponse(clientConfig, projectId, branchId, database, options).data
+        return createBranchDatabaseWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                database,
+                options,
+            )
+            .data
     }
 
-    /** [createBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun createBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         database: BranchMethods.DatabaseCreateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1055,7 +1156,7 @@ internal object BranchMethodsCreateBranchDatabaseOperation {
                 body = SdkClient.bodyMap("database" to database),
                 operationId = "createBranchDatabase",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1063,7 +1164,8 @@ internal object BranchMethodsCreateBranchDatabaseOperation {
 
 internal object BranchMethodsGetBranchDatabaseOperation {
     /**
-     * Retrieves information about the specified database. For related information, see Manage databases.
+     * Retrieves information about the specified database. For related information, see Manage
+     * databases.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -1074,18 +1176,28 @@ internal object BranchMethodsGetBranchDatabaseOperation {
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseResponse {
-        return getBranchDatabaseWithRawResponse(clientConfig, projectId, branchId, databaseName, options).data
+        return getBranchDatabaseWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                options,
+            )
+            .data
     }
 
-    /** [getBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun getBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1100,7 +1212,7 @@ internal object BranchMethodsGetBranchDatabaseOperation {
                 config = clientConfig,
                 operationId = "getBranchDatabase",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1121,26 +1233,30 @@ internal object BranchMethodsUpdateBranchDatabaseOperation {
         branchId: String,
         databaseName: String,
         database: BranchMethods.DatabaseUpdateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseOperations {
         return updateBranchDatabaseWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            databaseName,
-            database,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                database,
+                options,
+            )
+            .data
     }
 
-    /** [updateBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun updateBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         databaseName: String,
         database: BranchMethods.DatabaseUpdateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1156,7 +1272,7 @@ internal object BranchMethodsUpdateBranchDatabaseOperation {
                 body = SdkClient.bodyMap("database" to database),
                 operationId = "updateBranchDatabase",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

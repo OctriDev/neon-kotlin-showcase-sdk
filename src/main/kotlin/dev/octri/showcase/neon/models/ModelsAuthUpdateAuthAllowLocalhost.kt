@@ -7,8 +7,6 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class UpdateNeonAuthAllowLocalhostRequest(
-    /**
-     * Whether to allow localhost connections
-     */
+    /** Whether to allow localhost connections */
     @JsonProperty("allow_localhost") val allowLocalhost: Boolean
 ) : SdkResource()

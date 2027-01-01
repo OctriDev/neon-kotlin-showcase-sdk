@@ -8,20 +8,12 @@ import dev.octri.showcase.neon.SdkResource
 import java.time.OffsetDateTime
 
 data class ProjectTransferRequestResponse(
-    /**
-     * The unique identifier for the transfer request
-     */
+    /** The unique identifier for the transfer request */
     val id: String,
-    /**
-     * The ID of the project that is being transferred
-     */
+    /** The ID of the project that is being transferred */
     @JsonProperty("project_id") val projectId: String,
-    /**
-     * The timestamp when the transfer request was created
-     */
+    /** The timestamp when the transfer request was created */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * The timestamp when the transfer request will expire
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime
+    /** The timestamp when the transfer request will expire */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime,
 ) : SdkResource()

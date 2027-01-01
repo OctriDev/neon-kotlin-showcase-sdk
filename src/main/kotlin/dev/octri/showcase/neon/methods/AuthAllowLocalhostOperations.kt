@@ -13,8 +13,9 @@ import dev.octri.showcase.neon.models.NeonAuthAllowLocalhostResponse
 
 internal object AuthGetAuthAllowLocalhostOperation {
     /**
-     * Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When enabled,
-     * authentication flows work from `localhost` without adding it to the redirect URI whitelist.
+     * Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When
+     * enabled, authentication flows work from `localhost` without adding it to the redirect URI
+     * whitelist.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -23,17 +24,20 @@ internal object AuthGetAuthAllowLocalhostOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthAllowLocalhostResponse {
         return getAuthAllowLocalhostWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getAuthAllowLocalhost], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuthAllowLocalhost], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun getAuthAllowLocalhostWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthAllowLocalhostResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -48,7 +52,7 @@ internal object AuthGetAuthAllowLocalhostOperation {
                 config = clientConfig,
                 operationId = "getAuthAllowLocalhost",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -56,8 +60,9 @@ internal object AuthGetAuthAllowLocalhostOperation {
 
 internal object AuthUpdateAuthAllowLocalhostOperation {
     /**
-     * Updates the localhost allow setting for the specified branch's Neon Auth integration. When enabled,
-     * authentication flows work from `localhost` without adding it to the redirect URI whitelist.
+     * Updates the localhost allow setting for the specified branch's Neon Auth integration. When
+     * enabled, authentication flows work from `localhost` without adding it to the redirect URI
+     * whitelist.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -68,20 +73,28 @@ internal object AuthUpdateAuthAllowLocalhostOperation {
         projectId: String,
         branchId: String,
         allowLocalhost: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthAllowLocalhostResponse {
-        return updateAuthAllowLocalhostWithRawResponse(clientConfig, projectId, branchId, allowLocalhost, options).data
+        return updateAuthAllowLocalhostWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                allowLocalhost,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthAllowLocalhost], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateAuthAllowLocalhost], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthAllowLocalhostWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         allowLocalhost: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthAllowLocalhostResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -97,7 +110,7 @@ internal object AuthUpdateAuthAllowLocalhostOperation {
                 body = SdkClient.bodyMap("allow_localhost" to allowLocalhost),
                 operationId = "updateAuthAllowLocalhost",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

@@ -23,53 +23,47 @@ import java.time.OffsetDateTime
 object Logs {
 
     /**
-     * Returns logs emitted by services running on the specified branch, ordered by timestamp according to `sort_order`.
-     * All supplied filters are combined with `AND`: a record is returned only when it matches every filter.
-     * `minimum_severity` and `severity_text` are independent filters, so setting both requires a record to clear the
-     * severity floor *and* match the exact severity text. Supply `logql` instead of the structured filters to run a raw
-     * LogQL expression. Combining it with…
+     * Returns logs emitted by services running on the specified branch, ordered by timestamp
+     * according to `sort_order`. All supplied filters are combined with `AND`: a record is returned
+     * only when it matches every filter. `minimum_severity` and `severity_text` are independent
+     * filters, so setting both requires a record to clear the severity floor *and* match the exact
+     * severity text. Supply `logql` instead of the structured filters to run a raw LogQL
+     * expression. Combining it with…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param since Length of the query window, ending at `end_time` or at the
-     *   current time when `end_time` is omitted. Mutually exclusive with `start_time`.
-     *   Prefer this over computing absolute bounds when the caller only means "the
-     *   last hour".
-     * @param startTime Inclusive beginning of the query window. Mutually exclusive
-     *   with `since`. Defaults to one hour before `end_time`, or one hour before the
-     *   current time when both bounds are omitted.
-     * @param endTime Exclusive end of the query window. Defaults to the current
-     *   time.
+     * @param since Length of the query window, ending at `end_time` or at the current time when
+     *   `end_time` is omitted. Mutually exclusive with `start_time`. Prefer this over computing
+     *   absolute bounds when the caller only means "the last hour".
+     * @param startTime Inclusive beginning of the query window. Mutually exclusive with `since`.
+     *   Defaults to one hour before `end_time`, or one hour before the current time when both
+     *   bounds are omitted.
+     * @param endTime Exclusive end of the query window. Defaults to the current time.
      * @param limit Maximum number of log records to return per page.
-     * @param cursor Opaque pagination cursor returned as `next_cursor` by a previous
-     *   call. Resume the query after the last record of the previous page, repeating
-     *   the time range and every filter unchanged.
-     * @param sortOrder Order matching records by timestamp. `desc`, the default,
-     *   returns the newest records first.
+     * @param cursor Opaque pagination cursor returned as `next_cursor` by a previous call. Resume
+     *   the query after the last record of the previous page, repeating the time range and every
+     *   filter unchanged.
+     * @param sortOrder Order matching records by timestamp. `desc`, the default, returns the newest
+     *   records first.
      * @param source The Neon service that emitted the log record.
-     * @param serviceName Match the OpenTelemetry `service.name` resource attribute
-     *   exactly.
+     * @param serviceName Match the OpenTelemetry `service.name` resource attribute exactly.
      * @param scopeName Match the OpenTelemetry instrumentation scope name exactly.
-     * @param minimumSeverity An OpenTelemetry severity level. A minimum severity
-     *   includes every higher level in this order: `trace`, `debug`, `info`, `warn`,
-     *   `error`, `fatal`.
+     * @param minimumSeverity An OpenTelemetry severity level. A minimum severity includes every
+     *   higher level in this order: `trace`, `debug`, `info`, `warn`, `error`, `fatal`.
      * @param severityText Match the OpenTelemetry severity text exactly.
-     * @param bodyContains Match records whose rendered `message` contains this
-     *   case-sensitive substring. Records with a structured body are matched against
-     *   their JSON rendering, so the substring meets JSON syntax rather than prose: a
-     *   bare key name such as `operation` matches every record carrying that key, and
-     *   `http_status: 200` matches none, because the rendering contains
-     *   `"http_status":200` with no space.
-     * @param traceId Match records associated with this OpenTelemetry trace ID. W3C
-     *   Trace Context defines a trace ID as 32 lowercase hex digits, and that is what
-     *   is stored, so an uppercase value is rejected rather than silently matching
-     *   nothing.
-     * @param logql Escape hatch for selections the structured filters cannot
-     *   express: a raw LogQL expression, evaluated against this branch's log stream.
-     *   Only stream selectors and line filters are accepted — no aggregations and no
-     *   parser stages. Supplying this alongside any structured filter is rejected with
-     *   `conflicting_filters` rather than silently ignoring one of them. `limit`,
-     *   `sort_order`, and the time window still apply. This field passes the
+     * @param bodyContains Match records whose rendered `message` contains this case-sensitive
+     *   substring. Records with a structured body are matched against their JSON rendering, so the
+     *   substring meets JSON syntax rather than prose: a bare key name such as `operation` matches
+     *   every record carrying that key, and `http_status: 200` matches none, because the rendering
+     *   contains `"http_status":200` with no space.
+     * @param traceId Match records associated with this OpenTelemetry trace ID. W3C Trace Context
+     *   defines a trace ID as 32 lowercase hex digits, and that is what is stored, so an uppercase
+     *   value is rejected rather than silently matching nothing.
+     * @param logql Escape hatch for selections the structured filters cannot express: a raw LogQL
+     *   expression, evaluated against this branch's log stream. Only stream selectors and line
+     *   filters are accepted — no aggregations and no parser stages. Supplying this alongside any
+     *   structured filter is rejected with `conflicting_filters` rather than silently ignoring one
+     *   of them. `limit`, `sort_order`, and the time window still apply. This field passes the
      *   underlying query language through to the…
      */
     fun queryLogs(
@@ -90,31 +84,35 @@ object Logs {
         bodyContains: String? = null,
         traceId: String? = null,
         logql: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectBranchLogsQueryResponse {
         return queryLogsWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            since,
-            startTime,
-            endTime,
-            limit,
-            cursor,
-            sortOrder,
-            source,
-            serviceName,
-            scopeName,
-            minimumSeverity,
-            severityText,
-            bodyContains,
-            traceId,
-            logql,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                since,
+                startTime,
+                endTime,
+                limit,
+                cursor,
+                sortOrder,
+                source,
+                serviceName,
+                scopeName,
+                minimumSeverity,
+                severityText,
+                bodyContains,
+                traceId,
+                logql,
+                options,
+            )
+            .data
     }
 
-    /** [queryLogs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [queryLogs], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun queryLogsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -133,7 +131,7 @@ object Logs {
         bodyContains: String? = null,
         traceId: String? = null,
         logql: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectBranchLogsQueryResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -182,38 +180,41 @@ object Logs {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/logs" +
                     "/query",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "since" to SdkClient.omitIfNull(since),
-                    "start_time" to SdkClient.omitIfNull(startTime),
-                    "end_time" to SdkClient.omitIfNull(endTime),
-                    "limit" to SdkClient.omitIfNull(limit),
-                    "cursor" to SdkClient.omitIfNull(cursor),
-                    "sort_order" to SdkClient.omitIfNull(sortOrder),
-                    "source" to SdkClient.omitIfNull(source),
-                    "service_name" to SdkClient.omitIfNull(serviceName),
-                    "scope_name" to SdkClient.omitIfNull(scopeName),
-                    "minimum_severity" to SdkClient.omitIfNull(minimumSeverity),
-                    "severity_text" to SdkClient.omitIfNull(severityText),
-                    "body_contains" to SdkClient.omitIfNull(bodyContains),
-                    "trace_id" to SdkClient.omitIfNull(traceId),
-                    "logql" to SdkClient.omitIfNull(logql)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "since" to SdkClient.omitIfNull(since),
+                        "start_time" to SdkClient.omitIfNull(startTime),
+                        "end_time" to SdkClient.omitIfNull(endTime),
+                        "limit" to SdkClient.omitIfNull(limit),
+                        "cursor" to SdkClient.omitIfNull(cursor),
+                        "sort_order" to SdkClient.omitIfNull(sortOrder),
+                        "source" to SdkClient.omitIfNull(source),
+                        "service_name" to SdkClient.omitIfNull(serviceName),
+                        "scope_name" to SdkClient.omitIfNull(scopeName),
+                        "minimum_severity" to SdkClient.omitIfNull(minimumSeverity),
+                        "severity_text" to SdkClient.omitIfNull(severityText),
+                        "body_contains" to SdkClient.omitIfNull(bodyContains),
+                        "trace_id" to SdkClient.omitIfNull(traceId),
+                        "logql" to SdkClient.omitIfNull(logql),
+                    ),
                 operationId = "queryLogs",
                 options = options,
-                errors = mapOf(
-                    "400" to ProjectBranchLogsInvalidQuery::class.java,
-                    "404" to ProjectBranchLogsNotAvailable::class.java,
-                    "default" to GeneralError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ProjectBranchLogsInvalidQuery::class.java,
+                        "404" to ProjectBranchLogsNotAvailable::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the low-cardinality log fields observed on this branch whose distinct values can be discovered with the log
-     * field-values endpoint. The set is computed per branch and grows as new fields are observed, so treat it as data
-     * rather than a fixed list: discover a field here, then pass it as `field_name` to the field-values endpoint.
-     * **Note**: This endpoint is currently in Private Beta.
+     * Lists the low-cardinality log fields observed on this branch whose distinct values can be
+     * discovered with the log field-values endpoint. The set is computed per branch and grows as
+     * new fields are observed, so treat it as data rather than a fixed list: discover a field here,
+     * then pass it as `field_name` to the field-values endpoint. **Note**: This endpoint is
+     * currently in Private Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -222,17 +223,20 @@ object Logs {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectBranchLogFieldsResponse {
         return listLogsFieldsWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listLogsFields], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listLogsFields], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listLogsFieldsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectBranchLogFieldsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -247,36 +251,34 @@ object Logs {
                 config = clientConfig,
                 operationId = "listLogsFields",
                 options = options,
-                errors = mapOf(
-                    "404" to ProjectBranchLogsNotAvailable::class.java,
-                    "default" to GeneralError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to ProjectBranchLogsNotAvailable::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Lists the distinct values observed for a low-cardinality log field in the requested time range. Call the log
-     * fields endpoint first to learn which `field_name` values this branch supports; a field that branch has never
-     * emitted is rejected with `unknown_field`. Give the window either as `since` or as an explicit `start_time`;
-     * supplying both is rejected. If neither is given, the previous six hours are used. The maximum supported time
-     * range is seven days. **Note**: This endpoint…
+     * Lists the distinct values observed for a low-cardinality log field in the requested time
+     * range. Call the log fields endpoint first to learn which `field_name` values this branch
+     * supports; a field that branch has never emitted is rejected with `unknown_field`. Give the
+     * window either as `since` or as an explicit `start_time`; supplying both is rejected. If
+     * neither is given, the previous six hours are used. The maximum supported time range is seven
+     * days. **Note**: This endpoint…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param fieldName The log field whose distinct values should be returned. Must
-     *   be one of the names returned by the log fields endpoint for this branch.
-     * @param since Length of the lookup window, ending at `end_time` or at the
-     *   current time when `end_time` is omitted. Mutually exclusive with `start_time`.
-     *   Defaults to six hours.
-     * @param startTime Inclusive beginning of the lookup window. Mutually exclusive
-     *   with `since`.
-     * @param endTime Exclusive end of the lookup window. Defaults to the current
-     *   time.
+     * @param fieldName The log field whose distinct values should be returned. Must be one of the
+     *   names returned by the log fields endpoint for this branch.
+     * @param since Length of the lookup window, ending at `end_time` or at the current time when
+     *   `end_time` is omitted. Mutually exclusive with `start_time`. Defaults to six hours.
+     * @param startTime Inclusive beginning of the lookup window. Mutually exclusive with `since`.
+     * @param endTime Exclusive end of the lookup window. Defaults to the current time.
      * @param source Only consider records emitted by this Neon service.
-     * @param limit Maximum number of distinct values to return. The response sets
-     *   `is_truncated` when this bound, or the server's own scan cap, cut the list
-     *   short.
+     * @param limit Maximum number of distinct values to return. The response sets `is_truncated`
+     *   when this bound, or the server's own scan cap, cut the list short.
      */
     fun listLogsFieldValues(
         clientConfig: ClientConfig,
@@ -288,23 +290,27 @@ object Logs {
         endTime: OffsetDateTime? = null,
         source: ProjectBranchLogSource? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectBranchLogFieldValuesResponse {
         return listLogsFieldValuesWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            fieldName,
-            since,
-            startTime,
-            endTime,
-            source,
-            limit,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                fieldName,
+                since,
+                startTime,
+                endTime,
+                source,
+                limit,
+                options,
+            )
+            .data
     }
 
-    /** [listLogsFieldValues], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listLogsFieldValues], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun listLogsFieldValuesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -315,7 +321,7 @@ object Logs {
         endTime: OffsetDateTime? = null,
         source: ProjectBranchLogSource? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectBranchLogFieldValuesResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -346,20 +352,23 @@ object Logs {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/logs" +
                     "/fields/${SdkClient.encodePathSegment(fieldName, name = "field_name")}/values",
                 config = clientConfig,
-                query = mapOf("since" to SdkClient.queryValue(since), "start_time" to
-                        SdkClient.queryValue(startTime, format = "date-time"), "end_time" to
-                        SdkClient.queryValue(endTime, format = "date-time"),
+                query =
+                    mapOf(
+                        "since" to SdkClient.queryValue(since),
+                        "start_time" to SdkClient.queryValue(startTime, format = "date-time"),
+                        "end_time" to SdkClient.queryValue(endTime, format = "date-time"),
                         "source" to SdkClient.queryValue(source),
-                        "limit" to SdkClient.queryValue(limit)),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listLogsFieldValues",
                 options = options,
-                errors = mapOf(
-                    "400" to ProjectBranchLogsInvalidQuery::class.java,
-                    "404" to ProjectBranchLogsNotAvailable::class.java,
-                    "default" to GeneralError::class.java
-                )
+                errors =
+                    mapOf(
+                        "400" to ProjectBranchLogsInvalidQuery::class.java,
+                        "404" to ProjectBranchLogsNotAvailable::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
-
 }

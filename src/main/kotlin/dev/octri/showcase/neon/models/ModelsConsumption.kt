@@ -9,211 +9,146 @@ import java.math.BigInteger
 import java.time.OffsetDateTime
 
 data class ConsumptionHistoryPerBranchV2(
-    /**
-     * The ID of the project that owns this branch.
-     */
+    /** The ID of the project that owns this branch. */
     @JsonProperty("project_id") val projectId: String,
-    /**
-     * The Neon branch ID. Returned as `id` from `GET /projects/{project_id}/branches`.
-     */
+    /** The Neon branch ID. Returned as `id` from `GET /projects/{project_id}/branches`. */
     @JsonProperty("branch_id") val branchId: String,
-    /**
-     * Consumption history records for the branch, grouped by billing period.
-     */
-    val periods: List<ConsumptionHistoryPerPeriodV2>
+    /** Consumption history records for the branch, grouped by billing period. */
+    val periods: List<ConsumptionHistoryPerPeriodV2>,
 ) : SdkResource()
 
 data class ConsumptionHistoryPerBranchV2Response(
-    /**
-     * Per-branch consumption history records returned for the requested time range.
-     */
+    /** Per-branch consumption history records returned for the requested time range. */
     val branches: List<ConsumptionHistoryPerBranchV2>
 ) : SdkResource()
 
 data class ConsumptionHistoryPerPeriod(
-    /**
-     * The ID assigned to the specified billing period.
-     */
+    /** The ID assigned to the specified billing period. */
     @JsonProperty("period_id") val periodId: String,
-    /**
-     * The billing plan applicable during the billing period.
-     */
+    /** The billing plan applicable during the billing period. */
     @JsonProperty("period_plan") val periodPlan: String,
-    /**
-     * The start date-time of the billing period.
-     */
+    /** The start date-time of the billing period. */
     @JsonProperty("period_start") val periodStart: OffsetDateTime,
-    /**
-     * Consumption metric records for the billing period.
-     */
+    /** Consumption metric records for the billing period. */
     val consumption: List<ConsumptionHistoryPerTimeframe>,
-    /**
-     * The end date-time of the billing period, available for the past periods only.
-     */
-    @JsonProperty("period_end") val periodEnd: OffsetDateTime? = null
+    /** The end date-time of the billing period, available for the past periods only. */
+    @JsonProperty("period_end") val periodEnd: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class ConsumptionHistoryPerPeriodV2(
-    /**
-     * The ID assigned to the specified billing period.
-     */
+    /** The ID assigned to the specified billing period. */
     @JsonProperty("period_id") val periodId: String,
-    /**
-     * The billing plan applicable during the billing period.
-     */
+    /** The billing plan applicable during the billing period. */
     @JsonProperty("period_plan") val periodPlan: String,
-    /**
-     * The start date-time of the billing period.
-     */
+    /** The start date-time of the billing period. */
     @JsonProperty("period_start") val periodStart: OffsetDateTime,
-    /**
-     * Consumption metric records for the billing period.
-     */
+    /** Consumption metric records for the billing period. */
     val consumption: List<ConsumptionHistoryPerTimeframeV2>,
-    /**
-     * The end date-time of the billing period, available for the past periods only.
-     */
-    @JsonProperty("period_end") val periodEnd: OffsetDateTime? = null
+    /** The end date-time of the billing period, available for the past periods only. */
+    @JsonProperty("period_end") val periodEnd: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class ConsumptionHistoryPerProject(
-    /**
-     * The Neon project ID. Returned as `id` from `GET /projects`.
-     */
+    /** The Neon project ID. Returned as `id` from `GET /projects`. */
     @JsonProperty("project_id") val projectId: String,
-    /**
-     * Consumption periods for the project, each covering a discrete billing interval.
-     */
-    val periods: List<ConsumptionHistoryPerPeriod>
+    /** Consumption periods for the project, each covering a discrete billing interval. */
+    val periods: List<ConsumptionHistoryPerPeriod>,
 ) : SdkResource()
 
 data class ConsumptionHistoryPerProjectResponse(
-    /**
-     * Per-project consumption history records included in the response.
-     */
+    /** Per-project consumption history records included in the response. */
     val projects: List<ConsumptionHistoryPerProject>
 ) : SdkResource()
 
 data class ConsumptionHistoryPerProjectV2(
-    /**
-     * The Neon project ID. Returned as `id` from `GET /projects`.
-     */
+    /** The Neon project ID. Returned as `id` from `GET /projects`. */
     @JsonProperty("project_id") val projectId: String,
-    /**
-     * Consumption periods recorded for this project.
-     */
-    val periods: List<ConsumptionHistoryPerPeriodV2>
+    /** Consumption periods recorded for this project. */
+    val periods: List<ConsumptionHistoryPerPeriodV2>,
 ) : SdkResource()
 
 data class ConsumptionHistoryPerProjectV2Response(
-    /**
-     * Per-project consumption history entries for the requested time range.
-     */
+    /** Per-project consumption history entries for the requested time range. */
     val projects: List<ConsumptionHistoryPerProjectV2>
 ) : SdkResource()
 
 data class ConsumptionHistoryPerTimeframe(
-    /**
-     * The specified start date-time for the reported consumption.
-     */
+    /** The specified start date-time for the reported consumption. */
     @JsonProperty("timeframe_start") val timeframeStart: OffsetDateTime,
-    /**
-     * The specified end date-time for the reported consumption.
-     */
+    /** The specified end date-time for the reported consumption. */
     @JsonProperty("timeframe_end") val timeframeEnd: OffsetDateTime,
-    /**
-     * Seconds. The amount of time the compute endpoints have been active.
-     */
+    /** Seconds. The amount of time the compute endpoints have been active. */
     @JsonProperty("active_time_seconds") val activeTimeSeconds: BigInteger,
     /**
-     * Seconds. The number of CPU seconds used by compute endpoints, including compute endpoints that have been deleted.
+     * Seconds. The number of CPU seconds used by compute endpoints, including compute endpoints
+     * that have been deleted.
      */
     @JsonProperty("compute_time_seconds") val computeTimeSeconds: BigInteger,
-    /**
-     * Bytes. The amount of written data for all branches.
-     */
+    /** Bytes. The amount of written data for all branches. */
     @JsonProperty("written_data_bytes") val writtenDataBytes: BigInteger,
     /**
-     * Deprecated: always returns 0. Use the consumption history v2 endpoints (`/consumption_history/v2/projects`,
-     * `/consumption_history/v2/branches`) instead. Bytes. The space occupied in Postgres storage. Synthetic Postgres
-     * storage size combines the logical data size and Write-Ahead Log (WAL) size for all branches.
+     * Deprecated: always returns 0. Use the consumption history v2 endpoints
+     * (`/consumption_history/v2/projects`, `/consumption_history/v2/branches`) instead. Bytes. The
+     * space occupied in Postgres storage. Synthetic Postgres storage size combines the logical data
+     * size and Write-Ahead Log (WAL) size for all branches.
      */
     @JsonProperty("synthetic_storage_size_bytes") val syntheticStorageSizeBytes: BigInteger,
     /**
-     * Deprecated: always returns 0. Use the consumption history v2 endpoints (`/consumption_history/v2/projects`,
-     * `/consumption_history/v2/branches`) instead. Bytes-Hour. The amount of Postgres storage consumed hourly.
+     * Deprecated: always returns 0. Use the consumption history v2 endpoints
+     * (`/consumption_history/v2/projects`, `/consumption_history/v2/branches`) instead. Bytes-Hour.
+     * The amount of Postgres storage consumed hourly.
      */
     @JsonProperty("data_storage_bytes_hour") val dataStorageBytesHour: BigInteger,
-    /**
-     * Bytes. The amount of logical size consumed.
-     */
+    /** Bytes. The amount of logical size consumed. */
     @JsonProperty("logical_size_bytes") val logicalSizeBytes: BigInteger? = null,
-    /**
-     * Bytes-Hour. The amount of logical size consumed hourly.
-     */
-    @JsonProperty("logical_size_bytes_hour") val logicalSizeBytesHour: BigInteger? = null
+    /** Bytes-Hour. The amount of logical size consumed hourly. */
+    @JsonProperty("logical_size_bytes_hour") val logicalSizeBytesHour: BigInteger? = null,
 ) : SdkResource()
 
 data class ConsumptionHistoryPerTimeframeV2(
-    /**
-     * The specified start date-time for the reported consumption.
-     */
+    /** The specified start date-time for the reported consumption. */
     @JsonProperty("timeframe_start") val timeframeStart: OffsetDateTime? = null,
-    /**
-     * The specified end date-time for the reported consumption.
-     */
+    /** The specified end date-time for the reported consumption. */
     @JsonProperty("timeframe_end") val timeframeEnd: OffsetDateTime? = null,
-    /**
-     * Consumption metric values recorded for the timeframe.
-     */
-    val metrics: List<ConsumptionMetricValue>? = null
+    /** Consumption metric values recorded for the timeframe. */
+    val metrics: List<ConsumptionMetricValue>? = null,
 ) : SdkResource()
 
 typealias ConsumptionHistoryQueryMetrics = List<String>
 
 data class ConsumptionMetricValue(
-    /**
-     * Name of the consumption metric, such as compute_time or data_storage_bytes_hour.
-     */
+    /** Name of the consumption metric, such as compute_time or data_storage_bytes_hour. */
     @JsonProperty("metric_name") val metricName: String,
-    /**
-     * Measured quantity for the metric named by `metric_name`.
-     */
-    val value: Long
+    /** Measured quantity for the metric named by `metric_name`. */
+    val value: Long,
 ) : SdkResource()
 
 data class GetConsumptionHistoryPerBranchV2Response(
-    /**
-     * Per-branch consumption history records returned for the requested time range.
-     */
+    /** Per-branch consumption history records returned for the requested time range. */
     val branches: List<ConsumptionHistoryPerBranchV2>,
     /**
-     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or timestamp),
-     * so pass it back unchanged.
+     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example,
+     * an ID or timestamp), so pass it back unchanged.
      */
-    val pagination: Pagination? = null
+    val pagination: Pagination? = null,
 ) : SdkResource()
 
 data class GetConsumptionHistoryPerProjectResponse(
-    /**
-     * Per-project consumption history records included in the response.
-     */
+    /** Per-project consumption history records included in the response. */
     val projects: List<ConsumptionHistoryPerProject>,
     /**
-     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or timestamp),
-     * so pass it back unchanged.
+     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example,
+     * an ID or timestamp), so pass it back unchanged.
      */
-    val pagination: Pagination? = null
+    val pagination: Pagination? = null,
 ) : SdkResource()
 
 data class GetConsumptionHistoryPerProjectV2Response(
-    /**
-     * Per-project consumption history entries for the requested time range.
-     */
+    /** Per-project consumption history entries for the requested time range. */
     val projects: List<ConsumptionHistoryPerProjectV2>,
     /**
-     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or timestamp),
-     * so pass it back unchanged.
+     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example,
+     * an ID or timestamp), so pass it back unchanged.
      */
-    val pagination: Pagination? = null
+    val pagination: Pagination? = null,
 ) : SdkResource()

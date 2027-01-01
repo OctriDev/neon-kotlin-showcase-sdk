@@ -6,8 +6,6 @@ package dev.octri.showcase.neon.models
 import dev.octri.showcase.neon.SdkResource
 
 data class ListNeonAuthOAuthClientsResponse(
-    /**
-     * OAuth clients registered for the branch.
-     */
+    /** OAuth clients registered for the branch. */
     val clients: List<NeonAuthOAuthClient>
 ) : SdkResource()

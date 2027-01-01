@@ -10,26 +10,27 @@ import dev.octri.showcase.neon.SdkResource
 
 data class BranchStorage(
     /**
-     * Always `true` in 200 responses. Present for forward compatibility: a future version may add intermediate states;
-     * callers should treat `true` as "object storage is usable for this branch right now."
+     * Always `true` in 200 responses. Present for forward compatibility: a future version may add
+     * intermediate states; callers should treat `true` as "object storage is usable for this branch
+     * right now."
      */
     val enabled: Boolean,
-    /**
-     * The S3-compatible endpoint URL for this branch.
-     */
+    /** The S3-compatible endpoint URL for this branch. */
     @JsonProperty("s3_endpoint") val s3Endpoint: String,
     /**
-     * The AWS region for this branch's object storage. The platform normalizes the us-east-1 convention server-side: a
-     * non-empty region string is always returned in 200 responses (e.g. `"us-east-1"` for the S3 default region).
+     * The AWS region for this branch's object storage. The platform normalizes the us-east-1
+     * convention server-side: a non-empty region string is always returned in 200 responses (e.g.
+     * `"us-east-1"` for the S3 default region).
      */
     val region: String,
     /**
-     * Whether the S3 client must use path-style addressing (bucket-in-path rather than virtual-hosted subdomain).
-     * Always true: the wildcard TLS cert covers one level of subdomain (*.storage.<suffix>), so the branch ID occupies
-     * that label and the bucket name must travel in the request path, not as a further subdomain. Callers must set the
-     * S3 SDK's ForcePathStyle (or equivalent) to true.
+     * Whether the S3 client must use path-style addressing (bucket-in-path rather than
+     * virtual-hosted subdomain). Always true: the wildcard TLS cert covers one level of subdomain
+     * (*.storage.<suffix>), so the branch ID occupies that label and the bucket name must travel in
+     * the request path, not as a further subdomain. Callers must set the S3 SDK's ForcePathStyle
+     * (or equivalent) to true.
      */
-    @JsonProperty("force_path_style") val forcePathStyle: Boolean
+    @JsonProperty("force_path_style") val forcePathStyle: Boolean,
 ) : SdkResource()
 
 data class BranchStorageNotEnabled(
@@ -37,34 +38,39 @@ data class BranchStorageNotEnabled(
     val message: String,
     /**
      * Machine-readable reason why object storage is unavailable: - `org_not_entitled`: the org's
-     * `PlatformBranchableStorage` feature flag is off. - `region_unavailable`: the project's region has no object
-     * storage admin service wired. - `branch_directory_missing`: the branch is not registered in the object storage
-     * service. - `branch_not_found`: the project or branch does not exist, or the caller does not have access to it.
+     * `PlatformBranchableStorage` feature flag is off. - `region_unavailable`: the project's region
+     * has no object storage admin service wired. - `branch_directory_missing`: the branch is not
+     * registered in the object storage service. - `branch_not_found`: the project or branch does
+     * not exist, or the caller does not have access to it.
      */
-    val reason: BranchStorageNotEnabledReasonEnum
+    val reason: BranchStorageNotEnabledReasonEnum,
 ) : SdkResource(), dev.octri.showcase.neon.ErrorBody
 
 /**
  * Machine-readable reason why object storage is unavailable: - `org_not_entitled`: the org's
- * `PlatformBranchableStorage` feature flag is off. - `region_unavailable`: the project's region has no object storage
- * admin service wired. - `branch_directory_missing`: the branch is not registered in the object storage service. -
- * `branch_not_found`: the project or branch does not exist, or the caller does not have access to it.
+ * `PlatformBranchableStorage` feature flag is off. - `region_unavailable`: the project's region has
+ * no object storage admin service wired. - `branch_directory_missing`: the branch is not registered
+ * in the object storage service. - `branch_not_found`: the project or branch does not exist, or the
+ * caller does not have access to it.
  */
-class BranchStorageNotEnabledReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BranchStorageNotEnabledReasonEnum && value == other.value
+class BranchStorageNotEnabledReasonEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BranchStorageNotEnabledReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val ORG_NOT_ENTITLED = BranchStorageNotEnabledReasonEnum("org_not_entitled")
         @JvmField val REGION_UNAVAILABLE = BranchStorageNotEnabledReasonEnum("region_unavailable")
-        @JvmField val BRANCH_DIRECTORY_MISSING = BranchStorageNotEnabledReasonEnum("branch_directory_missing")
+        @JvmField
+        val BRANCH_DIRECTORY_MISSING = BranchStorageNotEnabledReasonEnum("branch_directory_missing")
         @JvmField val BRANCH_NOT_FOUND = BranchStorageNotEnabledReasonEnum("branch_not_found")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BranchStorageNotEnabledReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BranchStorageNotEnabledReasonEnum(value)
     }
 }

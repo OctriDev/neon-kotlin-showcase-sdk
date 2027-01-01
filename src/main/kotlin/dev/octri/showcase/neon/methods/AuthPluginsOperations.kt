@@ -20,8 +20,9 @@ import dev.octri.showcase.neon.models.NeonAuthPluginConfigs
 
 internal object AuthGetAuthPluginConfigsOperation {
     /**
-     * Returns all plugin configurations for Neon Auth in a single response. This endpoint aggregates organization,
-     * email provider, email and password, OAuth providers, and localhost settings.
+     * Returns all plugin configurations for Neon Auth in a single response. This endpoint
+     * aggregates organization, email provider, email and password, OAuth providers, and localhost
+     * settings.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -30,17 +31,20 @@ internal object AuthGetAuthPluginConfigsOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthPluginConfigs {
         return getAuthPluginConfigsWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getAuthPluginConfigs], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuthPluginConfigs], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun getAuthPluginConfigsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthPluginConfigs> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -55,7 +59,7 @@ internal object AuthGetAuthPluginConfigsOperation {
                 config = clientConfig,
                 operationId = "getAuthPluginConfigs",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -63,22 +67,19 @@ internal object AuthGetAuthPluginConfigsOperation {
 
 internal object AuthUpdateAuthOrganizationPluginOperation {
     /**
-     * Updates the organization plugin configuration for Neon Auth. The organization plugin enables multi-tenant
-     * organization support.
+     * Updates the organization plugin configuration for Neon Auth. The organization plugin enables
+     * multi-tenant organization support.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param enabled Controls whether the organization plugin is active for the
-     *   organization.
-     * @param organizationLimit Maximum organizations a user can belong to (created
-     *   or joined). At the limit, the user cannot create or join more.
+     * @param enabled Controls whether the organization plugin is active for the organization.
+     * @param organizationLimit Maximum organizations a user can belong to (created or joined). At
+     *   the limit, the user cannot create or join more.
      * @param membershipLimit Maximum members per organization.
-     * @param creatorRole Role of the organization's creator. `owner`: full control,
-     *   including deleting the org and transferring ownership. `admin`: manage members
-     *   and settings only.
-     * @param sendInvitationEmail When true, invited users receive an email
-     *   containing an accept link. Requires that the invited user has a verified email
-     *   address.
+     * @param creatorRole Role of the organization's creator. `owner`: full control, including
+     *   deleting the org and transferring ownership. `admin`: manage members and settings only.
+     * @param sendInvitationEmail When true, invited users receive an email containing an accept
+     *   link. Requires that the invited user has a verified email address.
      */
     fun updateAuthOrganizationPlugin(
         clientConfig: ClientConfig,
@@ -89,24 +90,25 @@ internal object AuthUpdateAuthOrganizationPluginOperation {
         membershipLimit: Int? = null,
         creatorRole: NeonAuthOrganizationConfigUpdateCreatorRoleEnum? = null,
         sendInvitationEmail: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOrganizationConfig {
         return updateAuthOrganizationPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            organizationLimit,
-            membershipLimit,
-            creatorRole,
-            sendInvitationEmail,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                organizationLimit,
+                membershipLimit,
+                creatorRole,
+                sendInvitationEmail,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthOrganizationPlugin], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAuthOrganizationPlugin], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthOrganizationPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -117,18 +119,26 @@ internal object AuthUpdateAuthOrganizationPluginOperation {
         membershipLimit: Int? = null,
         creatorRole: NeonAuthOrganizationConfigUpdateCreatorRoleEnum? = null,
         sendInvitationEmail: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOrganizationConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
         if (organizationLimit != null) {
-            Validation.validateRange("organization_limit", organizationLimit, Validation.RangeOpts(min = 1.0))
+            Validation.validateRange(
+                "organization_limit",
+                organizationLimit,
+                Validation.RangeOpts(min = 1.0),
+            )
         }
 
         if (membershipLimit != null) {
-            Validation.validateRange("membership_limit", membershipLimit, Validation.RangeOpts(min = 1.0))
+            Validation.validateRange(
+                "membership_limit",
+                membershipLimit,
+                Validation.RangeOpts(min = 1.0),
+            )
         }
 
         return SdkClient.request<NeonAuthOrganizationConfig>(
@@ -138,15 +148,17 @@ internal object AuthUpdateAuthOrganizationPluginOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/plugins/organization",
                 config = clientConfig,
-                body = SdkClient.bodyMap("enabled" to SdkClient.omitIfNull(enabled), "organization_limit" to
-                        SdkClient.omitIfNull(organizationLimit),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "organization_limit" to SdkClient.omitIfNull(organizationLimit),
                         "membership_limit" to SdkClient.omitIfNull(membershipLimit),
                         "creator_role" to SdkClient.omitIfNull(creatorRole),
-                        "send_invitation_email" to
-                        SdkClient.omitIfNull(sendInvitationEmail)),
+                        "send_invitation_email" to SdkClient.omitIfNull(sendInvitationEmail),
+                    ),
                 operationId = "updateAuthOrganizationPlugin",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -154,8 +166,8 @@ internal object AuthUpdateAuthOrganizationPluginOperation {
 
 internal object AuthUpdateAuthMagicLinkPluginOperation {
     /**
-     * Updates the magic link plugin configuration for Neon Auth. The magic link plugin enables passwordless
-     * authentication via email magic links.
+     * Updates the magic link plugin configuration for Neon Auth. The magic link plugin enables
+     * passwordless authentication via email magic links.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -170,21 +182,23 @@ internal object AuthUpdateAuthMagicLinkPluginOperation {
         enabled: Boolean? = null,
         expiresIn: Int? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthMagicLinkConfig {
         return updateAuthMagicLinkPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            expiresIn,
-            disableSignUp,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                expiresIn,
+                disableSignUp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthMagicLinkPlugin], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateAuthMagicLinkPlugin], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthMagicLinkPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -193,14 +207,18 @@ internal object AuthUpdateAuthMagicLinkPluginOperation {
         enabled: Boolean? = null,
         expiresIn: Int? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthMagicLinkConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
         if (expiresIn != null) {
-            Validation.validateRange("expires_in", expiresIn, Validation.RangeOpts(min = 5.0, max = 1440.0))
+            Validation.validateRange(
+                "expires_in",
+                expiresIn,
+                Validation.RangeOpts(min = 5.0, max = 1440.0),
+            )
         }
 
         return SdkClient.request<NeonAuthMagicLinkConfig>(
@@ -210,14 +228,15 @@ internal object AuthUpdateAuthMagicLinkPluginOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/plugins/magic-link",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "expires_in" to SdkClient.omitIfNull(expiresIn),
-                    "disable_sign_up" to SdkClient.omitIfNull(disableSignUp)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "expires_in" to SdkClient.omitIfNull(expiresIn),
+                        "disable_sign_up" to SdkClient.omitIfNull(disableSignUp),
+                    ),
                 operationId = "updateAuthMagicLinkPlugin",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -225,8 +244,8 @@ internal object AuthUpdateAuthMagicLinkPluginOperation {
 
 internal object AuthGetAuthPhoneNumberPluginOperation {
     /**
-     * Returns the phone number plugin configuration for Neon Auth. The phone number plugin enables phone-based OTP
-     * authentication.
+     * Returns the phone number plugin configuration for Neon Auth. The phone number plugin enables
+     * phone-based OTP authentication.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -235,19 +254,21 @@ internal object AuthGetAuthPhoneNumberPluginOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthPhoneNumberConfig {
-        return getAuthPhoneNumberPluginWithRawResponse(clientConfig, projectId, branchId, options).data
+        return getAuthPhoneNumberPluginWithRawResponse(clientConfig, projectId, branchId, options)
+            .data
     }
 
     /**
-     * [getAuthPhoneNumberPlugin], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getAuthPhoneNumberPlugin], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun getAuthPhoneNumberPluginWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthPhoneNumberConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -262,7 +283,7 @@ internal object AuthGetAuthPhoneNumberPluginOperation {
                 config = clientConfig,
                 operationId = "getAuthPhoneNumberPlugin",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -270,10 +291,11 @@ internal object AuthGetAuthPhoneNumberPluginOperation {
 
 internal object AuthUpdateAuthPhoneNumberPluginOperation {
     /**
-     * Updates the phone number plugin configuration for Neon Auth. Only the fields provided in the request body are
-     * updated; omitted fields retain their current values. The phone number plugin enables phone-based OTP
-     * authentication. OTP codes are delivered via the `send.otp` webhook event with `delivery_preference: "sms"`. A
-     * webhook must be configured with the `send.otp` event enabled for SMS delivery to work.
+     * Updates the phone number plugin configuration for Neon Auth. Only the fields provided in the
+     * request body are updated; omitted fields retain their current values. The phone number plugin
+     * enables phone-based OTP authentication. OTP codes are delivered via the `send.otp` webhook
+     * event with `delivery_preference: "sms"`. A webhook must be configured with the `send.otp`
+     * event enabled for SMS delivery to work.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -286,21 +308,22 @@ internal object AuthUpdateAuthPhoneNumberPluginOperation {
         branchId: String,
         enabled: Boolean? = null,
         otpExpiresIn: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthPhoneNumberConfig {
         return updateAuthPhoneNumberPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            otpExpiresIn,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                otpExpiresIn,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthPhoneNumberPlugin], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAuthPhoneNumberPlugin], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthPhoneNumberPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -308,14 +331,18 @@ internal object AuthUpdateAuthPhoneNumberPluginOperation {
         branchId: String,
         enabled: Boolean? = null,
         otpExpiresIn: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthPhoneNumberConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
         if (otpExpiresIn != null) {
-            Validation.validateRange("otp_expires_in", otpExpiresIn, Validation.RangeOpts(min = 60.0, max = 600.0))
+            Validation.validateRange(
+                "otp_expires_in",
+                otpExpiresIn,
+                Validation.RangeOpts(min = 60.0, max = 600.0),
+            )
         }
 
         return SdkClient.request<NeonAuthPhoneNumberConfig>(
@@ -325,13 +352,14 @@ internal object AuthUpdateAuthPhoneNumberPluginOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/plugins/phone-number",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "otp_expires_in" to SdkClient.omitIfNull(otpExpiresIn)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "otp_expires_in" to SdkClient.omitIfNull(otpExpiresIn),
+                    ),
                 operationId = "updateAuthPhoneNumberPlugin",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -339,8 +367,8 @@ internal object AuthUpdateAuthPhoneNumberPluginOperation {
 
 internal object AuthGetAuthOAuthProviderPluginOperation {
     /**
-     * Returns the OAuth provider plugin configuration for Neon Auth. The OAuth provider plugin lets Neon Auth act as an
-     * OAuth 2.1 authorization server for your own clients, such as MCP clients.
+     * Returns the OAuth provider plugin configuration for Neon Auth. The OAuth provider plugin lets
+     * Neon Auth act as an OAuth 2.1 authorization server for your own clients, such as MCP clients.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -349,19 +377,21 @@ internal object AuthGetAuthOAuthProviderPluginOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthProviderConfig {
-        return getAuthOAuthProviderPluginWithRawResponse(clientConfig, projectId, branchId, options).data
+        return getAuthOAuthProviderPluginWithRawResponse(clientConfig, projectId, branchId, options)
+            .data
     }
 
     /**
-     * [getAuthOAuthProviderPlugin], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getAuthOAuthProviderPlugin], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun getAuthOAuthProviderPluginWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthProviderConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -376,7 +406,7 @@ internal object AuthGetAuthOAuthProviderPluginOperation {
                 config = clientConfig,
                 operationId = "getAuthOAuthProviderPlugin",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -384,22 +414,21 @@ internal object AuthGetAuthOAuthProviderPluginOperation {
 
 internal object AuthUpdateAuthOAuthProviderPluginOperation {
     /**
-     * Updates the OAuth provider plugin configuration for Neon Auth. Only the fields provided in the request body are
-     * updated; omitted fields retain their current values. A provided `resources` list replaces the stored list. A
-     * provided `mcp` object replaces the stored MCP configuration and must include `resource`. The plugin can only be
-     * enabled on the project's root branch.
+     * Updates the OAuth provider plugin configuration for Neon Auth. Only the fields provided in
+     * the request body are updated; omitted fields retain their current values. A provided
+     * `resources` list replaces the stored list. A provided `mcp` object replaces the stored MCP
+     * configuration and must include `resource`. The plugin can only be enabled on the project's
+     * root branch.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param enabled Whether the OAuth provider plugin is enabled.
-     * @param loginPage URL of the page that authorization requests redirect to for
-     *   sign-in.
-     * @param consentPage URL of the page that authorization requests redirect to for
-     *   consent.
-     * @param mcp MCP resource configuration. When provided, `resource` is required
-     *   and the stored MCP configuration is replaced as a whole.
-     * @param resources Protected resources that clients can be linked to. When
-     *   provided, replaces the stored list.
+     * @param loginPage URL of the page that authorization requests redirect to for sign-in.
+     * @param consentPage URL of the page that authorization requests redirect to for consent.
+     * @param mcp MCP resource configuration. When provided, `resource` is required and the stored
+     *   MCP configuration is replaced as a whole.
+     * @param resources Protected resources that clients can be linked to. When provided, replaces
+     *   the stored list.
      */
     fun updateAuthOAuthProviderPlugin(
         clientConfig: ClientConfig,
@@ -410,24 +439,25 @@ internal object AuthUpdateAuthOAuthProviderPluginOperation {
         consentPage: String? = null,
         mcp: NeonAuthOAuthProviderMcpUpdate? = null,
         resources: List<NeonAuthOAuthProviderResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthProviderConfig {
         return updateAuthOAuthProviderPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            loginPage,
-            consentPage,
-            mcp,
-            resources,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                loginPage,
+                consentPage,
+                mcp,
+                resources,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthOAuthProviderPlugin], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAuthOAuthProviderPlugin], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthOAuthProviderPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -438,7 +468,7 @@ internal object AuthUpdateAuthOAuthProviderPluginOperation {
         consentPage: String? = null,
         mcp: NeonAuthOAuthProviderMcpUpdate? = null,
         resources: List<NeonAuthOAuthProviderResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthProviderConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -451,16 +481,17 @@ internal object AuthUpdateAuthOAuthProviderPluginOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/plugins/oauth-provider",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enabled" to SdkClient.omitIfNull(enabled),
-                    "login_page" to SdkClient.omitIfNull(loginPage),
-                    "consent_page" to SdkClient.omitIfNull(consentPage),
-                    "mcp" to SdkClient.omitIfNull(mcp),
-                    "resources" to SdkClient.omitIfNull(resources)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "login_page" to SdkClient.omitIfNull(loginPage),
+                        "consent_page" to SdkClient.omitIfNull(consentPage),
+                        "mcp" to SdkClient.omitIfNull(mcp),
+                        "resources" to SdkClient.omitIfNull(resources),
+                    ),
                 operationId = "updateAuthOAuthProviderPlugin",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

@@ -11,7 +11,8 @@ import dev.octri.showcase.neon.models.RestoreSnapshotResponse
 
 class SnapshotNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
+     * Creates a snapshot from the specified branch. This operation may initiate an asynchronous
+     * process.
      */
     fun create(
         projectId: String,
@@ -20,7 +21,7 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
         timestamp: String? = null,
         name: String? = null,
         expiresAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.neon.methods.SnapshotMethods.CreateSnapshotResponse {
         return dev.octri.showcase.neon.methods.SnapshotMethods.createSnapshot(
             clientConfig,
@@ -30,40 +31,49 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
             timestamp,
             name,
             expiresAt,
-            options
+            options,
         )
     }
 
     /**
-     * Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project
-     * data.
+     * Lists the snapshots for the specified project. Each snapshot represents a point-in-time
+     * backup of the project data.
      */
     fun list(
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.neon.methods.SnapshotMethods.ListSnapshotsResponse {
-        return dev.octri.showcase.neon.methods.SnapshotMethods.listSnapshots(clientConfig, projectId, options)
+        return dev.octri.showcase.neon.methods.SnapshotMethods.listSnapshots(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify the project and
-     * snapshot. Deletion is asynchronous; the response includes operation details for tracking progress.
+     * Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify
+     * the project and snapshot. Deletion is asynchronous; the response includes operation details
+     * for tracking progress.
      *
      * Deletes the specified snapshot.
      */
-    fun delete(projectId: String, snapshotId: String, options: RequestOptions? = null): OperationsResponse {
+    fun delete(
+        projectId: String,
+        snapshotId: String,
+        options: RequestOptions? = null,
+    ): OperationsResponse {
         return dev.octri.showcase.neon.methods.SnapshotMethods.deleteSnapshot(
             clientConfig,
             projectId,
             snapshotId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to
-     * change; omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200
-     * response returns the updated snapshot.
+     * Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with
+     * the fields to change; omitting `expires_at` leaves the current expiration unchanged, while
+     * sending `null` clears it. A 200 response returns the updated snapshot.
      *
      * Updates the specified snapshot.
      */
@@ -71,20 +81,20 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         snapshotId: String,
         snapshot: dev.octri.showcase.neon.methods.SnapshotMethods.SnapshotUpdateRequestSnapshot,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): dev.octri.showcase.neon.methods.SnapshotMethods.UpdateSnapshotResponse {
         return dev.octri.showcase.neon.methods.SnapshotMethods.updateSnapshot(
             clientConfig,
             projectId,
             snapshotId,
             snapshot,
-            options
+            options,
         )
     }
 
     /**
-     * Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace the
-     * original branch.
+     * Restores the specified snapshot to a new branch, and optionally finalizes the restore
+     * operation to replace the original branch.
      */
     fun restore(
         projectId: String,
@@ -93,7 +103,7 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
         name2: String? = null,
         targetBranchId: String? = null,
         finalizeRestore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RestoreSnapshotResponse {
         return dev.octri.showcase.neon.methods.SnapshotMethods.restoreSnapshot(
             clientConfig,
@@ -103,48 +113,60 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
             name2,
             targetBranchId,
             finalizeRestore,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
+     * Returns the backup schedule for the specified branch, including the configured snapshot
+     * frequencies.
      */
-    fun getSchedule(projectId: String, branchId: String, options: RequestOptions? = null): BackupSchedule {
+    fun getSchedule(
+        projectId: String,
+        branchId: String,
+        options: RequestOptions? = null,
+    ): BackupSchedule {
         return dev.octri.showcase.neon.methods.SnapshotMethods.getSnapshotSchedule(
             clientConfig,
             projectId,
             branchId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the backup schedule for the specified branch. The schedule defines how often automatic snapshots are
-     * created (for example, `daily` or `weekly`). Requires a paid plan.
+     * Updates the backup schedule for the specified branch. The schedule defines how often
+     * automatic snapshots are created (for example, `daily` or `weekly`). Requires a paid plan.
      */
     fun setSchedule(
         projectId: String,
         branchId: String,
         schedule: List<BackupScheduleItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
         return dev.octri.showcase.neon.methods.SnapshotMethods.setSnapshotSchedule(
             clientConfig,
             projectId,
             branchId,
             schedule,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [SnapshotNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [SnapshotNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
+         * Creates a snapshot from the specified branch. This operation may initiate an asynchronous
+         * process.
          */
         fun create(
             projectId: String,
@@ -153,7 +175,7 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
             timestamp: String? = null,
             name: String? = null,
             expiresAt: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.neon.methods.SnapshotMethods.CreateSnapshotResponse> {
             return dev.octri.showcase.neon.methods.SnapshotMethods.createSnapshotWithRawResponse(
                 clientConfig,
@@ -163,48 +185,49 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
                 timestamp,
                 name,
                 expiresAt,
-                options
+                options,
             )
         }
 
         /**
-         * Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project
-         * data.
+         * Lists the snapshots for the specified project. Each snapshot represents a point-in-time
+         * backup of the project data.
          */
         fun list(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.neon.methods.SnapshotMethods.ListSnapshotsResponse> {
             return dev.octri.showcase.neon.methods.SnapshotMethods.listSnapshotsWithRawResponse(
                 clientConfig,
                 projectId,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify the project and
-         * snapshot. Deletion is asynchronous; the response includes operation details for tracking progress.
+         * Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to
+         * identify the project and snapshot. Deletion is asynchronous; the response includes
+         * operation details for tracking progress.
          *
          * Deletes the specified snapshot.
          */
         fun delete(
             projectId: String,
             snapshotId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OperationsResponse> {
             return dev.octri.showcase.neon.methods.SnapshotMethods.deleteSnapshotWithRawResponse(
                 clientConfig,
                 projectId,
                 snapshotId,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to
-         * change; omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200
-         * response returns the updated snapshot.
+         * Updates the name or expiration time of a project snapshot. Supply the `snapshot` object
+         * with the fields to change; omitting `expires_at` leaves the current expiration unchanged,
+         * while sending `null` clears it. A 200 response returns the updated snapshot.
          *
          * Updates the specified snapshot.
          */
@@ -212,20 +235,20 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             snapshotId: String,
             snapshot: dev.octri.showcase.neon.methods.SnapshotMethods.SnapshotUpdateRequestSnapshot,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<dev.octri.showcase.neon.methods.SnapshotMethods.UpdateSnapshotResponse> {
             return dev.octri.showcase.neon.methods.SnapshotMethods.updateSnapshotWithRawResponse(
                 clientConfig,
                 projectId,
                 snapshotId,
                 snapshot,
-                options
+                options,
             )
         }
 
         /**
-         * Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace
-         * the original branch.
+         * Restores the specified snapshot to a new branch, and optionally finalizes the restore
+         * operation to replace the original branch.
          */
         fun restore(
             projectId: String,
@@ -234,7 +257,7 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
             name2: String? = null,
             targetBranchId: String? = null,
             finalizeRestore: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<RestoreSnapshotResponse> {
             return dev.octri.showcase.neon.methods.SnapshotMethods.restoreSnapshotWithRawResponse(
                 clientConfig,
@@ -244,44 +267,46 @@ class SnapshotNamespace(private val clientConfig: ClientConfig) {
                 name2,
                 targetBranchId,
                 finalizeRestore,
-                options
+                options,
             )
         }
 
         /**
-         * Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
+         * Returns the backup schedule for the specified branch, including the configured snapshot
+         * frequencies.
          */
         fun getSchedule(
             projectId: String,
             branchId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BackupSchedule> {
-            return dev.octri.showcase.neon.methods.SnapshotMethods.getSnapshotScheduleWithRawResponse(
-                clientConfig,
-                projectId,
-                branchId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.SnapshotMethods
+                .getSnapshotScheduleWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    branchId,
+                    options,
+                )
         }
 
         /**
-         * Updates the backup schedule for the specified branch. The schedule defines how often automatic snapshots are
-         * created (for example, `daily` or `weekly`). Requires a paid plan.
+         * Updates the backup schedule for the specified branch. The schedule defines how often
+         * automatic snapshots are created (for example, `daily` or `weekly`). Requires a paid plan.
          */
         fun setSchedule(
             projectId: String,
             branchId: String,
             schedule: List<BackupScheduleItem>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyResponse> {
-            return dev.octri.showcase.neon.methods.SnapshotMethods.setSnapshotScheduleWithRawResponse(
-                clientConfig,
-                projectId,
-                branchId,
-                schedule,
-                options
-            )
+            return dev.octri.showcase.neon.methods.SnapshotMethods
+                .setSnapshotScheduleWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    branchId,
+                    schedule,
+                    options,
+                )
         }
-
     }
 }

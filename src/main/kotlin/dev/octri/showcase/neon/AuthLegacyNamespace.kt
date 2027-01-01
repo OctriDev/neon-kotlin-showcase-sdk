@@ -19,11 +19,10 @@ import kotlin.Deprecated
 
 class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
-     * Use this endpoint if the frontend integration flow can't be used.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled
+     * for March 1, 2026. Use this endpoint if the frontend integration flow can't be used.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -33,7 +32,7 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         branchId: String,
         databaseName: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateIntegrationResponse {
         return dev.octri.showcase.neon.methods.AuthLegacy.createAuthLegacyIntegration(
             clientConfig,
@@ -42,36 +41,34 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             branchId,
             databaseName,
             roleName,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
-     * 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal
+     * scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun listRedirectUriWhitelistDomains(
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthRedirectURIWhitelistResponse {
         return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyRedirectUriWhitelistDomains(
             clientConfig,
             projectId,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
-     * 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal
+     * scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -79,23 +76,22 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.neon.methods.AuthLegacy.addAuthLegacyDomainToRedirectUriWhitelist(
             clientConfig,
             projectId,
             domain,
             authProvider,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
-     * 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal
+     * scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -103,41 +99,42 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return dev.octri.showcase.neon.methods.AuthLegacy.deleteAuthLegacyDomainFromRedirectUriWhitelist(
-            clientConfig,
-            projectId,
-            authProvider,
-            domains,
-            options
-        )
+        return dev.octri.showcase.neon.methods.AuthLegacy
+            .deleteAuthLegacyDomainFromRedirectUriWhitelist(
+                clientConfig,
+                projectId,
+                authProvider,
+                domains,
+                options,
+            )
     }
 
     /**
-     * Generates SDK or API Keys for the auth provider. These might be called different things depending on the auth
-     * provider you're using, but are generally used for setting up the frontend and backend SDKs.
+     * Generates SDK or API Keys for the auth provider. These might be called different things
+     * depending on the auth provider you're using, but are generally used for setting up the
+     * frontend and backend SDKs.
      */
     fun createProviderSdkKeys(
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateIntegrationResponse {
         return dev.octri.showcase.neon.methods.AuthLegacy.createAuthLegacyProviderSdkKeys(
             clientConfig,
             projectId,
             authProvider,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal scheduled for March 1, 2026.
-     * The user will be created in your neon_auth.users_sync table and automatically propagated to your auth project,
-     * whether Neon-managed or provider-owned.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal
+     * scheduled for March 1, 2026. The user will be created in your neon_auth.users_sync table and
+     * automatically propagated to your auth project, whether Neon-managed or provider-owned.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -146,7 +143,7 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         authProvider: NeonAuthSupportedAuthProvider,
         email: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateNewUserResponse {
         return dev.octri.showcase.neon.methods.AuthLegacy.createAuthLegacyUser(
             clientConfig,
@@ -154,16 +151,15 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             authProvider,
             email,
             name,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}` instead. Removal
-     * scheduled for March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}`
+     * instead. Removal scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -172,57 +168,67 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             clientConfig,
             projectId,
             authUserId,
-            options
+            options,
         )
     }
 
-    /**
-     * Transfers ownership of your Neon-managed auth project to your own auth provider account.
-     */
+    /** Transfers ownership of your Neon-managed auth project to your own auth provider account. */
     fun transferProvider(
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthTransferAuthProviderProjectResponse {
         return dev.octri.showcase.neon.methods.AuthLegacy.transferAuthLegacyProvider(
             clientConfig,
             projectId,
             authProvider,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled
+     * for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    fun listIntegrations(projectId: String, options: RequestOptions? = null): ListNeonAuthIntegrationsResponse {
-        return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyIntegrations(clientConfig, projectId, options)
+    fun listIntegrations(
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ListNeonAuthIntegrationsResponse {
+        return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyIntegrations(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead.
+     * Removal scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    fun listOauthProviders(projectId: String, options: RequestOptions? = null): ListNeonAuthOauthProvidersResponse {
-        return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyOauthProviders(clientConfig, projectId, options)
+    fun listOauthProviders(
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ListNeonAuthOauthProvidersResponse {
+        return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyOauthProviders(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead.
+     * Removal scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -232,7 +238,7 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider {
         return dev.octri.showcase.neon.methods.AuthLegacy.addAuthLegacyOauthProvider(
             clientConfig,
@@ -241,16 +247,16 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             clientId,
             clientSecret,
             microsoftTenantId,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
-     * Removal scheduled for March 1, 2026.
+     * Deprecated. Use
+     * `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
+     * instead. Removal scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -260,7 +266,7 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider {
         return dev.octri.showcase.neon.methods.AuthLegacy.updateAuthLegacyOauthProvider(
             clientConfig,
@@ -269,75 +275,81 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             clientId,
             clientSecret,
             microsoftTenantId,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
-     * Removal scheduled for March 1, 2026.
+     * Deprecated. Use
+     * `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
+     * instead. Removal scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun deleteOauthProvider(
         projectId: String,
         oauthProviderId: NeonAuthOauthProviderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.neon.methods.AuthLegacy.deleteAuthLegacyOauthProvider(
             clientConfig,
             projectId,
             oauthProviderId,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+     * Removal scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
-    fun getEmailServer(projectId: String, options: RequestOptions? = null): NeonAuthEmailServerConfigResponse {
-        return dev.octri.showcase.neon.methods.AuthLegacy.getAuthLegacyEmailServer(clientConfig, projectId, options)
+    fun getEmailServer(
+        projectId: String,
+        options: RequestOptions? = null,
+    ): NeonAuthEmailServerConfigResponse {
+        return dev.octri.showcase.neon.methods.AuthLegacy.getAuthLegacyEmailServer(
+            clientConfig,
+            projectId,
+            options,
+        )
     }
 
     /**
-     * Updates the email server configuration for a Neon project. This operation is closing down and will be removed on
-     * March 1, 2026. Use `PATCH /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+     * Updates the email server configuration for a Neon project. This operation is closing down and
+     * will be removed on March 1, 2026. Use `PATCH
+     * /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
      *
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+     * Removal scheduled for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun updateEmailServer(
         projectId: String,
         body: NeonAuthEmailServerConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailServerConfigResponse {
         return dev.octri.showcase.neon.methods.AuthLegacy.updateAuthLegacyEmailServer(
             clientConfig,
             projectId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled
+     * for March 1, 2026.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -345,28 +357,34 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         deleteData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.neon.methods.AuthLegacy.deleteAuthLegacyIntegration(
             clientConfig,
             projectId,
             authProvider,
             deleteData,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [AuthLegacyNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [AuthLegacyNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
-         * Use this endpoint if the frontend integration flow can't be used.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal
+         * scheduled for March 1, 2026. Use this endpoint if the frontend integration flow can't be
+         * used.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -376,45 +394,45 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             branchId: String,
             databaseName: String? = null,
             roleName: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthCreateIntegrationResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.createAuthLegacyIntegrationWithRawResponse(
-                clientConfig,
-                authProvider,
-                projectId,
-                branchId,
-                databaseName,
-                roleName,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .createAuthLegacyIntegrationWithRawResponse(
+                    clientConfig,
+                    authProvider,
+                    projectId,
+                    branchId,
+                    databaseName,
+                    roleName,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for
-         * March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead.
+         * Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         fun listRedirectUriWhitelistDomains(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthRedirectURIWhitelistResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyRedirectUriWhitelistDomainsWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .listAuthLegacyRedirectUriWhitelistDomainsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for
-         * March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead.
+         * Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -422,23 +440,23 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             domain: String,
             authProvider: NeonAuthSupportedAuthProvider,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.addAuthLegacyDomainToRedirectUriWhitelistWithRawResponse(
-                clientConfig,
-                projectId,
-                domain,
-                authProvider,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .addAuthLegacyDomainToRedirectUriWhitelistWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    domain,
+                    authProvider,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for
-         * March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead.
+         * Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -446,41 +464,44 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             authProvider: NeonAuthSupportedAuthProvider,
             domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.deleteAuthLegacyDomainFromRedirectUriWhitelistWithRawResponse(
-                clientConfig,
-                projectId,
-                authProvider,
-                domains,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .deleteAuthLegacyDomainFromRedirectUriWhitelistWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    authProvider,
+                    domains,
+                    options,
+                )
         }
 
         /**
-         * Generates SDK or API Keys for the auth provider. These might be called different things depending on the auth
-         * provider you're using, but are generally used for setting up the frontend and backend SDKs.
+         * Generates SDK or API Keys for the auth provider. These might be called different things
+         * depending on the auth provider you're using, but are generally used for setting up the
+         * frontend and backend SDKs.
          */
         fun createProviderSdkKeys(
             projectId: String,
             authProvider: NeonAuthSupportedAuthProvider,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthCreateIntegrationResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.createAuthLegacyProviderSdkKeysWithRawResponse(
-                clientConfig,
-                projectId,
-                authProvider,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .createAuthLegacyProviderSdkKeysWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    authProvider,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal scheduled for March
-         * 1, 2026. The user will be created in your neon_auth.users_sync table and automatically propagated to your
-         * auth project, whether Neon-managed or provider-owned.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal
+         * scheduled for March 1, 2026. The user will be created in your neon_auth.users_sync table
+         * and automatically propagated to your auth project, whether Neon-managed or
+         * provider-owned.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -489,7 +510,7 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             authProvider: NeonAuthSupportedAuthProvider,
             email: String,
             name: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthCreateNewUserResponse> {
             return dev.octri.showcase.neon.methods.AuthLegacy.createAuthLegacyUserWithRawResponse(
                 clientConfig,
@@ -497,25 +518,28 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
                 authProvider,
                 email,
                 name,
-                options
+                options,
             )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}` instead. Removal
-         * scheduled for March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}`
+         * instead. Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
-        fun deleteUser(projectId: String, authUserId: String, options: RequestOptions? = null): SdkResponse<Unit> {
+        fun deleteUser(
+            projectId: String,
+            authUserId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Unit> {
             return dev.octri.showcase.neon.methods.AuthLegacy.deleteAuthLegacyUserWithRawResponse(
                 clientConfig,
                 projectId,
                 authUserId,
-                options
+                options,
             )
         }
 
@@ -525,61 +549,62 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
         fun transferProvider(
             projectId: String,
             authProvider: NeonAuthSupportedAuthProvider,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthTransferAuthProviderProjectResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.transferAuthLegacyProviderWithRawResponse(
-                clientConfig,
-                projectId,
-                authProvider,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .transferAuthLegacyProviderWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    authProvider,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal
+         * scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         fun listIntegrations(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListNeonAuthIntegrationsResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyIntegrationsWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .listAuthLegacyIntegrationsWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled
-         * for March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers`
+         * instead. Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         fun listOauthProviders(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListNeonAuthOauthProvidersResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.listAuthLegacyOauthProvidersWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .listAuthLegacyOauthProvidersWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled
-         * for March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers`
+         * instead. Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -589,25 +614,26 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             clientId: String? = null,
             clientSecret: String? = null,
             microsoftTenantId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthOauthProvider> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.addAuthLegacyOauthProviderWithRawResponse(
-                clientConfig,
-                projectId,
-                id,
-                clientId,
-                clientSecret,
-                microsoftTenantId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .addAuthLegacyOauthProviderWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    id,
+                    clientId,
+                    clientSecret,
+                    microsoftTenantId,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
+         * Deprecated. Use
+         * `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
          * instead. Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -617,91 +643,94 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             clientId: String? = null,
             clientSecret: String? = null,
             microsoftTenantId: String? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthOauthProvider> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.updateAuthLegacyOauthProviderWithRawResponse(
-                clientConfig,
-                projectId,
-                oauthProviderId,
-                clientId,
-                clientSecret,
-                microsoftTenantId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .updateAuthLegacyOauthProviderWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    oauthProviderId,
+                    clientId,
+                    clientSecret,
+                    microsoftTenantId,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
+         * Deprecated. Use
+         * `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
          * instead. Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         fun deleteOauthProvider(
             projectId: String,
             oauthProviderId: NeonAuthOauthProviderId,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.deleteAuthLegacyOauthProviderWithRawResponse(
-                clientConfig,
-                projectId,
-                oauthProviderId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .deleteAuthLegacyOauthProviderWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    oauthProviderId,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled
-         * for March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider`
+         * instead. Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         fun getEmailServer(
             projectId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthEmailServerConfigResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.getAuthLegacyEmailServerWithRawResponse(
-                clientConfig,
-                projectId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .getAuthLegacyEmailServerWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    options,
+                )
         }
 
         /**
-         * Updates the email server configuration for a Neon project. This operation is closing down and will be removed
-         * on March 1, 2026. Use `PATCH /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+         * Updates the email server configuration for a Neon project. This operation is closing down
+         * and will be removed on March 1, 2026. Use `PATCH
+         * /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
          *
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled
-         * for March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider`
+         * instead. Removal scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
         fun updateEmailServer(
             projectId: String,
             body: NeonAuthEmailServerConfig,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<NeonAuthEmailServerConfigResponse> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.updateAuthLegacyEmailServerWithRawResponse(
-                clientConfig,
-                projectId,
-                body,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .updateAuthLegacyEmailServerWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+         * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal
+         * scheduled for March 1, 2026.
          *
-         * @deprecated This operation is deprecated and may be removed in a future
-         *   release.
+         * @deprecated This operation is deprecated and may be removed in a future release.
          */
         @Deprecated("This operation is deprecated and may be removed in a future release.")
         @Suppress("DEPRECATION")
@@ -709,16 +738,16 @@ class AuthLegacyNamespace(private val clientConfig: ClientConfig) {
             projectId: String,
             authProvider: NeonAuthSupportedAuthProvider,
             deleteData: Boolean? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.neon.methods.AuthLegacy.deleteAuthLegacyIntegrationWithRawResponse(
-                clientConfig,
-                projectId,
-                authProvider,
-                deleteData,
-                options
-            )
+            return dev.octri.showcase.neon.methods.AuthLegacy
+                .deleteAuthLegacyIntegrationWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    authProvider,
+                    deleteData,
+                    options,
+                )
         }
-
     }
 }

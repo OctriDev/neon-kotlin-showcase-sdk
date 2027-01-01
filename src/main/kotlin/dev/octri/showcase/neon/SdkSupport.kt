@@ -13,8 +13,8 @@ import java.nio.file.StandardCopyOption
 import kotlin.reflect.KProperty1
 
 /**
- * What the API sends bit by bit, each item as it arrives. Reading to the end closes the
- * connection. A caller that may stop earlier reads it in [use], which closes it then.
+ * What the API sends bit by bit, each item as it arrives. Reading to the end closes the connection.
+ * A caller that may stop earlier reads it in [use], which closes it then.
  */
 class SdkStream<out T>
 internal constructor(
@@ -47,10 +47,11 @@ internal fun <R, T, S : Any> sdkPages(
 }
 
 /** The items of all pages, one after the other. */
-
 internal fun <T> sdkItems(pages: Sequence<SdkPage<*, T>>): Sequence<T> = pages.flatMap { it.items }
 
-/** Writes [file] through [write]. It appears once it is complete, and not at all when that fails. */
+/**
+ * Writes [file] through [write]. It appears once it is complete, and not at all when that fails.
+ */
 internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
     val partial = file.resolveSibling("${file.fileName}.part-${java.util.UUID.randomUUID()}")
     try {
@@ -65,9 +66,12 @@ internal inline fun sdkSave(file: Path, write: (OutputStream) -> Unit) {
 internal fun <T : Any> sdkNulls(model: T, fields: Set<KProperty1<T, Any?>>): Map<String, Any?> {
     if (fields.isEmpty()) return emptyMap()
     val names =
-        model::class.constructors.flatMap { it.parameters }.associate { parameter ->
-            val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
-            parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
-        }
+        model::class
+            .constructors
+            .flatMap { it.parameters }
+            .associate { parameter ->
+                val renamed = parameter.annotations.filterIsInstance<JsonProperty>()
+                parameter.name to (renamed.firstOrNull()?.value ?: parameter.name)
+            }
     return fields.filter { it.get(model) == null }.associate { (names[it.name] ?: it.name) to null }
 }

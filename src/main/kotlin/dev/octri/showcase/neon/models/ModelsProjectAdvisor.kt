@@ -9,56 +9,35 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.neon.SdkResource
 
 data class AdvisorIssue(
-    /**
-     * Unique identifier for the issue type
-     */
+    /** Unique identifier for the issue type */
     val name: String,
-    /**
-     * Human-readable title
-     */
+    /** Human-readable title */
     val title: String,
-    /**
-     * Severity level of the issue
-     */
+    /** Severity level of the issue */
     val level: String,
-    /**
-     * Whether this issue affects external API exposure or is internal only
-     */
+    /** Whether this issue affects external API exposure or is internal only */
     val facing: AdvisorIssueFacingEnum,
-    /**
-     * Categories this issue belongs to
-     */
+    /** Categories this issue belongs to */
     val categories: List<AdvisorCategory>,
-    /**
-     * Detailed description of what this check detects
-     */
+    /** Detailed description of what this check detects */
     val description: String,
-    /**
-     * Specific details about this instance of the issue
-     */
+    /** Specific details about this instance of the issue */
     val detail: String,
-    /**
-     * URL to documentation on how to fix this issue
-     */
+    /** URL to documentation on how to fix this issue */
     val remediation: String,
-    /**
-     * Additional context-specific metadata
-     */
+    /** Additional context-specific metadata */
     val metadata: Map<String, Any>,
-    /**
-     * Unique key for caching this issue result
-     */
-    @JsonProperty("cache_key") val cacheKey: String
+    /** Unique key for caching this issue result */
+    @JsonProperty("cache_key") val cacheKey: String,
 ) : SdkResource()
 
-/**
- * Whether this issue affects external API exposure or is internal only
- */
-class AdvisorIssueFacingEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AdvisorIssueFacingEnum && value == other.value
+/** Whether this issue affects external API exposure or is internal only */
+class AdvisorIssueFacingEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AdvisorIssueFacingEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -67,18 +46,17 @@ class AdvisorIssueFacingEnum private constructor(
         @JvmField val INTERNAL = AdvisorIssueFacingEnum("INTERNAL")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdvisorIssueFacingEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdvisorIssueFacingEnum(value)
     }
 }
 
-/**
- * Category of an advisor issue
- */
-class AdvisorCategory private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Category of an advisor issue */
+class AdvisorCategory private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is AdvisorCategory && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -87,6 +65,7 @@ class AdvisorCategory private constructor(
         @JvmField val PERFORMANCE = AdvisorCategory("PERFORMANCE")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AdvisorCategory(value)
+        @JvmStatic
+        fun fromValue(value: String) = AdvisorCategory(value)
     }
 }

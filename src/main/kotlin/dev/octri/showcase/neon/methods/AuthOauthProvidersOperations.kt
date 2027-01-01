@@ -24,17 +24,21 @@ internal object AuthListAuthOauthProvidersOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNeonAuthOauthProvidersResponse {
-        return listAuthOauthProvidersWithRawResponse(clientConfig, projectId, branchId, options).data
+        return listAuthOauthProvidersWithRawResponse(clientConfig, projectId, branchId, options)
+            .data
     }
 
-    /** [listAuthOauthProviders], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAuthOauthProviders], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listAuthOauthProvidersWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNeonAuthOauthProvidersResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -49,7 +53,7 @@ internal object AuthListAuthOauthProvidersOperation {
                 config = clientConfig,
                 operationId = "listAuthOauthProviders",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -57,19 +61,18 @@ internal object AuthListAuthOauthProvidersOperation {
 
 internal object AuthAddAuthOauthProviderOperation {
     /**
-     * Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After adding, users can
-     * authenticate using the configured provider.
+     * Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After
+     * adding, users can authenticate using the configured provider.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param id OAuth provider to configure for Neon Auth. Known values: `google`,
-     *   `github`, `microsoft`, `vercel`.
-     * @param clientId The client ID issued by the OAuth provider for your
-     *   application. Used to identify the application during the OAuth flow.
+     * @param id OAuth provider to configure for Neon Auth. Known values: `google`, `github`,
+     *   `microsoft`, `vercel`.
+     * @param clientId The client ID issued by the OAuth provider for your application. Used to
+     *   identify the application during the OAuth flow.
      * @param clientSecret OAuth client secret for the provider.
-     * @param microsoftTenantId Tenant ID for the Microsoft OAuth provider. Only
-     *   relevant when the OAuth provider is Microsoft; omit or leave blank for other
-     *   providers.
+     * @param microsoftTenantId Tenant ID for the Microsoft OAuth provider. Only relevant when the
+     *   OAuth provider is Microsoft; omit or leave blank for other providers.
      */
     fun addAuthOauthProvider(
         clientConfig: ClientConfig,
@@ -79,21 +82,25 @@ internal object AuthAddAuthOauthProviderOperation {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider {
         return addAuthOauthProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            id,
-            clientId,
-            clientSecret,
-            microsoftTenantId,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                id,
+                clientId,
+                clientSecret,
+                microsoftTenantId,
+                options,
+            )
+            .data
     }
 
-    /** [addAuthOauthProvider], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addAuthOauthProvider], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun addAuthOauthProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -102,7 +109,7 @@ internal object AuthAddAuthOauthProviderOperation {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOauthProvider> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -115,15 +122,16 @@ internal object AuthAddAuthOauthProviderOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/oauth_providers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "id" to id,
-                    "client_id" to SdkClient.omitIfNull(clientId),
-                    "client_secret" to SdkClient.omitIfNull(clientSecret),
-                    "microsoft_tenant_id" to
-                            SdkClient.omitIfNull(microsoftTenantId)),
+                body =
+                    SdkClient.bodyMap(
+                        "id" to id,
+                        "client_id" to SdkClient.omitIfNull(clientId),
+                        "client_secret" to SdkClient.omitIfNull(clientSecret),
+                        "microsoft_tenant_id" to SdkClient.omitIfNull(microsoftTenantId),
+                    ),
                 operationId = "addAuthOauthProvider",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -136,13 +144,12 @@ internal object AuthUpdateAuthOauthProviderOperation {
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param oauthProviderId The OAuth provider ID
-     * @param clientId The OAuth client ID registered with the provider. Omit to keep
-     *   the currently configured value.
-     * @param clientSecret OAuth client secret for the provider. Omit to leave the
-     *   existing secret unchanged.
-     * @param microsoftTenantId The tenant ID scoping the Microsoft OAuth provider.
-     *   Supply this field when the provider type is microsoft; it has no effect for
-     *   other provider types.
+     * @param clientId The OAuth client ID registered with the provider. Omit to keep the currently
+     *   configured value.
+     * @param clientSecret OAuth client secret for the provider. Omit to leave the existing secret
+     *   unchanged.
+     * @param microsoftTenantId The tenant ID scoping the Microsoft OAuth provider. Supply this
+     *   field when the provider type is microsoft; it has no effect for other provider types.
      */
     fun updateAuthOauthProvider(
         clientConfig: ClientConfig,
@@ -152,22 +159,24 @@ internal object AuthUpdateAuthOauthProviderOperation {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider {
         return updateAuthOauthProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            oauthProviderId,
-            clientId,
-            clientSecret,
-            microsoftTenantId,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                oauthProviderId,
+                clientId,
+                clientSecret,
+                microsoftTenantId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthOauthProvider], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateAuthOauthProvider], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthOauthProviderWithRawResponse(
         clientConfig: ClientConfig,
@@ -177,7 +186,7 @@ internal object AuthUpdateAuthOauthProviderOperation {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOauthProvider> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -191,14 +200,15 @@ internal object AuthUpdateAuthOauthProviderOperation {
                     "/oauth_providers" +
                     "/${SdkClient.encodePathSegment(oauthProviderId, name = "oauth_provider_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "client_id" to SdkClient.omitIfNull(clientId),
-                    "client_secret" to SdkClient.omitIfNull(clientSecret),
-                    "microsoft_tenant_id" to
-                            SdkClient.omitIfNull(microsoftTenantId)),
+                body =
+                    SdkClient.bodyMap(
+                        "client_id" to SdkClient.omitIfNull(clientId),
+                        "client_secret" to SdkClient.omitIfNull(clientSecret),
+                        "microsoft_tenant_id" to SdkClient.omitIfNull(microsoftTenantId),
+                    ),
                 operationId = "updateAuthOauthProvider",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -217,20 +227,28 @@ internal object AuthDeleteAuthOauthProviderOperation {
         projectId: String,
         branchId: String,
         oauthProviderId: NeonAuthOauthProviderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteAuthOauthProviderWithRawResponse(clientConfig, projectId, branchId, oauthProviderId, options).data
+        return deleteAuthOauthProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                oauthProviderId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAuthOauthProvider], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteAuthOauthProvider], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteAuthOauthProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         oauthProviderId: NeonAuthOauthProviderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -247,7 +265,7 @@ internal object AuthDeleteAuthOauthProviderOperation {
                 operationId = "deleteAuthOauthProvider",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

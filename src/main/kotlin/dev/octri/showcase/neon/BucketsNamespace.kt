@@ -14,15 +14,16 @@ import dev.octri.showcase.neon.models.PresignResponse
 
 class BucketsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new branchable object storage bucket on the specified branch. Buckets are managed by the Neon Platform
-     * branchable object storage service. **Note**: This endpoint is currently in Beta.
+     * Creates a new branchable object storage bucket on the specified branch. Buckets are managed
+     * by the Neon Platform branchable object storage service. **Note**: This endpoint is currently
+     * in Beta.
      */
     fun create(
         projectId: String,
         branchId: String,
         name: String,
         accessLevel: BucketCreateRequestAccessLevelEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BucketResponse {
         return dev.octri.showcase.neon.methods.Buckets.createBuckets(
             clientConfig,
@@ -30,37 +31,53 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             branchId,
             name,
             accessLevel,
-            options
+            options,
         )
     }
 
     /**
-     * Lists branchable object storage buckets visible on the specified branch, including those inherited from ancestor
-     * branches. **Note**: This endpoint is currently in Beta.
+     * Lists branchable object storage buckets visible on the specified branch, including those
+     * inherited from ancestor branches. **Note**: This endpoint is currently in Beta.
      */
-    fun list(projectId: String, branchId: String, options: RequestOptions? = null): BucketsListResponse {
-        return dev.octri.showcase.neon.methods.Buckets.listBuckets(clientConfig, projectId, branchId, options)
+    fun list(
+        projectId: String,
+        branchId: String,
+        options: RequestOptions? = null,
+    ): BucketsListResponse {
+        return dev.octri.showcase.neon.methods.Buckets.listBuckets(
+            clientConfig,
+            projectId,
+            branchId,
+            options,
+        )
     }
 
     /**
-     * Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in Beta.
+     * Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in
+     * Beta.
      */
-    fun delete(projectId: String, branchId: String, bucketName: String, options: RequestOptions? = null): Unit {
+    fun delete(
+        projectId: String,
+        branchId: String,
+        bucketName: String,
+        options: RequestOptions? = null,
+    ): Unit {
         return dev.octri.showcase.neon.methods.Buckets.deleteBuckets(
             clientConfig,
             projectId,
             branchId,
             bucketName,
-            options
+            options,
         )
     }
 
     /**
-     * Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
-     * branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
-     * supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
-     * folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**:
-     * This endpoint is currently in Beta.
+     * Lists objects visible in the named bucket on the specified branch, including those inherited
+     * from ancestor branches. Listing is served by the user's session (no customer S3 credentials
+     * required). When `delimiter` is supplied (typically `/`), keys are collapsed into common
+     * prefixes (`folders`) so callers can render a folder-style browser; keys that do not contain
+     * the delimiter after `prefix` are returned as `objects`. **Note**: This endpoint is currently
+     * in Beta.
      */
     fun listObjects(
         projectId: String,
@@ -70,7 +87,7 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
         delimiter: String? = null,
         cursor: String? = null,
         limit: Int? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BucketObjectsListResponse {
         return dev.octri.showcase.neon.methods.Buckets.listBucketsObjects(
             clientConfig,
@@ -81,16 +98,17 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             delimiter,
             cursor,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
-     * branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
-     * supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
-     * folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**:
-     * This endpoint is currently in Beta.
+     * Lists objects visible in the named bucket on the specified branch, including those inherited
+     * from ancestor branches. Listing is served by the user's session (no customer S3 credentials
+     * required). When `delimiter` is supplied (typically `/`), keys are collapsed into common
+     * prefixes (`folders`) so callers can render a folder-style browser; keys that do not contain
+     * the delimiter after `prefix` are returned as `objects`. **Note**: This endpoint is currently
+     * in Beta.
      */
     fun listObjectsPaginated(
         projectId: String,
@@ -100,7 +118,7 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
         delimiter: String? = null,
         cursor: String? = null,
         limit: Int? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BucketObject> {
         return dev.octri.showcase.neon.methods.Buckets.listBucketsObjectsPaginated(
             clientConfig,
@@ -111,16 +129,17 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             delimiter,
             cursor,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
-     * branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
-     * supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
-     * folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**:
-     * This endpoint is currently in Beta.
+     * Lists objects visible in the named bucket on the specified branch, including those inherited
+     * from ancestor branches. Listing is served by the user's session (no customer S3 credentials
+     * required). When `delimiter` is supplied (typically `/`), keys are collapsed into common
+     * prefixes (`folders`) so callers can render a folder-style browser; keys that do not contain
+     * the delimiter after `prefix` are returned as `objects`. **Note**: This endpoint is currently
+     * in Beta.
      */
     fun listObjectsPages(
         projectId: String,
@@ -130,7 +149,7 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
         delimiter: String? = null,
         cursor: String? = null,
         limit: Int? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<SdkPage<BucketObjectsListResponse, BucketObject>> {
         return dev.octri.showcase.neon.methods.Buckets.listBucketsObjectsPages(
             clientConfig,
@@ -141,20 +160,20 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             delimiter,
             cursor,
             limit,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the named object from the bucket on the specified branch. Served by the user's session (no customer S3
-     * credentials required). **Note**: This endpoint is currently in Beta.
+     * Deletes the named object from the bucket on the specified branch. Served by the user's
+     * session (no customer S3 credentials required). **Note**: This endpoint is currently in Beta.
      */
     fun deleteObject(
         projectId: String,
         branchId: String,
         bucketName: String,
         objectKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.neon.methods.Buckets.deleteBucketsObject(
             clientConfig,
@@ -162,23 +181,24 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             branchId,
             bucketName,
             objectKey,
-            options
+            options,
         )
     }
 
     /**
-     * Streams the raw bytes of the named object from the bucket on the specified branch, including objects inherited
-     * from ancestor branches. Served by the user's session (no customer S3 credentials required). The body is returned
-     * as `application/octet-stream` so a browser treats it as a download; the `Content-Length` and `ETag` response
-     * headers echo the stored object metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES RULE (#7029): the
-     * successful 200 body is the raw…
+     * Streams the raw bytes of the named object from the bucket on the specified branch, including
+     * objects inherited from ancestor branches. Served by the user's session (no customer S3
+     * credentials required). The body is returned as `application/octet-stream` so a browser treats
+     * it as a download; the `Content-Length` and `ETag` response headers echo the stored object
+     * metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES RULE (#7029): the successful
+     * 200 body is the raw…
      */
     fun getObject(
         projectId: String,
         branchId: String,
         bucketName: String,
         objectKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
         return dev.octri.showcase.neon.methods.Buckets.getBucketsObject(
             clientConfig,
@@ -186,15 +206,16 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             branchId,
             bucketName,
             objectKey,
-            options
+            options,
         )
     }
 
     /**
-     * Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single call. Intended to
-     * back a "delete folder" action in an object browser: a `prefix` of `app/avatars/` removes every object beneath
-     * that folder. Served by the user's session (no customer S3 credentials required). `prefix` must be non-empty, end
-     * with `/`, be at most 1024 bytes, and contain no control characters - a partial-segment prefix cannot accidentally
+     * Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single
+     * call. Intended to back a "delete folder" action in an object browser: a `prefix` of
+     * `app/avatars/` removes every object beneath that folder. Served by the user's session (no
+     * customer S3 credentials required). `prefix` must be non-empty, end with `/`, be at most 1024
+     * bytes, and contain no control characters - a partial-segment prefix cannot accidentally
      * delete sibling keys. Returns…
      */
     fun deleteObjectsByPrefix(
@@ -202,7 +223,7 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
         branchId: String,
         bucketName: String,
         prefix: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BucketObjectsDeletePrefixResponse {
         return dev.octri.showcase.neon.methods.Buckets.deleteBucketsObjectsByPrefix(
             clientConfig,
@@ -210,16 +231,17 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             branchId,
             bucketName,
             prefix,
-            options
+            options,
         )
     }
 
     /**
-     * Returns a presigned URL that transfers bytes directly to or from the object's bucket on the specified branch,
-     * without the caller ever handling S3 credentials. The `operation` field selects the direction: - `upload` returns
-     * a presigned `PUT` URL (the caller `PUT`s the file bytes straight to `url` with the returned `headers`).
-     * Authorized with project write access. - `download` returns a presigned `GET` URL (the caller `GET`s the bytes
-     * straight from `url`). Authorized with…
+     * Returns a presigned URL that transfers bytes directly to or from the object's bucket on the
+     * specified branch, without the caller ever handling S3 credentials. The `operation` field
+     * selects the direction: - `upload` returns a presigned `PUT` URL (the caller `PUT`s the file
+     * bytes straight to `url` with the returned `headers`). Authorized with project write access. -
+     * `download` returns a presigned `GET` URL (the caller `GET`s the bytes straight from `url`).
+     * Authorized with…
      */
     fun presignObject(
         projectId: String,
@@ -229,7 +251,7 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
         operation: PresignRequestOperationEnum,
         contentType: String? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PresignResponse {
         return dev.octri.showcase.neon.methods.Buckets.presignBucketsObject(
             clientConfig,
@@ -240,25 +262,32 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             operation,
             contentType,
             expiresInSeconds,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [BucketsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [BucketsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new branchable object storage bucket on the specified branch. Buckets are managed by the Neon
-         * Platform branchable object storage service. **Note**: This endpoint is currently in Beta.
+         * Creates a new branchable object storage bucket on the specified branch. Buckets are
+         * managed by the Neon Platform branchable object storage service. **Note**: This endpoint
+         * is currently in Beta.
          */
         fun create(
             projectId: String,
             branchId: String,
             name: String,
             accessLevel: BucketCreateRequestAccessLevelEnum? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BucketResponse> {
             return dev.octri.showcase.neon.methods.Buckets.createBucketsWithRawResponse(
                 clientConfig,
@@ -266,51 +295,53 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
                 branchId,
                 name,
                 accessLevel,
-                options
+                options,
             )
         }
 
         /**
-         * Lists branchable object storage buckets visible on the specified branch, including those inherited from
-         * ancestor branches. **Note**: This endpoint is currently in Beta.
+         * Lists branchable object storage buckets visible on the specified branch, including those
+         * inherited from ancestor branches. **Note**: This endpoint is currently in Beta.
          */
         fun list(
             projectId: String,
             branchId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BucketsListResponse> {
             return dev.octri.showcase.neon.methods.Buckets.listBucketsWithRawResponse(
                 clientConfig,
                 projectId,
                 branchId,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in Beta.
+         * Deletes the named bucket from the specified branch. **Note**: This endpoint is currently
+         * in Beta.
          */
         fun delete(
             projectId: String,
             branchId: String,
             bucketName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.neon.methods.Buckets.deleteBucketsWithRawResponse(
                 clientConfig,
                 projectId,
                 branchId,
                 bucketName,
-                options
+                options,
             )
         }
 
         /**
-         * Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
-         * branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
-         * supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
-         * folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`.
-         * **Note**: This endpoint is currently in Beta.
+         * Lists objects visible in the named bucket on the specified branch, including those
+         * inherited from ancestor branches. Listing is served by the user's session (no customer S3
+         * credentials required). When `delimiter` is supplied (typically `/`), keys are collapsed
+         * into common prefixes (`folders`) so callers can render a folder-style browser; keys that
+         * do not contain the delimiter after `prefix` are returned as `objects`. **Note**: This
+         * endpoint is currently in Beta.
          */
         fun listObjects(
             projectId: String,
@@ -320,7 +351,7 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             delimiter: String? = null,
             cursor: String? = null,
             limit: Int? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BucketObjectsListResponse> {
             return dev.octri.showcase.neon.methods.Buckets.listBucketsObjectsWithRawResponse(
                 clientConfig,
@@ -331,20 +362,21 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
                 delimiter,
                 cursor,
                 limit,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes the named object from the bucket on the specified branch. Served by the user's session (no customer
-         * S3 credentials required). **Note**: This endpoint is currently in Beta.
+         * Deletes the named object from the bucket on the specified branch. Served by the user's
+         * session (no customer S3 credentials required). **Note**: This endpoint is currently in
+         * Beta.
          */
         fun deleteObject(
             projectId: String,
             branchId: String,
             bucketName: String,
             objectKey: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
             return dev.octri.showcase.neon.methods.Buckets.deleteBucketsObjectWithRawResponse(
                 clientConfig,
@@ -352,23 +384,24 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
                 branchId,
                 bucketName,
                 objectKey,
-                options
+                options,
             )
         }
 
         /**
-         * Streams the raw bytes of the named object from the bucket on the specified branch, including objects
-         * inherited from ancestor branches. Served by the user's session (no customer S3 credentials required). The
-         * body is returned as `application/octet-stream` so a browser treats it as a download; the `Content-Length` and
-         * `ETag` response headers echo the stored object metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES
-         * RULE (#7029): the successful 200 body is the raw…
+         * Streams the raw bytes of the named object from the bucket on the specified branch,
+         * including objects inherited from ancestor branches. Served by the user's session (no
+         * customer S3 credentials required). The body is returned as `application/octet-stream` so
+         * a browser treats it as a download; the `Content-Length` and `ETag` response headers echo
+         * the stored object metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES RULE
+         * (#7029): the successful 200 body is the raw…
          */
         fun getObject(
             projectId: String,
             branchId: String,
             bucketName: String,
             objectKey: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ByteArray> {
             return dev.octri.showcase.neon.methods.Buckets.getBucketsObjectWithRawResponse(
                 clientConfig,
@@ -376,40 +409,43 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
                 branchId,
                 bucketName,
                 objectKey,
-                options
+                options,
             )
         }
 
         /**
-         * Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single call. Intended
-         * to back a "delete folder" action in an object browser: a `prefix` of `app/avatars/` removes every object
-         * beneath that folder. Served by the user's session (no customer S3 credentials required). `prefix` must be
-         * non-empty, end with `/`, be at most 1024 bytes, and contain no control characters - a partial-segment prefix
-         * cannot accidentally delete sibling keys. Returns…
+         * Soft-deletes every object on the specified branch whose key starts with `prefix`, in a
+         * single call. Intended to back a "delete folder" action in an object browser: a `prefix`
+         * of `app/avatars/` removes every object beneath that folder. Served by the user's session
+         * (no customer S3 credentials required). `prefix` must be non-empty, end with `/`, be at
+         * most 1024 bytes, and contain no control characters - a partial-segment prefix cannot
+         * accidentally delete sibling keys. Returns…
          */
         fun deleteObjectsByPrefix(
             projectId: String,
             branchId: String,
             bucketName: String,
             prefix: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<BucketObjectsDeletePrefixResponse> {
-            return dev.octri.showcase.neon.methods.Buckets.deleteBucketsObjectsByPrefixWithRawResponse(
-                clientConfig,
-                projectId,
-                branchId,
-                bucketName,
-                prefix,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Buckets
+                .deleteBucketsObjectsByPrefixWithRawResponse(
+                    clientConfig,
+                    projectId,
+                    branchId,
+                    bucketName,
+                    prefix,
+                    options,
+                )
         }
 
         /**
-         * Returns a presigned URL that transfers bytes directly to or from the object's bucket on the specified branch,
-         * without the caller ever handling S3 credentials. The `operation` field selects the direction: - `upload`
-         * returns a presigned `PUT` URL (the caller `PUT`s the file bytes straight to `url` with the returned
-         * `headers`). Authorized with project write access. - `download` returns a presigned `GET` URL (the caller
-         * `GET`s the bytes straight from `url`). Authorized with…
+         * Returns a presigned URL that transfers bytes directly to or from the object's bucket on
+         * the specified branch, without the caller ever handling S3 credentials. The `operation`
+         * field selects the direction: - `upload` returns a presigned `PUT` URL (the caller `PUT`s
+         * the file bytes straight to `url` with the returned `headers`). Authorized with project
+         * write access. - `download` returns a presigned `GET` URL (the caller `GET`s the bytes
+         * straight from `url`). Authorized with…
          */
         fun presignObject(
             projectId: String,
@@ -419,7 +455,7 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
             operation: PresignRequestOperationEnum,
             contentType: String? = null,
             expiresInSeconds: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<PresignResponse> {
             return dev.octri.showcase.neon.methods.Buckets.presignBucketsObjectWithRawResponse(
                 clientConfig,
@@ -430,9 +466,8 @@ class BucketsNamespace(private val clientConfig: ClientConfig) {
                 operation,
                 contentType,
                 expiresInSeconds,
-                options
+                options,
             )
         }
-
     }
 }

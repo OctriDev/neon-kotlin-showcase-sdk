@@ -15,8 +15,8 @@ import dev.octri.showcase.neon.models.NeonAuthSupportedAuthProvider
 
 internal object AuthListAuthTrustedDomainsOperation {
     /**
-     * Lists the trusted domains in the redirect URI whitelist for the specified branch. Only domains in this list are
-     * permitted as redirect targets after authentication.
+     * Lists the trusted domains in the redirect URI whitelist for the specified branch. Only
+     * domains in this list are permitted as redirect targets after authentication.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -25,17 +25,21 @@ internal object AuthListAuthTrustedDomainsOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthRedirectURIWhitelistResponse {
-        return listAuthTrustedDomainsWithRawResponse(clientConfig, projectId, branchId, options).data
+        return listAuthTrustedDomainsWithRawResponse(clientConfig, projectId, branchId, options)
+            .data
     }
 
-    /** [listAuthTrustedDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAuthTrustedDomains], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listAuthTrustedDomainsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthRedirectURIWhitelistResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -50,7 +54,7 @@ internal object AuthListAuthTrustedDomainsOperation {
                 config = clientConfig,
                 operationId = "listAuthTrustedDomains",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -58,16 +62,16 @@ internal object AuthListAuthTrustedDomainsOperation {
 
 internal object AuthAddAuthTrustedDomainOperation {
     /**
-     * Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this list are permitted as
-     * redirect targets after authentication.
+     * Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this
+     * list are permitted as redirect targets after authentication.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param domain URI to add to the redirect URI allowlist for the auth provider.
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
      */
     fun addAuthTrustedDomain(
         clientConfig: ClientConfig,
@@ -75,26 +79,30 @@ internal object AuthAddAuthTrustedDomainOperation {
         branchId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return addAuthTrustedDomainWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            domain,
-            authProvider,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                domain,
+                authProvider,
+                options,
+            )
+            .data
     }
 
-    /** [addAuthTrustedDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addAuthTrustedDomain], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun addAuthTrustedDomainWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -113,7 +121,7 @@ internal object AuthAddAuthTrustedDomainOperation {
                 operationId = "addAuthTrustedDomain",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -121,17 +129,17 @@ internal object AuthAddAuthTrustedDomainOperation {
 
 internal object AuthDeleteAuthTrustedDomainOperation {
     /**
-     * Removes a domain from the redirect URI whitelist for the specified branch. After removal, the domain can no
-     * longer be used as a redirect target after authentication.
+     * Removes a domain from the redirect URI whitelist for the specified branch. After removal, the
+     * domain can no longer be used as a redirect target after authentication.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
-     * @param domains Domain names to remove from the redirect URI whitelist for the
-     *   specified auth provider.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
+     * @param domains Domain names to remove from the redirect URI whitelist for the specified auth
+     *   provider.
      */
     fun deleteAuthTrustedDomain(
         clientConfig: ClientConfig,
@@ -139,20 +147,22 @@ internal object AuthDeleteAuthTrustedDomainOperation {
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAuthTrustedDomainWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            authProvider,
-            domains,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                authProvider,
+                domains,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAuthTrustedDomain], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteAuthTrustedDomain], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteAuthTrustedDomainWithRawResponse(
         clientConfig: ClientConfig,
@@ -160,7 +170,7 @@ internal object AuthDeleteAuthTrustedDomainOperation {
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -177,7 +187,7 @@ internal object AuthDeleteAuthTrustedDomainOperation {
                 operationId = "deleteAuthTrustedDomain",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

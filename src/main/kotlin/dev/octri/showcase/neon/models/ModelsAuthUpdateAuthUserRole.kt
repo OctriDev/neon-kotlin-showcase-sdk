@@ -7,15 +7,13 @@ import dev.octri.showcase.neon.SdkResource
 
 data class UpdateNeonAuthUserRoleRequest(
     /**
-     * Roles to assign to the user in the Neon Auth (Better Auth) directory. `user` and `admin` are the built-in roles;
-     * custom role strings are also supported.
+     * Roles to assign to the user in the Neon Auth (Better Auth) directory. `user` and `admin` are
+     * the built-in roles; custom role strings are also supported.
      */
     val roles: List<String>
 ) : SdkResource()
 
 data class UpdateNeonAuthUserRoleResponse(
-    /**
-     * ID of the updated user
-     */
+    /** ID of the updated user */
     val id: String
 ) : SdkResource()

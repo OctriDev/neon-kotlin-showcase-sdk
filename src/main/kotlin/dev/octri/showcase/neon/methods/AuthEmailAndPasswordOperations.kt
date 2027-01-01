@@ -14,8 +14,8 @@ import dev.octri.showcase.neon.models.NeonAuthEmailVerificationMethod
 
 internal object AuthGetAuthEmailAndPasswordConfigOperation {
     /**
-     * Retrieves the email and password authentication configuration for the specified branch's Neon Auth integration,
-     * including whether it is enabled and the email verification method.
+     * Retrieves the email and password authentication configuration for the specified branch's Neon
+     * Auth integration, including whether it is enabled and the email verification method.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -24,20 +24,26 @@ internal object AuthGetAuthEmailAndPasswordConfigOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailAndPasswordConfig {
-        return getAuthEmailAndPasswordConfigWithRawResponse(clientConfig, projectId, branchId, options).data
+        return getAuthEmailAndPasswordConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getAuthEmailAndPasswordConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getAuthEmailAndPasswordConfig], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun getAuthEmailAndPasswordConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailAndPasswordConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -52,7 +58,7 @@ internal object AuthGetAuthEmailAndPasswordConfigOperation {
                 config = clientConfig,
                 operationId = "getAuthEmailAndPasswordConfig",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -60,27 +66,24 @@ internal object AuthGetAuthEmailAndPasswordConfigOperation {
 
 internal object AuthUpdateAuthEmailAndPasswordConfigOperation {
     /**
-     * Updates the email and password authentication configuration for the specified branch's Neon Auth integration.
-     * Only the fields provided in the request body are updated.
+     * Updates the email and password authentication configuration for the specified branch's Neon
+     * Auth integration. Only the fields provided in the request body are updated.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param enabled Controls whether email and password authentication is enabled
-     *   for this project. When omitted from an update request, the current value is
-     *   unchanged.
-     * @param emailVerificationMethod Email verification method. `link`: sends a
-     *   verification link. `otp`: sends a one-time password.
-     * @param requireEmailVerification When true, users must verify their email
-     *   address before they can sign in. Omitting this field from an update request
-     *   leaves the current value unchanged.
-     * @param autoSignInAfterVerification Whether users are automatically signed in
-     *   after verifying their email
-     * @param sendVerificationEmailOnSignUp Whether to send a verification email when
-     *   users sign up.
-     * @param sendVerificationEmailOnSignIn Whether to send a verification email when
-     *   a user with an unverified email signs in.
-     * @param disableSignUp Whether to disable new user sign ups. When omitted, the
-     *   current setting is not changed.
+     * @param enabled Controls whether email and password authentication is enabled for this
+     *   project. When omitted from an update request, the current value is unchanged.
+     * @param emailVerificationMethod Email verification method. `link`: sends a verification link.
+     *   `otp`: sends a one-time password.
+     * @param requireEmailVerification When true, users must verify their email address before they
+     *   can sign in. Omitting this field from an update request leaves the current value unchanged.
+     * @param autoSignInAfterVerification Whether users are automatically signed in after verifying
+     *   their email
+     * @param sendVerificationEmailOnSignUp Whether to send a verification email when users sign up.
+     * @param sendVerificationEmailOnSignIn Whether to send a verification email when a user with an
+     *   unverified email signs in.
+     * @param disableSignUp Whether to disable new user sign ups. When omitted, the current setting
+     *   is not changed.
      */
     fun updateAuthEmailAndPasswordConfig(
         clientConfig: ClientConfig,
@@ -93,26 +96,27 @@ internal object AuthUpdateAuthEmailAndPasswordConfigOperation {
         sendVerificationEmailOnSignUp: Boolean? = null,
         sendVerificationEmailOnSignIn: Boolean? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailAndPasswordConfig {
         return updateAuthEmailAndPasswordConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            emailVerificationMethod,
-            requireEmailVerification,
-            autoSignInAfterVerification,
-            sendVerificationEmailOnSignUp,
-            sendVerificationEmailOnSignIn,
-            disableSignUp,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                emailVerificationMethod,
+                requireEmailVerification,
+                autoSignInAfterVerification,
+                sendVerificationEmailOnSignUp,
+                sendVerificationEmailOnSignIn,
+                disableSignUp,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthEmailAndPasswordConfig], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAuthEmailAndPasswordConfig], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun updateAuthEmailAndPasswordConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -125,7 +129,7 @@ internal object AuthUpdateAuthEmailAndPasswordConfigOperation {
         sendVerificationEmailOnSignUp: Boolean? = null,
         sendVerificationEmailOnSignIn: Boolean? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailAndPasswordConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -138,16 +142,24 @@ internal object AuthUpdateAuthEmailAndPasswordConfigOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/email_and_password",
                 config = clientConfig,
-                body = SdkClient.bodyMap("enabled" to SdkClient.omitIfNull(enabled), "email_verification_method" to
-                        SdkClient.omitIfNull(emailVerificationMethod), "require_email_verification" to
-                        SdkClient.omitIfNull(requireEmailVerification), "auto_sign_in_after_verification" to
-                        SdkClient.omitIfNull(autoSignInAfterVerification), "send_verification_email_on_sign_up" to
-                        SdkClient.omitIfNull(sendVerificationEmailOnSignUp), "send_verification_email_on_sign_in" to
-                        SdkClient.omitIfNull(sendVerificationEmailOnSignIn),
-                        "disable_sign_up" to SdkClient.omitIfNull(disableSignUp)),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to SdkClient.omitIfNull(enabled),
+                        "email_verification_method" to
+                            SdkClient.omitIfNull(emailVerificationMethod),
+                        "require_email_verification" to
+                            SdkClient.omitIfNull(requireEmailVerification),
+                        "auto_sign_in_after_verification" to
+                            SdkClient.omitIfNull(autoSignInAfterVerification),
+                        "send_verification_email_on_sign_up" to
+                            SdkClient.omitIfNull(sendVerificationEmailOnSignUp),
+                        "send_verification_email_on_sign_in" to
+                            SdkClient.omitIfNull(sendVerificationEmailOnSignIn),
+                        "disable_sign_up" to SdkClient.omitIfNull(disableSignUp),
+                    ),
                 operationId = "updateAuthEmailAndPasswordConfig",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

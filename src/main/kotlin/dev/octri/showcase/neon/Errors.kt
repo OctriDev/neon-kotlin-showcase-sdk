@@ -12,8 +12,8 @@ import java.nio.ByteBuffer
 import java.time.Duration
 
 /**
- * Envelope returned by the low-level request layer. High-level endpoint
- * methods unwrap [data] automatically.
+ * Envelope returned by the low-level request layer. High-level endpoint methods unwrap [data]
+ * automatically.
  */
 data class SdkResponse<T>(
     val data: T,
@@ -40,11 +40,14 @@ open class SdkResource {
     }
 
     /**
-     * The body as the API sent it: wire field names, unknown fields included. A model built in
-     * code returns its own fields.
+     * The body as the API sent it: wire field names, unknown fields included. A model built in code
+     * returns its own fields.
      */
     fun toMap(): Map<String, Any?> =
-        SdkClient.mapper.convertValue(source ?: this, object : TypeReference<Map<String, Any?>>() {})
+        SdkClient.mapper.convertValue(
+            source ?: this,
+            object : TypeReference<Map<String, Any?>>() {},
+        )
 
     /** [toMap] as JSON text. */
     fun toJson(): String = SdkClient.mapper.writeValueAsString(source ?: this)
@@ -67,14 +70,18 @@ open class SdkResource {
 }
 
 /**
- * Top-level error type for every SDK failure path. Concrete subclasses:
- * [SdkValidationException], [SdkHttpException], [SdkNetworkException], [SdkTimeoutException].
+ * Top-level error type for every SDK failure path. Concrete subclasses: [SdkValidationException],
+ * [SdkHttpException], [SdkNetworkException], [SdkTimeoutException].
  */
-sealed class SdkException(message: String, cause: Throwable? = null) : RuntimeException(message, cause) {
+sealed class SdkException(message: String, cause: Throwable? = null) :
+    RuntimeException(message, cause) {
     /** HTTP status code when produced from an HTTP response, otherwise null. */
-    open val statusCode: Int? get() = null
+    open val statusCode: Int?
+        get() = null
+
     /** Request id captured from the HTTP response, if any. */
-    open val requestId: String? get() = null
+    open val requestId: String?
+        get() = null
 }
 
 /** Thrown when a method argument fails an OpenAPI constraint pre-flight. */
@@ -105,7 +112,8 @@ open class SdkHttpException(
      */
     val data: ErrorBody? = null,
 ) : SdkException(sdkHttpErrorMessage(statusCode, statusText, body, headers)) {
-    val bodyText: String get() = body.toString(Charsets.UTF_8)
+    val bodyText: String
+        get() = body.toString(Charsets.UTF_8)
 
     /**
      * Decodes the body into the model the API declares for this error, on the same terms as a
@@ -136,8 +144,13 @@ open class SdkHttpException(
                 }
             val status = statusCode.toString()
             val model = errors[status] ?: errors["${status[0]}XX"] ?: errors["default"]
-            val data = model?.let { runCatching { SdkClient.mapper.readValue(body, it) }.getOrNull() }
-            val bodyRequestId = runCatching { SdkClient.mapper.readTree(body)?.get("request_id") }.getOrNull()
+            val data = model?.let {
+                runCatching { SdkClient.mapper.readValue(body, it) }.getOrNull()
+            }
+            val bodyRequestId = runCatching {
+                SdkClient.mapper.readTree(body)?.get("request_id")
+            }
+                .getOrNull()
             val id = requestId ?: bodyRequestId?.takeIf { it.isTextual }?.textValue()
             return create(statusCode, statusText, body, headers, id, data)
         }
@@ -155,8 +168,8 @@ class SdkBadRequestException(
 ) : SdkHttpException(statusCode, statusText, body, headers, requestId, data)
 
 /**
- * Thrown for a 2xx response whose body reports an error: Slack answers HTTP 200
- * {"ok": false, "error": "channel_not_found"}, and [code] holds that code.
+ * Thrown for a 2xx response whose body reports an error: Slack answers HTTP 200 {"ok": false,
+ * "error": "channel_not_found"}, and [code] holds that code.
  */
 class SdkApiException(
     statusCode: Int,
@@ -168,8 +181,8 @@ class SdkApiException(
 ) : SdkHttpException(statusCode, statusText, body, headers, requestId)
 
 /**
- * Thrown for a 2xx response whose body does not decode into its declared type.
- * [body] keeps the raw bytes; [field] names the value a schema constraint refused.
+ * Thrown for a 2xx response whose body does not decode into its declared type. [body] keeps the raw
+ * bytes; [field] names the value a schema constraint refused.
  */
 class SdkResponseDecodeException(
     message: String,
@@ -240,11 +253,18 @@ class SdkRateLimitException(
     requestId: String?,
     data: ErrorBody? = null,
 ) : SdkHttpException(statusCode, statusText, body, headers, requestId, data) {
-    /** How long the server asks to wait before the next call, or null when it names no number of seconds. */
+    /**
+     * How long the server asks to wait before the next call, or null when it names no number of
+     * seconds.
+     */
     val retryAfter: Duration?
         get() =
-            headers.entries.firstOrNull { it.key.equals("retry-after", ignoreCase = true) }
-                ?.value?.trim()?.toLongOrNull()?.let(Duration::ofSeconds)
+            headers.entries
+                .firstOrNull { it.key.equals("retry-after", ignoreCase = true) }
+                ?.value
+                ?.trim()
+                ?.toLongOrNull()
+                ?.let(Duration::ofSeconds)
 }
 
 /** Thrown for any HTTP 5xx response. */
@@ -340,4 +360,3 @@ class SdkTimeoutException(
     override val requestId: String? = null,
     cause: Throwable? = null,
 ) : SdkException("Request timed out after ${elapsed.toMillis()}ms", cause)
-

@@ -11,126 +11,99 @@ import java.time.OffsetDateTime
 
 data class Endpoint(
     /**
-     * The hostname of the compute endpoint. This is the hostname specified when connecting to a Neon database.
+     * The hostname of the compute endpoint. This is the hostname specified when connecting to a
+     * Neon database.
      */
     val host: String,
     /**
-     * The compute endpoint ID. Compute endpoint IDs have an `ep-` prefix. For example: `ep-little-smoke-851426`
+     * The compute endpoint ID. Compute endpoint IDs have an `ep-` prefix. For example:
+     * `ep-little-smoke-851426`
      */
     val id: String,
-    /**
-     * The ID of the project this compute endpoint belongs to.
-     */
+    /** The ID of the project this compute endpoint belongs to. */
     @JsonProperty("project_id") val projectId: String,
-    /**
-     * The ID of the branch this compute endpoint belongs to.
-     */
+    /** The ID of the branch this compute endpoint belongs to. */
     @JsonProperty("branch_id") val branchId: String,
-    /**
-     * The minimum number of Compute Units
-     */
+    /** The minimum number of Compute Units */
     @JsonProperty("autoscaling_limit_min_cu") val autoscalingLimitMinCu: ComputeUnit,
-    /**
-     * The maximum number of Compute Units
-     */
+    /** The maximum number of Compute Units */
     @JsonProperty("autoscaling_limit_max_cu") val autoscalingLimitMaxCu: ComputeUnit,
     /**
-     * Cloud region where the resource's Postgres compute and storage reside (for example, `aws-us-east-1`). Valid
-     * values are returned by `GET /regions`.
+     * Cloud region where the resource's Postgres compute and storage reside (for example,
+     * `aws-us-east-1`). Valid values are returned by `GET /regions`.
      */
     @JsonProperty("region_id") val regionId: String,
     /**
-     * Compute endpoint type. `read_write`: the primary read-write endpoint (one per branch). `read_only`: a read
-     * replica endpoint (multiple allowed per branch).
+     * Compute endpoint type. `read_write`: the primary read-write endpoint (one per branch).
+     * `read_only`: a read replica endpoint (multiple allowed per branch).
      */
     val type: EndpointType,
     /**
-     * Lifecycle state of the compute endpoint. `init`: being initialized. `active`: running and accepting connections.
-     * `idle`: suspended (scaled to zero).
+     * Lifecycle state of the compute endpoint. `init`: being initialized. `active`: running and
+     * accepting connections. `idle`: suspended (scaled to zero).
      */
     @JsonProperty("current_state") val currentState: EndpointState,
-    /**
-     * A collection of settings for a compute endpoint
-     */
+    /** A collection of settings for a compute endpoint */
     val settings: EndpointSettingsData,
     /**
-     * Deprecated. To use connection pooling, append `-pooler` to the endpoint ID in the connection string.
+     * Deprecated. To use connection pooling, append `-pooler` to the endpoint ID in the connection
+     * string.
      */
     @JsonProperty("pooler_enabled") val poolerEnabled: Boolean,
-    /**
-     * Deprecated. The connection pooler mode. Removal scheduled for June 20, 2026.
-     */
+    /** Deprecated. The connection pooler mode. Removal scheduled for June 20, 2026. */
     @JsonProperty("pooler_mode") val poolerMode: EndpointPoolerMode,
     /**
-     * Whether to restrict connections to the compute endpoint. Enabling this option schedules a suspend compute
-     * operation. A disabled compute endpoint cannot be enabled by a connection or console action.
+     * Whether to restrict connections to the compute endpoint. Enabling this option schedules a
+     * suspend compute operation. A disabled compute endpoint cannot be enabled by a connection or
+     * console action.
      */
     val disabled: Boolean,
-    /**
-     * Whether to permit passwordless access to the compute endpoint
-     */
+    /** Whether to permit passwordless access to the compute endpoint */
     @JsonProperty("passwordless_access") val passwordlessAccess: Boolean,
-    /**
-     * The compute endpoint creation source
-     */
+    /** The compute endpoint creation source */
     @JsonProperty("creation_source") val creationSource: String,
-    /**
-     * A timestamp indicating when the compute endpoint was created
-     */
+    /** A timestamp indicating when the compute endpoint was created */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * A timestamp indicating when the compute endpoint was last updated
-     */
+    /** A timestamp indicating when the compute endpoint was last updated */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * Deprecated. Use the `host` property instead.
-     */
+    /** Deprecated. Use the `host` property instead. */
     @JsonProperty("proxy_host") val proxyHost: String,
     /**
-     * Scale-to-zero idle timeout, in seconds, before the compute suspends. `0` means the plan default applies; `-1`
-     * means scale-to-zero is disabled (never suspends).
+     * Scale-to-zero idle timeout, in seconds, before the compute suspends. `0` means the plan
+     * default applies; `-1` means scale-to-zero is disabled (never suspends).
      */
     @JsonProperty("suspend_timeout_seconds") val suspendTimeoutSeconds: SuspendTimeoutSeconds,
     /**
-     * Compute provisioner. `k8s-neonvm` (default) supports Autoscaling; `k8s-pod` is fixed-size compute. Also `docker`
-     * and `serverless-platform`.
+     * Compute provisioner. `k8s-neonvm` (default) supports Autoscaling; `k8s-pod` is fixed-size
+     * compute. Also `docker` and `serverless-platform`.
      */
     val provisioner: Provisioner,
-    /**
-     * Optional name of the compute endpoint
-     */
+    /** Optional name of the compute endpoint */
     val name: String? = null,
     /**
-     * Target state the compute endpoint is transitioning to. Omitted when no transition is in progress.
+     * Target state the compute endpoint is transitioning to. Omitted when no transition is in
+     * progress.
      */
     @JsonProperty("pending_state") val pendingState: EndpointState? = null,
-    /**
-     * A timestamp indicating when the compute endpoint was last active
-     */
+    /** A timestamp indicating when the compute endpoint was last active */
     @JsonProperty("last_active") val lastActive: OffsetDateTime? = null,
-    /**
-     * A timestamp indicating when the compute endpoint was last started
-     */
+    /** A timestamp indicating when the compute endpoint was last started */
     @JsonProperty("started_at") val startedAt: OffsetDateTime? = null,
-    /**
-     * A timestamp indicating when the compute endpoint was last suspended
-     */
+    /** A timestamp indicating when the compute endpoint was last suspended */
     @JsonProperty("suspended_at") val suspendedAt: OffsetDateTime? = null,
-    /**
-     * Attached compute's release version number.
-     */
-    @JsonProperty("compute_release_version") val computeReleaseVersion: String? = null
+    /** Attached compute's release version number. */
+    @JsonProperty("compute_release_version") val computeReleaseVersion: String? = null,
 ) : SdkResource()
 
 /**
- * Lifecycle state of the compute endpoint. `init`: being initialized. `active`: running and accepting connections.
- * `idle`: suspended (scaled to zero).
+ * Lifecycle state of the compute endpoint. `init`: being initialized. `active`: running and
+ * accepting connections. `idle`: suspended (scaled to zero).
  */
-class EndpointState private constructor(
-    @get:JsonValue val value: String,
-) {
+class EndpointState private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is EndpointState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -140,24 +113,19 @@ class EndpointState private constructor(
         @JvmField val IDLE = EndpointState("idle")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = EndpointState(value)
+        @JvmStatic
+        fun fromValue(value: String) = EndpointState(value)
     }
 }
 
-/**
- * A collection of settings for a compute endpoint
- */
+/** A collection of settings for a compute endpoint */
 data class EndpointSettingsData(
-    /**
-     * A raw representation of Postgres settings
-     */
+    /** A raw representation of Postgres settings */
     @JsonProperty("pg_settings") val pgSettings: PgSettingsData? = null,
     /**
      * Deprecated. PgBouncer settings for the compute endpoint. Removal scheduled for June 20, 2026.
      */
     @JsonProperty("pgbouncer_settings") val pgbouncerSettings: PgbouncerSettingsData? = null,
-    /**
-     * The shared libraries to preload into the project's compute instances.
-     */
-    @JsonProperty("preload_libraries") val preloadLibraries: PreloadLibraries? = null
+    /** The shared libraries to preload into the project's compute instances. */
+    @JsonProperty("preload_libraries") val preloadLibraries: PreloadLibraries? = null,
 ) : SdkResource()

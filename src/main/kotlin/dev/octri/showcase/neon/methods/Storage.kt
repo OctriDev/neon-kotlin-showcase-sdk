@@ -15,10 +15,10 @@ import dev.octri.showcase.neon.models.GeneralError
 object Storage {
 
     /**
-     * Returns whether branchable object storage is usable for the specified branch. A 200 response means the branch is
-     * registered in the object storage service and the S3 data plane will accept requests for it. A 404 response
-     * includes a `reason` field indicating why object storage is unavailable. **Note**: This endpoint is currently in
-     * Beta.
+     * Returns whether branchable object storage is usable for the specified branch. A 200 response
+     * means the branch is registered in the object storage service and the S3 data plane will
+     * accept requests for it. A 404 response includes a `reason` field indicating why object
+     * storage is unavailable. **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -27,17 +27,20 @@ object Storage {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchStorage {
         return getStorageWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getStorage], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getStorage], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getStorageWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchStorage> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -51,9 +54,12 @@ object Storage {
                 config = clientConfig,
                 operationId = "getStorage",
                 options = options,
-                errors = mapOf("404" to BranchStorageNotEnabled::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf(
+                        "404" to BranchStorageNotEnabled::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
-
 }

@@ -26,23 +26,21 @@ import kotlin.Deprecated
 object AuthLegacy {
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
-     * Use this endpoint if the frontend integration flow can't be used.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled
+     * for March 1, 2026. Use this endpoint if the frontend integration flow can't be used.
      *
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
      * @param projectId The Neon project ID. Returned as `id` from `GET /projects`.
      * @param branchId The Neon branch ID. Returned as `id` from `GET
      *   /projects/{project_id}/branches`.
-     * @param databaseName Name of the database to associate with the Neon Auth
-     *   integration. When omitted, the integration uses the project's default
-     *   database.
-     * @param roleName Deprecated. The database role for the auth integration. Omit
-     *   this field; it is ignored.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param databaseName Name of the database to associate with the Neon Auth integration. When
+     *   omitted, the integration uses the project's default database.
+     * @param roleName Deprecated. The database role for the auth integration. Omit this field; it
+     *   is ignored.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -53,22 +51,23 @@ object AuthLegacy {
         branchId: String,
         databaseName: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateIntegrationResponse {
         return createAuthLegacyIntegrationWithRawResponse(
-            clientConfig,
-            authProvider,
-            projectId,
-            branchId,
-            databaseName,
-            roleName,
-            options
-        ).data
+                clientConfig,
+                authProvider,
+                projectId,
+                branchId,
+                databaseName,
+                roleName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createAuthLegacyIntegration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createAuthLegacyIntegration], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun createAuthLegacyIntegrationWithRawResponse(
@@ -78,7 +77,7 @@ object AuthLegacy {
         branchId: String,
         databaseName: String? = null,
         roleName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthCreateIntegrationResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -89,47 +88,52 @@ object AuthLegacy {
                 "POST",
                 "/projects/auth/create",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "auth_provider" to authProvider,
-                    "project_id" to projectId,
-                    "branch_id" to branchId,
-                    "database_name" to SdkClient.omitIfNull(databaseName),
-                    "role_name" to SdkClient.omitIfNull(roleName)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "auth_provider" to authProvider,
+                        "project_id" to projectId,
+                        "branch_id" to branchId,
+                        "database_name" to SdkClient.omitIfNull(databaseName),
+                        "role_name" to SdkClient.omitIfNull(roleName),
+                    ),
                 operationId = "createAuthLegacyIntegration",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
-     * 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal
+     * scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun listAuthLegacyRedirectUriWhitelistDomains(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthRedirectURIWhitelistResponse {
-        return listAuthLegacyRedirectUriWhitelistDomainsWithRawResponse(clientConfig, projectId, options).data
+        return listAuthLegacyRedirectUriWhitelistDomainsWithRawResponse(
+                clientConfig,
+                projectId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listAuthLegacyRedirectUriWhitelistDomains], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [listAuthLegacyRedirectUriWhitelistDomains], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun listAuthLegacyRedirectUriWhitelistDomainsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthRedirectURIWhitelistResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -141,23 +145,22 @@ object AuthLegacy {
                 config = clientConfig,
                 operationId = "listAuthLegacyRedirectUriWhitelistDomains",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
-     * 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal
+     * scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
      * @param domain URI to add to the redirect URI allowlist for the auth provider.
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -166,20 +169,21 @@ object AuthLegacy {
         projectId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return addAuthLegacyDomainToRedirectUriWhitelistWithRawResponse(
-            clientConfig,
-            projectId,
-            domain,
-            authProvider,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                domain,
+                authProvider,
+                options,
+            )
+            .data
     }
 
     /**
-     * [addAuthLegacyDomainToRedirectUriWhitelist], returning the [SdkResponse] envelope: status code, headers, request
-     * ID and latency.
+     * [addAuthLegacyDomainToRedirectUriWhitelist], returning the [SdkResponse] envelope: status
+     * code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun addAuthLegacyDomainToRedirectUriWhitelistWithRawResponse(
@@ -187,7 +191,7 @@ object AuthLegacy {
         projectId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -203,24 +207,23 @@ object AuthLegacy {
                 operationId = "addAuthLegacyDomainToRedirectUriWhitelist",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal scheduled for March
-     * 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/domains` instead. Removal
+     * scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
-     * @param domains Domain names to remove from the redirect URI whitelist for the
-     *   specified auth provider.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
+     * @param domains Domain names to remove from the redirect URI whitelist for the specified auth
+     *   provider.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -229,20 +232,21 @@ object AuthLegacy {
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAuthLegacyDomainFromRedirectUriWhitelistWithRawResponse(
-            clientConfig,
-            projectId,
-            authProvider,
-            domains,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                authProvider,
+                domains,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAuthLegacyDomainFromRedirectUriWhitelist], returning the [SdkResponse] envelope: status code, headers,
-     * request ID and latency.
+     * [deleteAuthLegacyDomainFromRedirectUriWhitelist], returning the [SdkResponse] envelope:
+     * status code, headers, request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun deleteAuthLegacyDomainFromRedirectUriWhitelistWithRawResponse(
@@ -250,7 +254,7 @@ object AuthLegacy {
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -264,39 +268,46 @@ object AuthLegacy {
                 operationId = "deleteAuthLegacyDomainFromRedirectUriWhitelist",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Generates SDK or API Keys for the auth provider. These might be called different things depending on the auth
-     * provider you're using, but are generally used for setting up the frontend and backend SDKs.
+     * Generates SDK or API Keys for the auth provider. These might be called different things
+     * depending on the auth provider you're using, but are generally used for setting up the
+     * frontend and backend SDKs.
      *
      * @param projectId The Neon project ID. Returned as `id` from `GET /projects`.
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
      */
     fun createAuthLegacyProviderSdkKeys(
         clientConfig: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateIntegrationResponse {
-        return createAuthLegacyProviderSdkKeysWithRawResponse(clientConfig, projectId, authProvider, options).data
+        return createAuthLegacyProviderSdkKeysWithRawResponse(
+                clientConfig,
+                projectId,
+                authProvider,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createAuthLegacyProviderSdkKeys], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createAuthLegacyProviderSdkKeys], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun createAuthLegacyProviderSdkKeysWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthCreateIntegrationResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -305,29 +316,29 @@ object AuthLegacy {
                 "POST",
                 "/projects/auth/keys",
                 config = clientConfig,
-                body = SdkClient.bodyMap("project_id" to projectId, "auth_provider" to authProvider),
+                body =
+                    SdkClient.bodyMap("project_id" to projectId, "auth_provider" to authProvider),
                 operationId = "createAuthLegacyProviderSdkKeys",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal scheduled for March 1, 2026.
-     * The user will be created in your neon_auth.users_sync table and automatically propagated to your auth project,
-     * whether Neon-managed or provider-owned.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users` instead. Removal
+     * scheduled for March 1, 2026. The user will be created in your neon_auth.users_sync table and
+     * automatically propagated to your auth project, whether Neon-managed or provider-owned.
      *
      * @param projectId The Neon project ID. Returned as `id` from `GET /projects`.
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
      * @param email Email address of the new user.
-     * @param name Display name for the new user. When omitted, the created user has
-     *   no display name.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param name Display name for the new user. When omitted, the created user has no display
+     *   name.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -337,12 +348,23 @@ object AuthLegacy {
         authProvider: NeonAuthSupportedAuthProvider,
         email: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateNewUserResponse {
-        return createAuthLegacyUserWithRawResponse(clientConfig, projectId, authProvider, email, name, options).data
+        return createAuthLegacyUserWithRawResponse(
+                clientConfig,
+                projectId,
+                authProvider,
+                email,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [createAuthLegacyUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAuthLegacyUser], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun createAuthLegacyUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -350,7 +372,7 @@ object AuthLegacy {
         authProvider: NeonAuthSupportedAuthProvider,
         email: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthCreateNewUserResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -366,27 +388,27 @@ object AuthLegacy {
                 "POST",
                 "/projects/auth/user",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "project_id" to projectId,
-                    "auth_provider" to authProvider,
-                    "email" to email,
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "project_id" to projectId,
+                        "auth_provider" to authProvider,
+                        "email" to email,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "createAuthLegacyUser",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}` instead. Removal
-     * scheduled for March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/users/{auth_user_id}`
+     * instead. Removal scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
      * @param authUserId The Neon user ID
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -394,18 +416,22 @@ object AuthLegacy {
         clientConfig: ClientConfig,
         projectId: String,
         authUserId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteAuthLegacyUserWithRawResponse(clientConfig, projectId, authUserId, options).data
+        return deleteAuthLegacyUserWithRawResponse(clientConfig, projectId, authUserId, options)
+            .data
     }
 
-    /** [deleteAuthLegacyUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAuthLegacyUser], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun deleteAuthLegacyUserWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         authUserId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -418,7 +444,7 @@ object AuthLegacy {
                 operationId = "deleteAuthLegacyUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -427,28 +453,35 @@ object AuthLegacy {
      * Transfers ownership of your Neon-managed auth project to your own auth provider account.
      *
      * @param projectId The Neon project ID. Returned as `id` from `GET /projects`.
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
      */
     fun transferAuthLegacyProvider(
         clientConfig: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthTransferAuthProviderProjectResponse {
-        return transferAuthLegacyProviderWithRawResponse(clientConfig, projectId, authProvider, options).data
+        return transferAuthLegacyProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                authProvider,
+                options,
+            )
+            .data
     }
 
     /**
-     * [transferAuthLegacyProvider], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [transferAuthLegacyProvider], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun transferAuthLegacyProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthTransferAuthProviderProjectResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -457,39 +490,41 @@ object AuthLegacy {
                 "POST",
                 "/projects/auth/transfer_ownership",
                 config = clientConfig,
-                body = SdkClient.bodyMap("project_id" to projectId, "auth_provider" to authProvider),
+                body =
+                    SdkClient.bodyMap("project_id" to projectId, "auth_provider" to authProvider),
                 operationId = "transferAuthLegacyProvider",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled
+     * for March 1, 2026.
      *
      * @param projectId The Neon project ID
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun listAuthLegacyIntegrations(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNeonAuthIntegrationsResponse {
         return listAuthLegacyIntegrationsWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [listAuthLegacyIntegrations], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listAuthLegacyIntegrations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun listAuthLegacyIntegrationsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNeonAuthIntegrationsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -501,38 +536,37 @@ object AuthLegacy {
                 config = clientConfig,
                 operationId = "listAuthLegacyIntegrations",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead.
+     * Removal scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun listAuthLegacyOauthProviders(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNeonAuthOauthProvidersResponse {
         return listAuthLegacyOauthProvidersWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [listAuthLegacyOauthProviders], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [listAuthLegacyOauthProviders], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun listAuthLegacyOauthProvidersWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNeonAuthOauthProvidersResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -544,26 +578,24 @@ object AuthLegacy {
                 config = clientConfig,
                 operationId = "listAuthLegacyOauthProviders",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers` instead.
+     * Removal scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
-     * @param id OAuth provider to configure for Neon Auth. Known values: `google`,
-     *   `github`, `microsoft`, `vercel`.
-     * @param clientId The client ID issued by the OAuth provider for your
-     *   application. Used to identify the application during the OAuth flow.
+     * @param id OAuth provider to configure for Neon Auth. Known values: `google`, `github`,
+     *   `microsoft`, `vercel`.
+     * @param clientId The client ID issued by the OAuth provider for your application. Used to
+     *   identify the application during the OAuth flow.
      * @param clientSecret OAuth client secret for the provider.
-     * @param microsoftTenantId Tenant ID for the Microsoft OAuth provider. Only
-     *   relevant when the OAuth provider is Microsoft; omit or leave blank for other
-     *   providers.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param microsoftTenantId Tenant ID for the Microsoft OAuth provider. Only relevant when the
+     *   OAuth provider is Microsoft; omit or leave blank for other providers.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -574,21 +606,23 @@ object AuthLegacy {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider {
         return addAuthLegacyOauthProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            id,
-            clientId,
-            clientSecret,
-            microsoftTenantId,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                id,
+                clientId,
+                clientSecret,
+                microsoftTenantId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [addAuthLegacyOauthProvider], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [addAuthLegacyOauthProvider], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun addAuthLegacyOauthProviderWithRawResponse(
@@ -598,7 +632,7 @@ object AuthLegacy {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOauthProvider> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -608,34 +642,34 @@ object AuthLegacy {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/auth" +
                     "/oauth_providers",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "id" to id,
-                    "client_id" to SdkClient.omitIfNull(clientId),
-                    "client_secret" to SdkClient.omitIfNull(clientSecret),
-                    "microsoft_tenant_id" to
-                            SdkClient.omitIfNull(microsoftTenantId)),
+                body =
+                    SdkClient.bodyMap(
+                        "id" to id,
+                        "client_id" to SdkClient.omitIfNull(clientId),
+                        "client_secret" to SdkClient.omitIfNull(clientSecret),
+                        "microsoft_tenant_id" to SdkClient.omitIfNull(microsoftTenantId),
+                    ),
                 operationId = "addAuthLegacyOauthProvider",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
-     * Removal scheduled for March 1, 2026.
+     * Deprecated. Use
+     * `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
+     * instead. Removal scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
      * @param oauthProviderId The OAuth provider ID
-     * @param clientId The OAuth client ID registered with the provider. Omit to keep
-     *   the currently configured value.
-     * @param clientSecret OAuth client secret for the provider. Omit to leave the
-     *   existing secret unchanged.
-     * @param microsoftTenantId The tenant ID scoping the Microsoft OAuth provider.
-     *   Supply this field when the provider type is microsoft; it has no effect for
-     *   other provider types.
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param clientId The OAuth client ID registered with the provider. Omit to keep the currently
+     *   configured value.
+     * @param clientSecret OAuth client secret for the provider. Omit to leave the existing secret
+     *   unchanged.
+     * @param microsoftTenantId The tenant ID scoping the Microsoft OAuth provider. Supply this
+     *   field when the provider type is microsoft; it has no effect for other provider types.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -646,22 +680,23 @@ object AuthLegacy {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider {
         return updateAuthLegacyOauthProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            oauthProviderId,
-            clientId,
-            clientSecret,
-            microsoftTenantId,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                oauthProviderId,
+                clientId,
+                clientSecret,
+                microsoftTenantId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthLegacyOauthProvider], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAuthLegacyOauthProvider], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun updateAuthLegacyOauthProviderWithRawResponse(
@@ -671,7 +706,7 @@ object AuthLegacy {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOauthProvider> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -682,26 +717,27 @@ object AuthLegacy {
                     "/oauth_providers" +
                     "/${SdkClient.encodePathSegment(oauthProviderId, name = "oauth_provider_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "client_id" to SdkClient.omitIfNull(clientId),
-                    "client_secret" to SdkClient.omitIfNull(clientSecret),
-                    "microsoft_tenant_id" to
-                            SdkClient.omitIfNull(microsoftTenantId)),
+                body =
+                    SdkClient.bodyMap(
+                        "client_id" to SdkClient.omitIfNull(clientId),
+                        "client_secret" to SdkClient.omitIfNull(clientSecret),
+                        "microsoft_tenant_id" to SdkClient.omitIfNull(microsoftTenantId),
+                    ),
                 operationId = "updateAuthLegacyOauthProvider",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}` instead.
-     * Removal scheduled for March 1, 2026.
+     * Deprecated. Use
+     * `/projects/{project_id}/branches/{branch_id}/auth/oauth_providers/{oauth_provider_id}`
+     * instead. Removal scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
      * @param oauthProviderId The OAuth provider ID
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -709,21 +745,27 @@ object AuthLegacy {
         clientConfig: ClientConfig,
         projectId: String,
         oauthProviderId: NeonAuthOauthProviderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteAuthLegacyOauthProviderWithRawResponse(clientConfig, projectId, oauthProviderId, options).data
+        return deleteAuthLegacyOauthProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                oauthProviderId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAuthLegacyOauthProvider], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteAuthLegacyOauthProvider], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun deleteAuthLegacyOauthProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         oauthProviderId: NeonAuthOauthProviderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -737,37 +779,37 @@ object AuthLegacy {
                 operationId = "deleteAuthLegacyOauthProvider",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+     * Removal scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
     fun getAuthLegacyEmailServer(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailServerConfigResponse {
         return getAuthLegacyEmailServerWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [getAuthLegacyEmailServer], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [getAuthLegacyEmailServer], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun getAuthLegacyEmailServerWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailServerConfigResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -779,21 +821,21 @@ object AuthLegacy {
                 config = clientConfig,
                 operationId = "getAuthLegacyEmailServer",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Updates the email server configuration for a Neon project. This operation is closing down and will be removed on
-     * March 1, 2026. Use `PATCH /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+     * Updates the email server configuration for a Neon project. This operation is closing down and
+     * will be removed on March 1, 2026. Use `PATCH
+     * /projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
      *
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead. Removal scheduled for
-     * March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth/email_provider` instead.
+     * Removal scheduled for March 1, 2026.
      *
      * @param projectId The Neon project ID
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -801,21 +843,22 @@ object AuthLegacy {
         clientConfig: ClientConfig,
         projectId: String,
         body: NeonAuthEmailServerConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailServerConfigResponse {
-        return updateAuthLegacyEmailServerWithRawResponse(clientConfig, projectId, body, options).data
+        return updateAuthLegacyEmailServerWithRawResponse(clientConfig, projectId, body, options)
+            .data
     }
 
     /**
-     * [updateAuthLegacyEmailServer], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [updateAuthLegacyEmailServer], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun updateAuthLegacyEmailServerWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         body: NeonAuthEmailServerConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailServerConfigResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -828,19 +871,19 @@ object AuthLegacy {
                 body = body,
                 operationId = "updateAuthLegacyEmailServer",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled for March 1, 2026.
+     * Deprecated. Use `/projects/{project_id}/branches/{branch_id}/auth` instead. Removal scheduled
+     * for March 1, 2026.
      *
      * @param projectId The Neon project ID
      * @param authProvider The authentication provider name
      * @param deleteData If true, deletes the `neon_auth` schema from the database
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -849,20 +892,21 @@ object AuthLegacy {
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         deleteData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteAuthLegacyIntegrationWithRawResponse(
-            clientConfig,
-            projectId,
-            authProvider,
-            deleteData,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                authProvider,
+                deleteData,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteAuthLegacyIntegration], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteAuthLegacyIntegration], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun deleteAuthLegacyIntegrationWithRawResponse(
@@ -870,7 +914,7 @@ object AuthLegacy {
         projectId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         deleteData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -885,9 +929,8 @@ object AuthLegacy {
                 operationId = "deleteAuthLegacyIntegration",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
-
 }

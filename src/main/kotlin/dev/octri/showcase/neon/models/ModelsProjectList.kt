@@ -10,39 +10,35 @@ import dev.octri.showcase.neon.SdkResource
 
 data class ListProjectsResponse(
     /**
-     * List of projects accessible to the caller. Projects that exist but could not be retrieved are identified in
-     * `unavailable_project_ids`.
+     * List of projects accessible to the caller. Projects that exist but could not be retrieved are
+     * identified in `unavailable_project_ids`.
      */
     val projects: List<ProjectListItem>,
     /**
-     * Map of project IDs to their installed applications. Each key is a project ID; each value is an array of
-     * application types (for example, `vercel`, `github`).
+     * Map of project IDs to their installed applications. Each key is a project ID; each value is
+     * an array of application types (for example, `vercel`, `github`).
      */
     val applications: Map<String, List<ApplicationType>>,
-    /**
-     * Map of project IDs to their associated integration details.
-     */
+    /** Map of project IDs to their associated integration details. */
     val integrations: Map<String, List<ApplicationType>>,
     /**
-     * A list of project IDs indicating which projects are known to exist, but whose details could not be fetched within
-     * the requested (or implicit) time limit
+     * A list of project IDs indicating which projects are known to exist, but whose details could
+     * not be fetched within the requested (or implicit) time limit
      */
     @JsonProperty("unavailable_project_ids") val unavailableProjectIds: List<String>? = null,
     /**
-     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or timestamp),
-     * so pass it back unchanged.
+     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example,
+     * an ID or timestamp), so pass it back unchanged.
      */
-    val pagination: Pagination? = null
+    val pagination: Pagination? = null,
 ) : SdkResource()
 
-/**
- * Type of application integration
- */
-class ApplicationType private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Type of application integration */
+class ApplicationType private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ApplicationType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -53,24 +49,25 @@ class ApplicationType private constructor(
         @JvmField val OPENTELEMETRY = ApplicationType("opentelemetry")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ApplicationType(value)
+        @JvmStatic
+        fun fromValue(value: String) = ApplicationType(value)
     }
 }
 
 data class ListSharedProjectsResponse(
     /**
-     * List of projects accessible to the caller. Projects that exist but could not be retrieved are identified in
-     * `unavailable_project_ids`.
+     * List of projects accessible to the caller. Projects that exist but could not be retrieved are
+     * identified in `unavailable_project_ids`.
      */
     val projects: List<ProjectListItem>,
     /**
-     * A list of project IDs indicating which projects are known to exist, but whose details could not be fetched within
-     * the requested (or implicit) time limit
+     * A list of project IDs indicating which projects are known to exist, but whose details could
+     * not be fetched within the requested (or implicit) time limit
      */
     @JsonProperty("unavailable_project_ids") val unavailableProjectIds: List<String>? = null,
     /**
-     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or timestamp),
-     * so pass it back unchanged.
+     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example,
+     * an ID or timestamp), so pass it back unchanged.
      */
-    val pagination: Pagination? = null
+    val pagination: Pagination? = null,
 ) : SdkResource()

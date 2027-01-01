@@ -23,102 +23,123 @@ import dev.octri.showcase.neon.models.VPCEndpointsWithRegionResponse
 
 class OrganizationsNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves details for the specified organization, including its name, plan, and configuration.
+     * Retrieves details for the specified organization, including its name, plan, and
+     * configuration.
      */
     fun get(orgId: String, options: RequestOptions? = null): Organization {
-        return dev.octri.showcase.neon.methods.Organizations.getOrganization(clientConfig, orgId, options)
+        return dev.octri.showcase.neon.methods.Organizations.getOrganization(
+            clientConfig,
+            orgId,
+            options,
+        )
     }
 
     /**
-     * Retrieves the API keys for the specified organization. The response does not include API key tokens. A token is
-     * only provided when creating an API key. API keys can also be managed in the Neon Console. For more information,
-     * see Manage API keys.
+     * Retrieves the API keys for the specified organization. The response does not include API key
+     * tokens. A token is only provided when creating an API key. API keys can also be managed in
+     * the Neon Console. For more information, see Manage API keys.
      */
-    fun listApiKeys(orgId: String, options: RequestOptions? = null): List<OrgApiKeysListResponseItem> {
-        return dev.octri.showcase.neon.methods.Organizations.listOrganizationsApiKeys(clientConfig, orgId, options)
+    fun listApiKeys(
+        orgId: String,
+        options: RequestOptions? = null,
+    ): List<OrgApiKeysListResponseItem> {
+        return dev.octri.showcase.neon.methods.Organizations.listOrganizationsApiKeys(
+            clientConfig,
+            orgId,
+            options,
+        )
     }
 
     /**
-     * Creates an API key for the specified organization. The `key_name` is a user-specified name for the key. Returns
-     * an `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API. Store the key
-     * securely — it is only returned once. API keys can also be managed in the Neon Console. See Manage API keys.
+     * Creates an API key for the specified organization. The `key_name` is a user-specified name
+     * for the key. Returns an `id` and `key`; the `key` is a randomly generated, 64-bit token
+     * required to access the Neon API. Store the key securely — it is only returned once. API keys
+     * can also be managed in the Neon Console. See Manage API keys.
      */
     fun createApiKey(
         orgId: String,
         body: OrgApiKeyCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrgApiKeyCreateResponse {
         return dev.octri.showcase.neon.methods.Organizations.createOrganizationsApiKey(
             clientConfig,
             orgId,
             body,
-            options
+            options,
         )
     }
 
     /**
-     * Revokes the specified organization API key. An API key that is no longer needed can be revoked. This action
-     * cannot be reversed. API keys can also be managed in the Neon Console. See Manage API keys.
+     * Revokes the specified organization API key. An API key that is no longer needed can be
+     * revoked. This action cannot be reversed. API keys can also be managed in the Neon Console.
+     * See Manage API keys.
      */
-    fun revokeApiKey(orgId: String, keyId: Long, options: RequestOptions? = null): OrgApiKeyRevokeResponse {
+    fun revokeApiKey(
+        orgId: String,
+        keyId: Long,
+        options: RequestOptions? = null,
+    ): OrgApiKeyRevokeResponse {
         return dev.octri.showcase.neon.methods.Organizations.revokeOrganizationsApiKey(
             clientConfig,
             orgId,
             keyId,
-            options
+            options,
         )
     }
 
     /**
-     * Returns the configured monthly spending limit for the specified organization. `spending_limit_cents: null`
-     * indicates that no limit is currently set. Available to organization members with read access on Launch and Scale
-     * plans only.
+     * Returns the configured monthly spending limit for the specified organization.
+     * `spending_limit_cents: null` indicates that no limit is currently set. Available to
+     * organization members with read access on Launch and Scale plans only.
      */
     fun getSpendingLimit(orgId: String, options: RequestOptions? = null): SpendingLimitResponse {
-        return dev.octri.showcase.neon.methods.Organizations.getOrganizationSpendingLimit(clientConfig, orgId, options)
+        return dev.octri.showcase.neon.methods.Organizations.getOrganizationSpendingLimit(
+            clientConfig,
+            orgId,
+            options,
+        )
     }
 
     /**
-     * Sets the monthly spending limit for the specified organization. To remove a previously configured limit, send a
-     * DELETE request to this endpoint. When a limit is configured, email notifications are sent at 80% and 100% of the
-     * limit. Computes are not suspended when the limit is reached. Available to organization admins on Launch and Scale
-     * plans only.
+     * Sets the monthly spending limit for the specified organization. To remove a previously
+     * configured limit, send a DELETE request to this endpoint. When a limit is configured, email
+     * notifications are sent at 80% and 100% of the limit. Computes are not suspended when the
+     * limit is reached. Available to organization admins on Launch and Scale plans only.
      */
     fun setSpendingLimit(
         orgId: String,
         spendingLimitCents: Long,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SpendingLimitResponse {
         return dev.octri.showcase.neon.methods.Organizations.setOrganizationSpendingLimit(
             clientConfig,
             orgId,
             spendingLimitCents,
-            options
+            options,
         )
     }
 
     /**
-     * Removes the configured monthly spending limit for the specified organization. Idempotent — removing an
-     * already-unset limit still succeeds. Available to organization admins on Launch and Scale plans only.
+     * Removes the configured monthly spending limit for the specified organization. Idempotent —
+     * removing an already-unset limit still succeeds. Available to organization admins on Launch
+     * and Scale plans only.
      */
     fun deleteSpendingLimit(orgId: String, options: RequestOptions? = null): EmptyResponse {
         return dev.octri.showcase.neon.methods.Organizations.deleteOrganizationSpendingLimit(
             clientConfig,
             orgId,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves a paginated list of members for the specified organization.
-     */
+    /** Retrieves a paginated list of members for the specified organization. */
     fun listMembers(
         orgId: String,
         sortBy: ListOrganizationsMembersSortBy? = null,
         cursor: String? = null,
         sortOrder: ListBranchSortOrder? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListOrganizationsMembersResponse {
         return dev.octri.showcase.neon.methods.Organizations.listOrganizationsMembers(
             clientConfig,
@@ -127,142 +148,157 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             cursor,
             sortOrder,
             limit,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves information about the specified organization member.
-     */
+    /** Retrieves information about the specified organization member. */
     fun getMember(orgId: String, memberId: String, options: RequestOptions? = null): Member {
         return dev.octri.showcase.neon.methods.Organizations.getOrganizationMember(
             clientConfig,
             orgId,
             memberId,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the role of an existing member in the specified organization. The requested role must be valid for the
-     * organization. Only organization admins can call this endpoint.
+     * Updates the role of an existing member in the specified organization. The requested role must
+     * be valid for the organization. Only organization admins can call this endpoint.
      */
-    fun updateMember(orgId: String, memberId: String, role: MemberRole, options: RequestOptions? = null): Member {
+    fun updateMember(
+        orgId: String,
+        memberId: String,
+        role: MemberRole,
+        options: RequestOptions? = null,
+    ): Member {
         return dev.octri.showcase.neon.methods.Organizations.updateOrganizationMember(
             clientConfig,
             orgId,
             memberId,
             role,
-            options
+            options,
         )
     }
 
     /**
-     * Removes the specified member from the organization. Only organization admins can perform this action. The last
-     * admin in an organization cannot be removed.
+     * Removes the specified member from the organization. Only organization admins can perform this
+     * action. The last admin in an organization cannot be removed.
      */
-    fun removeMember(orgId: String, memberId: String, options: RequestOptions? = null): EmptyResponse {
+    fun removeMember(
+        orgId: String,
+        memberId: String,
+        options: RequestOptions? = null,
+    ): EmptyResponse {
         return dev.octri.showcase.neon.methods.Organizations.removeOrganizationMember(
             clientConfig,
             orgId,
             memberId,
-            options
+            options,
+        )
+    }
+
+    /** Retrieves pending and accepted invitations for the specified organization. */
+    fun listInvitations(
+        orgId: String,
+        options: RequestOptions? = null,
+    ): OrganizationInvitationsResponse {
+        return dev.octri.showcase.neon.methods.Organizations.listOrganizationsInvitations(
+            clientConfig,
+            orgId,
+            options,
         )
     }
 
     /**
-     * Retrieves pending and accepted invitations for the specified organization.
-     */
-    fun listInvitations(orgId: String, options: RequestOptions? = null): OrganizationInvitationsResponse {
-        return dev.octri.showcase.neon.methods.Organizations.listOrganizationsInvitations(clientConfig, orgId, options)
-    }
-
-    /**
-     * Creates invitations for a specific organization. If the invited user has an existing account, they automatically
-     * join as a member. If they don't yet have an account, they are invited to create one, after which they become a
-     * member. Each invited user receives an email notification.
+     * Creates invitations for a specific organization. If the invited user has an existing account,
+     * they automatically join as a member. If they don't yet have an account, they are invited to
+     * create one, after which they become a member. Each invited user receives an email
+     * notification.
      */
     fun createInvitations(
         orgId: String,
         invitations: List<OrganizationInviteCreateRequest>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationInvitationsResponse {
         return dev.octri.showcase.neon.methods.Organizations.createOrganizationInvitations(
             clientConfig,
             orgId,
             invitations,
-            options
+            options,
         )
     }
 
     /**
-     * Transfers selected projects, identified by their IDs, from your organization to another specified organization.
+     * Transfers selected projects, identified by their IDs, from your organization to another
+     * specified organization.
      */
     fun transferProjects(
         sourceOrgId: String,
         destinationOrgId: String,
         projectIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
         return dev.octri.showcase.neon.methods.Organizations.transferOrganizationsProjects(
             clientConfig,
             sourceOrgId,
             destinationOrgId,
             projectIds,
-            options
+            options,
         )
     }
 
     /**
      * Retrieves the list of VPC endpoints for the specified Neon organization across all regions.
      */
-    fun listVpcEndpointsAllRegions(orgId: String, options: RequestOptions? = null): VPCEndpointsWithRegionResponse {
+    fun listVpcEndpointsAllRegions(
+        orgId: String,
+        options: RequestOptions? = null,
+    ): VPCEndpointsWithRegionResponse {
         return dev.octri.showcase.neon.methods.Organizations.listOrganizationVpcEndpointsAllRegions(
             clientConfig,
             orgId,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves the list of VPC endpoints for the specified Neon organization.
-     */
-    fun listVpcEndpoints(orgId: String, regionId: String, options: RequestOptions? = null): VPCEndpointsResponse {
+    /** Retrieves the list of VPC endpoints for the specified Neon organization. */
+    fun listVpcEndpoints(
+        orgId: String,
+        regionId: String,
+        options: RequestOptions? = null,
+    ): VPCEndpointsResponse {
         return dev.octri.showcase.neon.methods.Organizations.listOrganizationVpcEndpoints(
             clientConfig,
             orgId,
             regionId,
-            options
+            options,
         )
     }
 
-    /**
-     * Retrieves the current state and configuration details of a specified VPC endpoint.
-     */
+    /** Retrieves the current state and configuration details of a specified VPC endpoint. */
     fun getVpcEndpoint(
         orgId: String,
         regionId: String,
         vpcEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VPCEndpointDetails {
         return dev.octri.showcase.neon.methods.Organizations.getOrganizationsVpcEndpoint(
             clientConfig,
             orgId,
             regionId,
             vpcEndpointId,
-            options
+            options,
         )
     }
 
-    /**
-     * Assigns a VPC endpoint to a Neon organization or updates its existing assignment.
-     */
+    /** Assigns a VPC endpoint to a Neon organization or updates its existing assignment. */
     fun assignVpcEndpoint(
         orgId: String,
         regionId: String,
         vpcEndpointId: String,
         label: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.neon.methods.Organizations.assignOrganizationVpcEndpoint(
             clientConfig,
@@ -270,341 +306,376 @@ class OrganizationsNamespace(private val clientConfig: ClientConfig) {
             regionId,
             vpcEndpointId,
             label,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the VPC endpoint from the specified Neon organization. If you delete a VPC endpoint from a Neon
-     * organization, that VPC endpoint cannot be added back to the Neon organization.
+     * Deletes the VPC endpoint from the specified Neon organization. If you delete a VPC endpoint
+     * from a Neon organization, that VPC endpoint cannot be added back to the Neon organization.
      */
     fun deleteVpcEndpoint(
         orgId: String,
         regionId: String,
         vpcEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return dev.octri.showcase.neon.methods.Organizations.deleteOrganizationVpcEndpoint(
             clientConfig,
             orgId,
             regionId,
             vpcEndpointId,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [OrganizationsNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [OrganizationsNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves details for the specified organization, including its name, plan, and configuration.
+         * Retrieves details for the specified organization, including its name, plan, and
+         * configuration.
          */
         fun get(orgId: String, options: RequestOptions? = null): SdkResponse<Organization> {
             return dev.octri.showcase.neon.methods.Organizations.getOrganizationWithRawResponse(
                 clientConfig,
                 orgId,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the API keys for the specified organization. The response does not include API key tokens. A token
-         * is only provided when creating an API key. API keys can also be managed in the Neon Console. For more
-         * information, see Manage API keys.
+         * Retrieves the API keys for the specified organization. The response does not include API
+         * key tokens. A token is only provided when creating an API key. API keys can also be
+         * managed in the Neon Console. For more information, see Manage API keys.
          */
-        fun listApiKeys(orgId: String, options: RequestOptions? = null): SdkResponse<List<OrgApiKeysListResponseItem>> {
-            return dev.octri.showcase.neon.methods.Organizations.listOrganizationsApiKeysWithRawResponse(
-                clientConfig,
-                orgId,
-                options
-            )
+        fun listApiKeys(
+            orgId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<List<OrgApiKeysListResponseItem>> {
+            return dev.octri.showcase.neon.methods.Organizations
+                .listOrganizationsApiKeysWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    options,
+                )
         }
 
         /**
-         * Creates an API key for the specified organization. The `key_name` is a user-specified name for the key.
-         * Returns an `id` and `key`; the `key` is a randomly generated, 64-bit token required to access the Neon API.
-         * Store the key securely — it is only returned once. API keys can also be managed in the Neon Console. See
-         * Manage API keys.
+         * Creates an API key for the specified organization. The `key_name` is a user-specified
+         * name for the key. Returns an `id` and `key`; the `key` is a randomly generated, 64-bit
+         * token required to access the Neon API. Store the key securely — it is only returned once.
+         * API keys can also be managed in the Neon Console. See Manage API keys.
          */
         fun createApiKey(
             orgId: String,
             body: OrgApiKeyCreateRequest,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrgApiKeyCreateResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.createOrganizationsApiKeyWithRawResponse(
-                clientConfig,
-                orgId,
-                body,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .createOrganizationsApiKeyWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    body,
+                    options,
+                )
         }
 
         /**
-         * Revokes the specified organization API key. An API key that is no longer needed can be revoked. This action
-         * cannot be reversed. API keys can also be managed in the Neon Console. See Manage API keys.
+         * Revokes the specified organization API key. An API key that is no longer needed can be
+         * revoked. This action cannot be reversed. API keys can also be managed in the Neon
+         * Console. See Manage API keys.
          */
         fun revokeApiKey(
             orgId: String,
             keyId: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrgApiKeyRevokeResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.revokeOrganizationsApiKeyWithRawResponse(
-                clientConfig,
-                orgId,
-                keyId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .revokeOrganizationsApiKeyWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    keyId,
+                    options,
+                )
         }
 
         /**
-         * Returns the configured monthly spending limit for the specified organization. `spending_limit_cents: null`
-         * indicates that no limit is currently set. Available to organization members with read access on Launch and
-         * Scale plans only.
+         * Returns the configured monthly spending limit for the specified organization.
+         * `spending_limit_cents: null` indicates that no limit is currently set. Available to
+         * organization members with read access on Launch and Scale plans only.
          */
-        fun getSpendingLimit(orgId: String, options: RequestOptions? = null): SdkResponse<SpendingLimitResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.getOrganizationSpendingLimitWithRawResponse(
-                clientConfig,
-                orgId,
-                options
-            )
+        fun getSpendingLimit(
+            orgId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<SpendingLimitResponse> {
+            return dev.octri.showcase.neon.methods.Organizations
+                .getOrganizationSpendingLimitWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    options,
+                )
         }
 
         /**
-         * Sets the monthly spending limit for the specified organization. To remove a previously configured limit, send
-         * a DELETE request to this endpoint. When a limit is configured, email notifications are sent at 80% and 100%
-         * of the limit. Computes are not suspended when the limit is reached. Available to organization admins on
-         * Launch and Scale plans only.
+         * Sets the monthly spending limit for the specified organization. To remove a previously
+         * configured limit, send a DELETE request to this endpoint. When a limit is configured,
+         * email notifications are sent at 80% and 100% of the limit. Computes are not suspended
+         * when the limit is reached. Available to organization admins on Launch and Scale plans
+         * only.
          */
         fun setSpendingLimit(
             orgId: String,
             spendingLimitCents: Long,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<SpendingLimitResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.setOrganizationSpendingLimitWithRawResponse(
-                clientConfig,
-                orgId,
-                spendingLimitCents,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .setOrganizationSpendingLimitWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    spendingLimitCents,
+                    options,
+                )
         }
 
         /**
-         * Removes the configured monthly spending limit for the specified organization. Idempotent — removing an
-         * already-unset limit still succeeds. Available to organization admins on Launch and Scale plans only.
+         * Removes the configured monthly spending limit for the specified organization. Idempotent
+         * — removing an already-unset limit still succeeds. Available to organization admins on
+         * Launch and Scale plans only.
          */
-        fun deleteSpendingLimit(orgId: String, options: RequestOptions? = null): SdkResponse<EmptyResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.deleteOrganizationSpendingLimitWithRawResponse(
-                clientConfig,
-                orgId,
-                options
-            )
+        fun deleteSpendingLimit(
+            orgId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<EmptyResponse> {
+            return dev.octri.showcase.neon.methods.Organizations
+                .deleteOrganizationSpendingLimitWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves a paginated list of members for the specified organization.
-         */
+        /** Retrieves a paginated list of members for the specified organization. */
         fun listMembers(
             orgId: String,
             sortBy: ListOrganizationsMembersSortBy? = null,
             cursor: String? = null,
             sortOrder: ListBranchSortOrder? = null,
             limit: Long? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<ListOrganizationsMembersResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.listOrganizationsMembersWithRawResponse(
-                clientConfig,
-                orgId,
-                sortBy,
-                cursor,
-                sortOrder,
-                limit,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .listOrganizationsMembersWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    sortBy,
+                    cursor,
+                    sortOrder,
+                    limit,
+                    options,
+                )
+        }
+
+        /** Retrieves information about the specified organization member. */
+        fun getMember(
+            orgId: String,
+            memberId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<Member> {
+            return dev.octri.showcase.neon.methods.Organizations
+                .getOrganizationMemberWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    memberId,
+                    options,
+                )
         }
 
         /**
-         * Retrieves information about the specified organization member.
-         */
-        fun getMember(orgId: String, memberId: String, options: RequestOptions? = null): SdkResponse<Member> {
-            return dev.octri.showcase.neon.methods.Organizations.getOrganizationMemberWithRawResponse(
-                clientConfig,
-                orgId,
-                memberId,
-                options
-            )
-        }
-
-        /**
-         * Updates the role of an existing member in the specified organization. The requested role must be valid for
-         * the organization. Only organization admins can call this endpoint.
+         * Updates the role of an existing member in the specified organization. The requested role
+         * must be valid for the organization. Only organization admins can call this endpoint.
          */
         fun updateMember(
             orgId: String,
             memberId: String,
             role: MemberRole,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Member> {
-            return dev.octri.showcase.neon.methods.Organizations.updateOrganizationMemberWithRawResponse(
-                clientConfig,
-                orgId,
-                memberId,
-                role,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .updateOrganizationMemberWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    memberId,
+                    role,
+                    options,
+                )
         }
 
         /**
-         * Removes the specified member from the organization. Only organization admins can perform this action. The
-         * last admin in an organization cannot be removed.
+         * Removes the specified member from the organization. Only organization admins can perform
+         * this action. The last admin in an organization cannot be removed.
          */
-        fun removeMember(orgId: String, memberId: String, options: RequestOptions? = null): SdkResponse<EmptyResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.removeOrganizationMemberWithRawResponse(
-                clientConfig,
-                orgId,
-                memberId,
-                options
-            )
+        fun removeMember(
+            orgId: String,
+            memberId: String,
+            options: RequestOptions? = null,
+        ): SdkResponse<EmptyResponse> {
+            return dev.octri.showcase.neon.methods.Organizations
+                .removeOrganizationMemberWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    memberId,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves pending and accepted invitations for the specified organization.
-         */
+        /** Retrieves pending and accepted invitations for the specified organization. */
         fun listInvitations(
             orgId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitationsResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.listOrganizationsInvitationsWithRawResponse(
-                clientConfig,
-                orgId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .listOrganizationsInvitationsWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    options,
+                )
         }
 
         /**
-         * Creates invitations for a specific organization. If the invited user has an existing account, they
-         * automatically join as a member. If they don't yet have an account, they are invited to create one, after
-         * which they become a member. Each invited user receives an email notification.
+         * Creates invitations for a specific organization. If the invited user has an existing
+         * account, they automatically join as a member. If they don't yet have an account, they are
+         * invited to create one, after which they become a member. Each invited user receives an
+         * email notification.
          */
         fun createInvitations(
             orgId: String,
             invitations: List<OrganizationInviteCreateRequest>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<OrganizationInvitationsResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.createOrganizationInvitationsWithRawResponse(
-                clientConfig,
-                orgId,
-                invitations,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .createOrganizationInvitationsWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    invitations,
+                    options,
+                )
         }
 
         /**
-         * Transfers selected projects, identified by their IDs, from your organization to another specified
-         * organization.
+         * Transfers selected projects, identified by their IDs, from your organization to another
+         * specified organization.
          */
         fun transferProjects(
             sourceOrgId: String,
             destinationOrgId: String,
             projectIds: List<String>,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.transferOrganizationsProjectsWithRawResponse(
-                clientConfig,
-                sourceOrgId,
-                destinationOrgId,
-                projectIds,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .transferOrganizationsProjectsWithRawResponse(
+                    clientConfig,
+                    sourceOrgId,
+                    destinationOrgId,
+                    projectIds,
+                    options,
+                )
         }
 
         /**
-         * Retrieves the list of VPC endpoints for the specified Neon organization across all regions.
+         * Retrieves the list of VPC endpoints for the specified Neon organization across all
+         * regions.
          */
         fun listVpcEndpointsAllRegions(
             orgId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VPCEndpointsWithRegionResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.listOrganizationVpcEndpointsAllRegionsWithRawResponse(
-                clientConfig,
-                orgId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .listOrganizationVpcEndpointsAllRegionsWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves the list of VPC endpoints for the specified Neon organization.
-         */
+        /** Retrieves the list of VPC endpoints for the specified Neon organization. */
         fun listVpcEndpoints(
             orgId: String,
             regionId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VPCEndpointsResponse> {
-            return dev.octri.showcase.neon.methods.Organizations.listOrganizationVpcEndpointsWithRawResponse(
-                clientConfig,
-                orgId,
-                regionId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .listOrganizationVpcEndpointsWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    regionId,
+                    options,
+                )
         }
 
-        /**
-         * Retrieves the current state and configuration details of a specified VPC endpoint.
-         */
+        /** Retrieves the current state and configuration details of a specified VPC endpoint. */
         fun getVpcEndpoint(
             orgId: String,
             regionId: String,
             vpcEndpointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<VPCEndpointDetails> {
-            return dev.octri.showcase.neon.methods.Organizations.getOrganizationsVpcEndpointWithRawResponse(
-                clientConfig,
-                orgId,
-                regionId,
-                vpcEndpointId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .getOrganizationsVpcEndpointWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    regionId,
+                    vpcEndpointId,
+                    options,
+                )
         }
 
-        /**
-         * Assigns a VPC endpoint to a Neon organization or updates its existing assignment.
-         */
+        /** Assigns a VPC endpoint to a Neon organization or updates its existing assignment. */
         fun assignVpcEndpoint(
             orgId: String,
             regionId: String,
             vpcEndpointId: String,
             label: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.neon.methods.Organizations.assignOrganizationVpcEndpointWithRawResponse(
-                clientConfig,
-                orgId,
-                regionId,
-                vpcEndpointId,
-                label,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .assignOrganizationVpcEndpointWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    regionId,
+                    vpcEndpointId,
+                    label,
+                    options,
+                )
         }
 
         /**
-         * Deletes the VPC endpoint from the specified Neon organization. If you delete a VPC endpoint from a Neon
-         * organization, that VPC endpoint cannot be added back to the Neon organization.
+         * Deletes the VPC endpoint from the specified Neon organization. If you delete a VPC
+         * endpoint from a Neon organization, that VPC endpoint cannot be added back to the Neon
+         * organization.
          */
         fun deleteVpcEndpoint(
             orgId: String,
             regionId: String,
             vpcEndpointId: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<Unit> {
-            return dev.octri.showcase.neon.methods.Organizations.deleteOrganizationVpcEndpointWithRawResponse(
-                clientConfig,
-                orgId,
-                regionId,
-                vpcEndpointId,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Organizations
+                .deleteOrganizationVpcEndpointWithRawResponse(
+                    clientConfig,
+                    orgId,
+                    regionId,
+                    vpcEndpointId,
+                    options,
+                )
         }
-
     }
 }

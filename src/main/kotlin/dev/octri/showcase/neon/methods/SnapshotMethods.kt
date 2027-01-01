@@ -29,52 +29,46 @@ object SnapshotMethods {
 
     data class CreateSnapshotResponse(
         val snapshot: Snapshot,
-        val operations: List<Operation>
+        val operations: List<Operation>,
     ) : SdkResource()
 
-    data class ListSnapshotsResponse(
-        val snapshots: List<Snapshot>
-    ) : SdkResource()
+    data class ListSnapshotsResponse(val snapshots: List<Snapshot>) : SdkResource()
 
-    /**
-     * Fields to update on the snapshot. Updatable fields include `name` and `expires_at`.
-     */
+    /** Fields to update on the snapshot. Updatable fields include `name` and `expires_at`. */
     data class SnapshotUpdateRequestSnapshot(
-        /**
-         * Human-readable label for the snapshot.
-         */
+        /** Human-readable label for the snapshot. */
         val name: String? = null,
         /**
-         * The date and time when the snapshot will expire. Omit to leave the current expiration unchanged. Send `null`
-         * to clear the expiration so the snapshot never expires. A future timestamp sets the absolute expiration.
+         * The date and time when the snapshot will expire. Omit to leave the current expiration
+         * unchanged. Send `null` to clear the expiration so the snapshot never expires. A future
+         * timestamp sets the absolute expiration.
          */
         @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
         /**
-         * The fields to send as null, such as `SnapshotUpdateRequestSnapshot::expiresAt`. Any other null is left out.
+         * The fields to send as null, such as `SnapshotUpdateRequestSnapshot::expiresAt`. Any other
+         * null is left out.
          */
         @get:JsonIgnore
-        val clear: Set<KProperty1<SnapshotUpdateRequestSnapshot, Any?>> = emptySet()
+        val clear: Set<KProperty1<SnapshotUpdateRequestSnapshot, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
-    data class UpdateSnapshotResponse(
-        val snapshot: Snapshot
-    ) : SdkResource()
+    data class UpdateSnapshotResponse(val snapshot: Snapshot) : SdkResource()
 
     /**
-     * Creates a snapshot from the specified branch. This operation may initiate an asynchronous process.
+     * Creates a snapshot from the specified branch. This operation may initiate an asynchronous
+     * process.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
-     * @param lsn The target Log Sequence Number (LSN) to take the snapshot from.
-     *   Must fall within the restore window. Cannot be used with `timestamp`
-     * @param timestamp The target timestamp for the snapshot. Must fall within the
-     *   restore window. RFC 3339 format. Cannot be used with `lsn`.
+     * @param lsn The target Log Sequence Number (LSN) to take the snapshot from. Must fall within
+     *   the restore window. Cannot be used with `timestamp`
+     * @param timestamp The target timestamp for the snapshot. Must fall within the restore window.
+     *   RFC 3339 format. Cannot be used with `lsn`.
      * @param name A name for the snapshot.
-     * @param expiresAt The time at which the snapshot will be automatically deleted.
-     *   RFC 3339 format.
+     * @param expiresAt The time at which the snapshot will be automatically deleted. RFC 3339
+     *   format.
      */
     fun createSnapshot(
         clientConfig: ClientConfig,
@@ -84,21 +78,25 @@ object SnapshotMethods {
         timestamp: String? = null,
         name: String? = null,
         expiresAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateSnapshotResponse {
         return createSnapshotWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            lsn,
-            timestamp,
-            name,
-            expiresAt,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                lsn,
+                timestamp,
+                name,
+                expiresAt,
+                options,
+            )
+            .data
     }
 
-    /** [createSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun createSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -107,7 +105,7 @@ object SnapshotMethods {
         timestamp: String? = null,
         name: String? = null,
         expiresAt: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateSnapshotResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -119,38 +117,42 @@ object SnapshotMethods {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/snapshot",
                 config = clientConfig,
-                query = mapOf(
-                    "lsn" to SdkClient.queryValue(lsn),
-                    "timestamp" to SdkClient.queryValue(timestamp),
-                    "name" to SdkClient.queryValue(name),
-                    "expires_at" to SdkClient.queryValue(expiresAt)
-                ),
+                query =
+                    mapOf(
+                        "lsn" to SdkClient.queryValue(lsn),
+                        "timestamp" to SdkClient.queryValue(timestamp),
+                        "name" to SdkClient.queryValue(name),
+                        "expires_at" to SdkClient.queryValue(expiresAt),
+                    ),
                 operationId = "createSnapshot",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Lists the snapshots for the specified project. Each snapshot represents a point-in-time backup of the project
-     * data.
+     * Lists the snapshots for the specified project. Each snapshot represents a point-in-time
+     * backup of the project data.
      *
      * @param projectId The Neon project ID
      */
     fun listSnapshots(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSnapshotsResponse {
         return listSnapshotsWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [listSnapshots], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSnapshots], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listSnapshotsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSnapshotsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -162,14 +164,15 @@ object SnapshotMethods {
                 config = clientConfig,
                 operationId = "listSnapshots",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify the project and
-     * snapshot. Deletion is asynchronous; the response includes operation details for tracking progress.
+     * Deletes a specified snapshot from a project. Use `project_id` and `snapshot_id` to identify
+     * the project and snapshot. Deletion is asynchronous; the response includes operation details
+     * for tracking progress.
      *
      * Deletes the specified snapshot.
      *
@@ -180,17 +183,20 @@ object SnapshotMethods {
         clientConfig: ClientConfig,
         projectId: String,
         snapshotId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OperationsResponse {
         return deleteSnapshotWithRawResponse(clientConfig, projectId, snapshotId, options).data
     }
 
-    /** [deleteSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun deleteSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         snapshotId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OperationsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -204,40 +210,44 @@ object SnapshotMethods {
                 config = clientConfig,
                 operationId = "deleteSnapshot",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with the fields to
-     * change; omitting `expires_at` leaves the current expiration unchanged, while sending `null` clears it. A 200
-     * response returns the updated snapshot.
+     * Updates the name or expiration time of a project snapshot. Supply the `snapshot` object with
+     * the fields to change; omitting `expires_at` leaves the current expiration unchanged, while
+     * sending `null` clears it. A 200 response returns the updated snapshot.
      *
      * Updates the specified snapshot.
      *
      * @param projectId The Neon project ID
      * @param snapshotId The snapshot ID
-     * @param snapshot Fields to update on the snapshot. Updatable fields include
-     *   `name` and `expires_at`.
+     * @param snapshot Fields to update on the snapshot. Updatable fields include `name` and
+     *   `expires_at`.
      */
     fun updateSnapshot(
         clientConfig: ClientConfig,
         projectId: String,
         snapshotId: String,
         snapshot: SnapshotUpdateRequestSnapshot,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateSnapshotResponse {
-        return updateSnapshotWithRawResponse(clientConfig, projectId, snapshotId, snapshot, options).data
+        return updateSnapshotWithRawResponse(clientConfig, projectId, snapshotId, snapshot, options)
+            .data
     }
 
-    /** [updateSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun updateSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         snapshotId: String,
         snapshot: SnapshotUpdateRequestSnapshot,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateSnapshotResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -252,29 +262,28 @@ object SnapshotMethods {
                 body = SdkClient.bodyMap("snapshot" to snapshot),
                 operationId = "updateSnapshot",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Restores the specified snapshot to a new branch, and optionally finalizes the restore operation to replace the
-     * original branch.
+     * Restores the specified snapshot to a new branch, and optionally finalizes the restore
+     * operation to replace the original branch.
      *
      * @param projectId The Neon project ID
      * @param snapshotId The snapshot ID
-     * @param name Deprecated. Use the `name` field in the request body instead.
-     *   Removal scheduled for November 29, 2025. A name for the newly restored branch.
-     *   If omitted, a default name will be generated.
-     * @param name2 A name for the newly restored branch. If not provided, the server
-     *   generates a unique name for the branch automatically.
-     * @param targetBranchId ID of the branch to restore the snapshot into. Defaults
-     *   to the snapshot's source branch (`snapshot.source_branch_id`); fails if that
-     *   cannot be determined.
-     * @param finalizeRestore Set to `true` to finalize the restore operation
-     *   immediately. This will complete the restore and move any associated computes
-     *   to the new branch, similar to the `finalizeRestoreBranch` operation. Defaults
-     *   to `false` to allow previewing the restored snapshot data first.
+     * @param name Deprecated. Use the `name` field in the request body instead. Removal scheduled
+     *   for November 29, 2025. A name for the newly restored branch. If omitted, a default name
+     *   will be generated.
+     * @param name2 A name for the newly restored branch. If not provided, the server generates a
+     *   unique name for the branch automatically.
+     * @param targetBranchId ID of the branch to restore the snapshot into. Defaults to the
+     *   snapshot's source branch (`snapshot.source_branch_id`); fails if that cannot be determined.
+     * @param finalizeRestore Set to `true` to finalize the restore operation immediately. This will
+     *   complete the restore and move any associated computes to the new branch, similar to the
+     *   `finalizeRestoreBranch` operation. Defaults to `false` to allow previewing the restored
+     *   snapshot data first.
      */
     fun restoreSnapshot(
         clientConfig: ClientConfig,
@@ -284,21 +293,25 @@ object SnapshotMethods {
         name2: String? = null,
         targetBranchId: String? = null,
         finalizeRestore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RestoreSnapshotResponse {
         return restoreSnapshotWithRawResponse(
-            clientConfig,
-            projectId,
-            snapshotId,
-            name,
-            name2,
-            targetBranchId,
-            finalizeRestore,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                snapshotId,
+                name,
+                name2,
+                targetBranchId,
+                finalizeRestore,
+                options,
+            )
+            .data
     }
 
-    /** [restoreSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [restoreSnapshot], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun restoreSnapshotWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -307,7 +320,7 @@ object SnapshotMethods {
         name2: String? = null,
         targetBranchId: String? = null,
         finalizeRestore: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RestoreSnapshotResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -321,20 +334,22 @@ object SnapshotMethods {
                     "/restore",
                 config = clientConfig,
                 query = mapOf("name" to SdkClient.queryValue(name)),
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name2),
-                    "target_branch_id" to SdkClient.omitIfNull(targetBranchId),
-                    "finalize_restore" to SdkClient.omitIfNull(finalizeRestore)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name2),
+                        "target_branch_id" to SdkClient.omitIfNull(targetBranchId),
+                        "finalize_restore" to SdkClient.omitIfNull(finalizeRestore),
+                    ),
                 operationId = "restoreSnapshot",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Returns the backup schedule for the specified branch, including the configured snapshot frequencies.
+     * Returns the backup schedule for the specified branch, including the configured snapshot
+     * frequencies.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -343,17 +358,20 @@ object SnapshotMethods {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BackupSchedule {
         return getSnapshotScheduleWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getSnapshotSchedule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getSnapshotSchedule], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun getSnapshotScheduleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BackupSchedule> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -368,37 +386,47 @@ object SnapshotMethods {
                 config = clientConfig,
                 operationId = "getSnapshotSchedule",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Updates the backup schedule for the specified branch. The schedule defines how often automatic snapshots are
-     * created (for example, `daily` or `weekly`). Requires a paid plan.
+     * Updates the backup schedule for the specified branch. The schedule defines how often
+     * automatic snapshots are created (for example, `daily` or `weekly`). Requires a paid plan.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
-     * @param schedule List of schedule entries defining the backup frequency. At
-     *   least one entry is required.
+     * @param schedule List of schedule entries defining the backup frequency. At least one entry is
+     *   required.
      */
     fun setSnapshotSchedule(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         schedule: List<BackupScheduleItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
-        return setSnapshotScheduleWithRawResponse(clientConfig, projectId, branchId, schedule, options).data
+        return setSnapshotScheduleWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                schedule,
+                options,
+            )
+            .data
     }
 
-    /** [setSnapshotSchedule], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [setSnapshotSchedule], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun setSnapshotScheduleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         schedule: List<BackupScheduleItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -414,9 +442,8 @@ object SnapshotMethods {
                 body = SdkClient.bodyMap("schedule" to schedule),
                 operationId = "setSnapshotSchedule",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
-
 }

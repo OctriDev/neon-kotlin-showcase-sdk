@@ -10,68 +10,46 @@ import dev.octri.showcase.neon.SdkResource
 import java.time.OffsetDateTime
 
 /**
- * An asynchronous action Neon performs on your resources (for example, starting a compute or creating a branch). Fields
- * such as `action`, `status`, and `total_duration_ms` describe the operation and its progress.
+ * An asynchronous action Neon performs on your resources (for example, starting a compute or
+ * creating a branch). Fields such as `action`, `status`, and `total_duration_ms` describe the
+ * operation and its progress.
  */
 data class Operation(
-    /**
-     * The operation ID
-     */
+    /** The operation ID */
     val id: String,
-    /**
-     * The ID of the project this operation ran on.
-     */
+    /** The ID of the project this operation ran on. */
     @JsonProperty("project_id") val projectId: String,
-    /**
-     * The action performed by the operation
-     */
+    /** The action performed by the operation */
     val action: OperationAction,
     /**
-     * Current lifecycle state of the operation. On `failed`, see `failures_count` and `retry_at` for retry detail.
+     * Current lifecycle state of the operation. On `failed`, see `failures_count` and `retry_at`
+     * for retry detail.
      */
     val status: OperationStatus,
-    /**
-     * The number of times the operation failed
-     */
+    /** The number of times the operation failed */
     @JsonProperty("failures_count") val failuresCount: Int,
-    /**
-     * A timestamp indicating when the operation was created
-     */
+    /** A timestamp indicating when the operation was created */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * A timestamp indicating when the operation status was last updated
-     */
+    /** A timestamp indicating when the operation status was last updated */
     @JsonProperty("updated_at") val updatedAt: OffsetDateTime,
-    /**
-     * The total duration of the operation in milliseconds
-     */
+    /** The total duration of the operation in milliseconds */
     @JsonProperty("total_duration_ms") val totalDurationMs: Int,
-    /**
-     * The ID of the branch this operation ran on.
-     */
+    /** The ID of the branch this operation ran on. */
     @JsonProperty("branch_id") val branchId: String? = null,
-    /**
-     * The ID of the compute endpoint this operation ran on.
-     */
+    /** The ID of the compute endpoint this operation ran on. */
     @JsonProperty("endpoint_id") val endpointId: String? = null,
-    /**
-     * Human-readable message describing why the operation failed.
-     */
+    /** Human-readable message describing why the operation failed. */
     val error: String? = null,
-    /**
-     * A timestamp indicating when the operation was last retried
-     */
-    @JsonProperty("retry_at") val retryAt: OffsetDateTime? = null
+    /** A timestamp indicating when the operation was last retried */
+    @JsonProperty("retry_at") val retryAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * The action performed by the operation
- */
-class OperationAction private constructor(
-    @get:JsonValue val value: String,
-) {
+/** The action performed by the operation */
+class OperationAction private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is OperationAction && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -100,10 +78,12 @@ class OperationAction private constructor(
         @JvmField val TIMELINE_ARCHIVE = OperationAction("timeline_archive")
         @JvmField val TIMELINE_UNARCHIVE = OperationAction("timeline_unarchive")
         @JvmField val START_RESERVED_COMPUTE = OperationAction("start_reserved_compute")
-        @JvmField val SYNC_DBS_AND_ROLES_FROM_COMPUTE = OperationAction("sync_dbs_and_roles_from_compute")
+        @JvmField
+        val SYNC_DBS_AND_ROLES_FROM_COMPUTE = OperationAction("sync_dbs_and_roles_from_compute")
         @JvmField val APPLY_SCHEMA_FROM_BRANCH = OperationAction("apply_schema_from_branch")
         @JvmField val TIMELINE_MARK_INVISIBLE = OperationAction("timeline_mark_invisible")
-        @JvmField val TIMELINE_UPDATE_PROTECTED_CONFIG = OperationAction("timeline_update_protected_config")
+        @JvmField
+        val TIMELINE_UPDATE_PROTECTED_CONFIG = OperationAction("timeline_update_protected_config")
         @JvmField val PREWARM_REPLICA = OperationAction("prewarm_replica")
         @JvmField val PROMOTE_REPLICA = OperationAction("promote_replica")
         @JvmField val SET_STORAGE_NON_DIRTY = OperationAction("set_storage_non_dirty")
@@ -114,21 +94,22 @@ class OperationAction private constructor(
         @JvmField val EPC_SYNC = OperationAction("epc_sync")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OperationAction(value)
+        @JvmStatic
+        fun fromValue(value: String) = OperationAction(value)
     }
 }
 
 /**
- * Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively executing. `finished`:
- * completed successfully. `failed`: ended with a failure. `error`: ended with a terminal error. `cancelling`:
- * cancellation requested but not yet complete. `cancelled`: stopped before completion. `skipped`: bypassed without
- * executing.
+ * Lifecycle state of the operation. `scheduling`: queued, not yet started. `running`: actively
+ * executing. `finished`: completed successfully. `failed`: ended with a failure. `error`: ended
+ * with a terminal error. `cancelling`: cancellation requested but not yet complete. `cancelled`:
+ * stopped before completion. `skipped`: bypassed without executing.
  */
-class OperationStatus private constructor(
-    @get:JsonValue val value: String,
-) {
+class OperationStatus private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is OperationStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -143,6 +124,7 @@ class OperationStatus private constructor(
         @JvmField val SKIPPED = OperationStatus("skipped")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = OperationStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = OperationStatus(value)
     }
 }

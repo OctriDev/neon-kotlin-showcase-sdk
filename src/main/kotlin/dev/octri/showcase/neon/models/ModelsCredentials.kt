@@ -12,28 +12,27 @@ import java.time.OffsetDateTime
 data class CreateCredentialRequest(
     val scopes: List<CredentialScope>,
     /**
-     * Principal type for the credential. Only `user` is customer-managed and accepted here. `function` and `system`
-     * credentials are platform-internal (e.g. function-serve auto-mint, presign signer) and are never issued through
-     * the customer-facing API.
+     * Principal type for the credential. Only `user` is customer-managed and accepted here.
+     * `function` and `system` credentials are platform-internal (e.g. function-serve auto-mint,
+     * presign signer) and are never issued through the customer-facing API.
      */
     @JsonProperty("principal_type") val principalType: CreateCredentialRequestPrincipalTypeEnum,
-    /**
-     * Free-form customer label for the credential.
-     */
-    val name: String? = null
+    /** Free-form customer label for the credential. */
+    val name: String? = null,
 ) : SdkResource()
 
 /**
- * A single capability you may request when issuing a credential. A credential is granted a set of these; it may only
- * perform actions explicitly listed in its scopes. This is the *requestable* set. Responses describing an existing
- * credential use `GrantedCredentialScope`, which is deliberately wider: a credential may have been granted a scope that
- * this endpoint does not offer, and a response must be able to report it.
+ * A single capability you may request when issuing a credential. A credential is granted a set of
+ * these; it may only perform actions explicitly listed in its scopes. This is the *requestable*
+ * set. Responses describing an existing credential use `GrantedCredentialScope`, which is
+ * deliberately wider: a credential may have been granted a scope that this endpoint does not offer,
+ * and a response must be able to report it.
  */
-class CredentialScope private constructor(
-    @get:JsonValue val value: String,
-) {
+class CredentialScope private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is CredentialScope && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,21 +43,23 @@ class CredentialScope private constructor(
         @JvmField val FUNCTIONS_INVOKE = CredentialScope("functions:invoke")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CredentialScope(value)
+        @JvmStatic
+        fun fromValue(value: String) = CredentialScope(value)
     }
 }
 
 /**
- * Principal type for the credential. Only `user` is customer-managed and accepted here. `function` and `system`
- * credentials are platform-internal (e.g. function-serve auto-mint, presign signer) and are never issued through the
- * customer-facing API.
+ * Principal type for the credential. Only `user` is customer-managed and accepted here. `function`
+ * and `system` credentials are platform-internal (e.g. function-serve auto-mint, presign signer)
+ * and are never issued through the customer-facing API.
  */
-class CreateCredentialRequestPrincipalTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class CreateCredentialRequestPrincipalTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is CreateCredentialRequestPrincipalTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -66,52 +67,43 @@ class CreateCredentialRequestPrincipalTypeEnum private constructor(
         @JvmField val USER = CreateCredentialRequestPrincipalTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = CreateCredentialRequestPrincipalTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = CreateCredentialRequestPrincipalTypeEnum(value)
     }
 }
 
 data class CreateCredentialResponse(
-    /**
-     * Opaque credential id (e.g. nak_live_<32hex>).
-     */
+    /** Opaque credential id (e.g. nak_live_<32hex>). */
     @JsonProperty("token_id") val tokenId: String,
-    /**
-     * First 12 hex chars of token_id; safe to log.
-     */
+    /** First 12 hex chars of token_id; safe to log. */
     @JsonProperty("token_id_short") val tokenIdShort: String,
-    /**
-     * Bearer token; returned exactly once.
-     */
+    /** Bearer token; returned exactly once. */
     @JsonProperty("api_token") val apiToken: String,
-    /**
-     * nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY, returned exactly once.
-     */
+    /** nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY, returned exactly once. */
     @JsonProperty("s3_secret_access_key") val s3SecretAccessKey: String,
     val scopes: List<GrantedCredentialScope>,
     @JsonProperty("branch_id") val branchId: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Customer-supplied label, echoed back from the request. Absent when not provided.
-     */
+    /** Customer-supplied label, echoed back from the request. Absent when not provided. */
     val name: String? = null,
-    /**
-     * When the credential expires; absent means never expires.
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    /** When the credential expires; absent means never expires. */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 /**
- * A single capability a credential actually carries, as reported by responses that describe an existing credential.
- * This set is a superset of `CredentialScope` (the requestable set) because a credential's scopes are not limited to
- * what this API offers: the platform accepts additional scopes for customer-managed (`user`) credentials, so one may
- * exist on your branch that was not issued through this endpoint. Responses must be able to report such a credential
- * rather than fail to…
+ * A single capability a credential actually carries, as reported by responses that describe an
+ * existing credential. This set is a superset of `CredentialScope` (the requestable set) because a
+ * credential's scopes are not limited to what this API offers: the platform accepts additional
+ * scopes for customer-managed (`user`) credentials, so one may exist on your branch that was not
+ * issued through this endpoint. Responses must be able to report such a credential rather than fail
+ * to…
  */
-class GrantedCredentialScope private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is GrantedCredentialScope && value == other.value
+class GrantedCredentialScope private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is GrantedCredentialScope && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -123,111 +115,90 @@ class GrantedCredentialScope private constructor(
         @JvmField val FUNCTIONS_INVOKE = GrantedCredentialScope("functions:invoke")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GrantedCredentialScope(value)
+        @JvmStatic
+        fun fromValue(value: String) = GrantedCredentialScope(value)
     }
 }
 
 data class CredentialMeta(
-    /**
-     * Opaque credential id (e.g. nak_live_<32hex>).
-     */
+    /** Opaque credential id (e.g. nak_live_<32hex>). */
     @JsonProperty("token_id") val tokenId: String,
     @JsonProperty("token_id_short") val tokenIdShort: String,
     val scopes: List<GrantedCredentialScope>,
     @JsonProperty("principal_type") val principalType: String,
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Customer-supplied label; absent when not provided at issuance.
-     */
+    /** Customer-supplied label; absent when not provided at issuance. */
     val name: String? = null,
     @JsonProperty("branch_id") val branchId: String? = null,
     @JsonProperty("function_id") val functionId: String? = null,
     @JsonProperty("last_used_at") val lastUsedAt: OffsetDateTime? = null,
     @JsonProperty("revoked_at") val revokedAt: OffsetDateTime? = null,
     /**
-     * When the credential expires; absent means never expires. The verifier refuses to authenticate after `expires_at
-     * <= now()`.
+     * When the credential expires; absent means never expires. The verifier refuses to authenticate
+     * after `expires_at <= now()`.
      */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 /**
- * The live secrets of an existing credential, recovered on demand by the reveal endpoint. `api_token` and
- * `s3_secret_access_key` are the same values handed back once at issuance. The field set is deliberately narrower than
- * `CreateCredentialResponse`: it carries only what reveal can actually recover. `token_id_short`, `scopes`,
- * `principal_type`, `created_at` and `expires_at` are metadata, not secrets — read them from the list endpoint instead.
- * No `branch_id` is returned. Reveal…
+ * The live secrets of an existing credential, recovered on demand by the reveal endpoint.
+ * `api_token` and `s3_secret_access_key` are the same values handed back once at issuance. The
+ * field set is deliberately narrower than `CreateCredentialResponse`: it carries only what reveal
+ * can actually recover. `token_id_short`, `scopes`, `principal_type`, `created_at` and `expires_at`
+ * are metadata, not secrets — read them from the list endpoint instead. No `branch_id` is returned.
+ * Reveal…
  */
 data class CredentialSecret(
-    /**
-     * Opaque credential id (e.g. nak_live_<32hex>).
-     */
+    /** Opaque credential id (e.g. nak_live_<32hex>). */
     @JsonProperty("token_id") val tokenId: String,
-    /**
-     * Bearer token.
-     */
+    /** Bearer token. */
     @JsonProperty("api_token") val apiToken: String,
-    /**
-     * nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY.
-     */
-    @JsonProperty("s3_secret_access_key") val s3SecretAccessKey: String
+    /** nsk_live_<64 hex>; the AWS_SECRET_ACCESS_KEY. */
+    @JsonProperty("s3_secret_access_key") val s3SecretAccessKey: String,
 ) : SdkResource()
 
-data class ListCredentialsResponse(
-    val credentials: List<CredentialMeta>
-) : SdkResource()
+data class ListCredentialsResponse(val credentials: List<CredentialMeta>) : SdkResource()
 
 /**
- * The replacement secret material for an existing credential, returned exactly once. `token_id`, `scopes`, `branch_id`
- * and `created_at` are unchanged by the rotation — only `api_token` and `s3_secret_access_key` are new.
+ * The replacement secret material for an existing credential, returned exactly once. `token_id`,
+ * `scopes`, `branch_id` and `created_at` are unchanged by the rotation — only `api_token` and
+ * `s3_secret_access_key` are new.
  */
 data class RotateCredentialResponse(
     /**
-     * Opaque credential id (e.g. nak_live_<32hex>), unchanged by the rotation. Doubles as the `AWS_ACCESS_KEY_ID` for
-     * SigV4.
+     * Opaque credential id (e.g. nak_live_<32hex>), unchanged by the rotation. Doubles as the
+     * `AWS_ACCESS_KEY_ID` for SigV4.
      */
     @JsonProperty("token_id") val tokenId: String,
-    /**
-     * First 12 hex chars of token_id; safe to log.
-     */
+    /** First 12 hex chars of token_id; safe to log. */
     @JsonProperty("token_id_short") val tokenIdShort: String,
-    /**
-     * The new Bearer token; returned exactly once.
-     */
+    /** The new Bearer token; returned exactly once. */
     @JsonProperty("api_token") val apiToken: String,
-    /**
-     * The new nsk_live_<64 hex> AWS_SECRET_ACCESS_KEY; returned exactly once.
-     */
+    /** The new nsk_live_<64 hex> AWS_SECRET_ACCESS_KEY; returned exactly once. */
     @JsonProperty("s3_secret_access_key") val s3SecretAccessKey: String,
     val scopes: List<GrantedCredentialScope>,
     @JsonProperty("branch_id") val branchId: String,
-    /**
-     * Always `user`: only customer-managed credentials are rotatable through this endpoint.
-     */
+    /** Always `user`: only customer-managed credentials are rotatable through this endpoint. */
     @JsonProperty("principal_type") val principalType: RotateCredentialResponsePrincipalTypeEnum,
     /**
-     * When the credential was originally issued. Rotation replaces the secrets in place and does not reset this.
+     * When the credential was originally issued. Rotation replaces the secrets in place and does
+     * not reset this.
      */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
-    /**
-     * Customer-supplied label carried on the credential. Absent when none was set at issuance.
-     */
+    /** Customer-supplied label carried on the credential. Absent when none was set at issuance. */
     val name: String? = null,
-    /**
-     * When the credential expires; absent means never expires. Rotation does not extend it.
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+    /** When the credential expires; absent means never expires. Rotation does not extend it. */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
 ) : SdkResource()
 
-/**
- * Always `user`: only customer-managed credentials are rotatable through this endpoint.
- */
-class RotateCredentialResponsePrincipalTypeEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Always `user`: only customer-managed credentials are rotatable through this endpoint. */
+class RotateCredentialResponsePrincipalTypeEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is RotateCredentialResponsePrincipalTypeEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -235,6 +206,7 @@ class RotateCredentialResponsePrincipalTypeEnum private constructor(
         @JvmField val USER = RotateCredentialResponsePrincipalTypeEnum("user")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = RotateCredentialResponsePrincipalTypeEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = RotateCredentialResponsePrincipalTypeEnum(value)
     }
 }

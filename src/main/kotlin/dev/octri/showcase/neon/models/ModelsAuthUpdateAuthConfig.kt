@@ -6,15 +6,11 @@ package dev.octri.showcase.neon.models
 import dev.octri.showcase.neon.SdkResource
 
 data class NeonAuthConfigResponse(
-    /**
-     * The application name used in auth emails and communications.
-     */
+    /** The application name used in auth emails and communications. */
     val name: String
 ) : SdkResource()
 
 data class NeonAuthConfigUpdate(
-    /**
-     * The application name used in auth emails and communications.
-     */
+    /** The application name used in auth emails and communications. */
     val name: String
 ) : SdkResource()

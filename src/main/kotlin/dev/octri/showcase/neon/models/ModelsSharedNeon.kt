@@ -15,44 +15,43 @@ import dev.octri.showcase.neon.SdkResource
 import java.time.OffsetDateTime
 
 data class NeonAuthAddDomainToRedirectURIWhitelistRequest(
-    /**
-     * URI to add to the redirect URI allowlist for the auth provider.
-     */
+    /** URI to add to the redirect URI allowlist for the auth provider. */
     val domain: String,
     /**
-     * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better Auth
-     * (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a simulated
-     * provider for local development and testing only.
+     * Authentication provider integrated with this Neon Auth configuration. `better_auth`
+     * integrates with Better Auth (the current, recommended provider). `stack` integrates with
+     * Stack Auth (deprecated). `mock` is a simulated provider for local development and testing
+     * only.
      */
-    @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider
+    @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider,
 ) : SdkResource()
 
 data class NeonAuthAddOAuthProviderRequest(
     /**
-     * OAuth provider to configure for Neon Auth. Known values: `google`, `github`, `microsoft`, `vercel`.
+     * OAuth provider to configure for Neon Auth. Known values: `google`, `github`, `microsoft`,
+     * `vercel`.
      */
     val id: NeonAuthOauthProviderId,
     /**
-     * The client ID issued by the OAuth provider for your application. Used to identify the application during the
-     * OAuth flow.
+     * The client ID issued by the OAuth provider for your application. Used to identify the
+     * application during the OAuth flow.
      */
     @JsonProperty("client_id") val clientId: String? = null,
-    /**
-     * OAuth client secret for the provider.
-     */
+    /** OAuth client secret for the provider. */
     @JsonProperty("client_secret") val clientSecret: String? = null,
     /**
-     * Tenant ID for the Microsoft OAuth provider. Only relevant when the OAuth provider is Microsoft; omit or leave
-     * blank for other providers.
+     * Tenant ID for the Microsoft OAuth provider. Only relevant when the OAuth provider is
+     * Microsoft; omit or leave blank for other providers.
      */
-    @JsonProperty("microsoft_tenant_id") val microsoftTenantId: String? = null
+    @JsonProperty("microsoft_tenant_id") val microsoftTenantId: String? = null,
 ) : SdkResource()
 
-class NeonAuthOauthProviderId private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NeonAuthOauthProviderId && value == other.value
+class NeonAuthOauthProviderId private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NeonAuthOauthProviderId && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -63,94 +62,88 @@ class NeonAuthOauthProviderId private constructor(
         @JvmField val VERCEL = NeonAuthOauthProviderId("vercel")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NeonAuthOauthProviderId(value)
+        @JvmStatic
+        fun fromValue(value: String) = NeonAuthOauthProviderId(value)
     }
 }
 
 data class NeonAuthCreateIntegrationResponse(
     /**
-     * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better Auth
-     * (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a simulated
-     * provider for local development and testing only.
+     * Authentication provider integrated with this Neon Auth configuration. `better_auth`
+     * integrates with Better Auth (the current, recommended provider). `stack` integrates with
+     * Stack Auth (deprecated). `mock` is a simulated provider for local development and testing
+     * only.
      */
     @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider,
-    /**
-     * Project ID assigned by the auth provider for this integration.
-     */
+    /** Project ID assigned by the auth provider for this integration. */
     @JsonProperty("auth_provider_project_id") val authProviderProjectId: String,
     /**
-     * Publishable SDK key from the auth provider. Populated only for Stack Auth (deprecated); empty for Better Auth.
+     * Publishable SDK key from the auth provider. Populated only for Stack Auth (deprecated); empty
+     * for Better Auth.
      */
     @JsonProperty("pub_client_key") val pubClientKey: String,
     /**
-     * Secret server-side SDK key from the auth provider. Populated only for Stack Auth (deprecated); empty for Better
-     * Auth. Treat as a credential.
+     * Secret server-side SDK key from the auth provider. Populated only for Stack Auth
+     * (deprecated); empty for Better Auth. Treat as a credential.
      */
     @JsonProperty("secret_server_key") val secretServerKey: String,
-    /**
-     * URL of the provider's JWKS endpoint used to verify JWTs.
-     */
+    /** URL of the provider's JWKS endpoint used to verify JWTs. */
     @JsonProperty("jwks_url") val jwksUrl: String,
-    /**
-     * Postgres schema containing the auth integration tables. Defaults to `neon_auth`.
-     */
+    /** Postgres schema containing the auth integration tables. Defaults to `neon_auth`. */
     @JsonProperty("schema_name") val schemaName: String,
-    /**
-     * Postgres table in the integration schema where synced user records are stored.
-     */
+    /** Postgres table in the integration schema where synced user records are stored. */
     @JsonProperty("table_name") val tableName: String,
     /**
-     * Base URL of the Neon Auth service for this integration. Set as the NEON_AUTH_BASE_URL environment variable in
-     * your application.
+     * Base URL of the Neon Auth service for this integration. Set as the NEON_AUTH_BASE_URL
+     * environment variable in your application.
      */
-    @JsonProperty("base_url") val baseUrl: String? = null
+    @JsonProperty("base_url") val baseUrl: String? = null,
 ) : SdkResource()
 
 data class NeonAuthCreateNewUserResponse(
-    /**
-     * ID of newly created user
-     */
+    /** ID of newly created user */
     val id: String
 ) : SdkResource()
 
 data class NeonAuthDeleteDomainFromRedirectURIWhitelistItem(
-    /**
-     * URI to remove from the redirect URI whitelist.
-     */
+    /** URI to remove from the redirect URI whitelist. */
     val domain: String
 ) : SdkResource()
 
 data class NeonAuthDeleteDomainFromRedirectURIWhitelistRequest(
     /**
-     * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better Auth
-     * (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a simulated
-     * provider for local development and testing only.
+     * Authentication provider integrated with this Neon Auth configuration. `better_auth`
+     * integrates with Better Auth (the current, recommended provider). `stack` integrates with
+     * Stack Auth (deprecated). `mock` is a simulated provider for local development and testing
+     * only.
      */
     @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider,
-    /**
-     * Domain names to remove from the redirect URI whitelist for the specified auth provider.
-     */
-    val domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>
+    /** Domain names to remove from the redirect URI whitelist for the specified auth provider. */
+    val domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
 ) : SdkResource()
 
 @JsonTypeInfo(
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = NeonAuthEmailServerConfig.Unknown::class
+    defaultImpl = NeonAuthEmailServerConfig.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = StandardEmailServer::class, name = "standard"),
-    JsonSubTypes.Type(value = SharedEmailServer::class, name = "shared")
+    JsonSubTypes.Type(value = SharedEmailServer::class, name = "shared"),
 )
 sealed interface NeonAuthEmailServerConfig {
-    /** A [NeonAuthEmailServerConfig] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : NeonAuthEmailServerConfig {
+    /**
+     * A [NeonAuthEmailServerConfig] whose `type` names no branch this SDK knows, kept as received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : NeonAuthEmailServerConfig {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
@@ -158,76 +151,73 @@ sealed interface NeonAuthEmailServerConfig {
     use = JsonTypeInfo.Id.NAME,
     property = "type",
     visible = true,
-    defaultImpl = NeonAuthEmailServerConfigResponse.Unknown::class
+    defaultImpl = NeonAuthEmailServerConfigResponse.Unknown::class,
 )
 @JsonSubTypes(
     JsonSubTypes.Type(value = StandardEmailServerResponse::class, name = "standard"),
-    JsonSubTypes.Type(value = SharedEmailServer::class, name = "shared")
+    JsonSubTypes.Type(value = SharedEmailServer::class, name = "shared"),
 )
 sealed interface NeonAuthEmailServerConfigResponse {
-    /** A [NeonAuthEmailServerConfigResponse] whose `type` names no branch this SDK knows, kept as received. */
-    @JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
-    data class Unknown @JsonCreator(mode = JsonCreator.Mode.DELEGATING) constructor(
-        @get:JsonValue val raw: JsonNode,
-    ) : NeonAuthEmailServerConfigResponse {
+    /**
+     * A [NeonAuthEmailServerConfigResponse] whose `type` names no branch this SDK knows, kept as
+     * received.
+     */
+    @JsonDeserialize(using = JsonDeserializer.None::class)
+    @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+    data class Unknown
+    @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
+    constructor(@get:JsonValue val raw: JsonNode) : NeonAuthEmailServerConfigResponse {
         /** The tag the server sent. */
-        val tag: String get() = raw.path("type").asText()
+        val tag: String
+            get() = raw.path("type").asText()
     }
 }
 
 data class NeonAuthIntegration(
     /**
-     * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better Auth
-     * (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a simulated
-     * provider for local development and testing only.
+     * Authentication provider integrated with this Neon Auth configuration. `better_auth`
+     * integrates with Better Auth (the current, recommended provider). `stack` integrates with
+     * Stack Auth (deprecated). `mock` is a simulated provider for local development and testing
+     * only.
      */
     @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider,
-    /**
-     * Project identifier assigned by the auth provider for this integration.
-     */
+    /** Project identifier assigned by the auth provider for this integration. */
     @JsonProperty("auth_provider_project_id") val authProviderProjectId: String,
-    /**
-     * The Neon branch ID. Returned as `id` from `GET /projects/{project_id}/branches`.
-     */
+    /** The Neon branch ID. Returned as `id` from `GET /projects/{project_id}/branches`. */
     @JsonProperty("branch_id") val branchId: String,
-    /**
-     * Name of the database used by the Neon Auth integration.
-     */
+    /** Name of the database used by the Neon Auth integration. */
     @JsonProperty("db_name") val dbName: String,
-    /**
-     * Timestamp when the Neon Auth integration was created, in RFC 3339 format (UTC).
-     */
+    /** Timestamp when the Neon Auth integration was created, in RFC 3339 format (UTC). */
     @JsonProperty("created_at") val createdAt: OffsetDateTime,
     /**
-     * Owner of the auth provider project. `neon` means the project is created and managed by Neon on your behalf.
-     * `user` means the project was created in your own auth provider account and is self-managed.
+     * Owner of the auth provider project. `neon` means the project is created and managed by Neon
+     * on your behalf. `user` means the project was created in your own auth provider account and is
+     * self-managed.
      */
     @JsonProperty("owned_by") val ownedBy: NeonAuthProviderProjectOwnedBy,
-    /**
-     * URL of the provider's JWKS endpoint used to verify JWTs.
-     */
+    /** URL of the provider's JWKS endpoint used to verify JWTs. */
     @JsonProperty("jwks_url") val jwksUrl: String,
     /**
-     * Ownership transfer state for the auth provider project. `initiated` means a transfer was requested but not
-     * completed. `finished` means it completed successfully.
+     * Ownership transfer state for the auth provider project. `initiated` means a transfer was
+     * requested but not completed. `finished` means it completed successfully.
      */
-    @JsonProperty("transfer_status") val transferStatus: NeonAuthProviderProjectTransferStatus? = null,
+    @JsonProperty("transfer_status")
+    val transferStatus: NeonAuthProviderProjectTransferStatus? = null,
     /**
-     * Base URL of the Neon Auth service endpoint for this integration. Injected into the project environment as
-     * `NEON_AUTH_BASE_URL`.
+     * Base URL of the Neon Auth service endpoint for this integration. Injected into the project
+     * environment as `NEON_AUTH_BASE_URL`.
      */
     @JsonProperty("base_url") val baseUrl: String? = null,
-    /**
-     * Application name shown in auth emails and communications. Defaults to the project name.
-     */
-    val name: String? = null
+    /** Application name shown in auth emails and communications. Defaults to the project name. */
+    val name: String? = null,
 ) : SdkResource()
 
-class NeonAuthProviderProjectOwnedBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NeonAuthProviderProjectOwnedBy && value == other.value
+class NeonAuthProviderProjectOwnedBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NeonAuthProviderProjectOwnedBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -236,15 +226,17 @@ class NeonAuthProviderProjectOwnedBy private constructor(
         @JvmField val NEON = NeonAuthProviderProjectOwnedBy("neon")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NeonAuthProviderProjectOwnedBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = NeonAuthProviderProjectOwnedBy(value)
     }
 }
 
-class NeonAuthProviderProjectTransferStatus private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NeonAuthProviderProjectTransferStatus && value == other.value
+class NeonAuthProviderProjectTransferStatus private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NeonAuthProviderProjectTransferStatus && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -253,35 +245,35 @@ class NeonAuthProviderProjectTransferStatus private constructor(
         @JvmField val FINISHED = NeonAuthProviderProjectTransferStatus("finished")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NeonAuthProviderProjectTransferStatus(value)
+        @JvmStatic
+        fun fromValue(value: String) = NeonAuthProviderProjectTransferStatus(value)
     }
 }
 
 data class NeonAuthOauthProvider(
-    /**
-     * The OAuth provider's ID.
-     */
+    /** The OAuth provider's ID. */
     val id: NeonAuthOauthProviderId,
     /**
-     * OAuth provider key type. `standard` uses your own OAuth credentials. `shared` uses Neon-managed keys intended for
-     * development only; they display Neon branding on the OAuth consent screen and must not be used in production.
+     * OAuth provider key type. `standard` uses your own OAuth credentials. `shared` uses
+     * Neon-managed keys intended for development only; they display Neon branding on the OAuth
+     * consent screen and must not be used in production.
      */
     val type: NeonAuthOauthProviderType,
     /**
-     * Public identifier for the OAuth application, issued by the provider when the application is registered.
+     * Public identifier for the OAuth application, issued by the provider when the application is
+     * registered.
      */
     @JsonProperty("client_id") val clientId: String? = null,
-    /**
-     * OAuth client secret for the provider.
-     */
-    @JsonProperty("client_secret") val clientSecret: String? = null
+    /** OAuth client secret for the provider. */
+    @JsonProperty("client_secret") val clientSecret: String? = null,
 ) : SdkResource()
 
-class NeonAuthOauthProviderType private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NeonAuthOauthProviderType && value == other.value
+class NeonAuthOauthProviderType private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NeonAuthOauthProviderType && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -290,57 +282,51 @@ class NeonAuthOauthProviderType private constructor(
         @JvmField val SHARED = NeonAuthOauthProviderType("shared")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NeonAuthOauthProviderType(value)
+        @JvmStatic
+        fun fromValue(value: String) = NeonAuthOauthProviderType(value)
     }
 }
 
 data class NeonAuthRedirectURIWhitelistDomain(
-    /**
-     * Allowed redirect URI domain for the auth provider.
-     */
+    /** Allowed redirect URI domain for the auth provider. */
     val domain: String,
     /**
-     * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better Auth
-     * (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a simulated
-     * provider for local development and testing only.
+     * Authentication provider integrated with this Neon Auth configuration. `better_auth`
+     * integrates with Better Auth (the current, recommended provider). `stack` integrates with
+     * Stack Auth (deprecated). `mock` is a simulated provider for local development and testing
+     * only.
      */
-    @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider
+    @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider,
 ) : SdkResource()
 
 data class NeonAuthRedirectURIWhitelistResponse(
-    /**
-     * Domains permitted as redirect URI targets in the whitelist.
-     */
+    /** Domains permitted as redirect URI targets in the whitelist. */
     val domains: List<NeonAuthRedirectURIWhitelistDomain>
 ) : SdkResource()
 
 data class NeonAuthUpdateOAuthProviderRequest(
     /**
-     * The OAuth client ID registered with the provider. Omit to keep the currently configured value.
+     * The OAuth client ID registered with the provider. Omit to keep the currently configured
+     * value.
      */
     @JsonProperty("client_id") val clientId: String? = null,
-    /**
-     * OAuth client secret for the provider. Omit to leave the existing secret unchanged.
-     */
+    /** OAuth client secret for the provider. Omit to leave the existing secret unchanged. */
     @JsonProperty("client_secret") val clientSecret: String? = null,
     /**
-     * The tenant ID scoping the Microsoft OAuth provider. Supply this field when the provider type is microsoft; it has
-     * no effect for other provider types.
+     * The tenant ID scoping the Microsoft OAuth provider. Supply this field when the provider type
+     * is microsoft; it has no effect for other provider types.
      */
-    @JsonProperty("microsoft_tenant_id") val microsoftTenantId: String? = null
+    @JsonProperty("microsoft_tenant_id") val microsoftTenantId: String? = null,
 ) : SdkResource()
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class SharedEmailServer(
-    /**
-     * Email address used as the sender for outgoing messages from this shared email server.
-     */
+    /** Email address used as the sender for outgoing messages from this shared email server. */
     @JsonProperty("sender_email") val senderEmail: String? = null,
-    /**
-     * Display name shown as the sender in outgoing emails.
-     */
+    /** Display name shown as the sender in outgoing emails. */
     @JsonProperty("sender_name") val senderName: String? = null,
-    val type: SharedEmailServerTypeEnum? = null
+    val type: SharedEmailServerTypeEnum? = null,
 ) : SdkResource(), NeonAuthEmailServerConfig, NeonAuthEmailServerConfigResponse
 
 enum class SharedEmailServerTypeEnum(@JsonValue val value: String) {
@@ -351,38 +337,28 @@ enum class SharedEmailServerTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StandardEmailServer(
-    /**
-     * Hostname of the email server.
-     */
+    /** Hostname of the email server. */
     val host: String? = null,
-    /**
-     * TCP port of the SMTP server. Common values: 25 (SMTP), 465 (SMTPS), 587 (submission).
-     */
+    /** TCP port of the SMTP server. Common values: 25 (SMTP), 465 (SMTPS), 587 (submission). */
     val port: Long? = null,
-    /**
-     * Username for authenticating with the SMTP server.
-     */
+    /** Username for authenticating with the SMTP server. */
     val username: String? = null,
-    /**
-     * Password for authenticating with the SMTP server.
-     */
+    /** Password for authenticating with the SMTP server. */
     val password: String? = null,
-    /**
-     * Email address used as the From address on outgoing auth emails.
-     */
+    /** Email address used as the From address on outgoing auth emails. */
     @JsonProperty("sender_email") val senderEmail: String? = null,
-    /**
-     * Display name shown as the sender in outgoing emails.
-     */
+    /** Display name shown as the sender in outgoing emails. */
     @JsonProperty("sender_name") val senderName: String? = null,
-    val type: StandardEmailServerTypeEnum? = null
+    val type: StandardEmailServerTypeEnum? = null,
 ) : SdkResource(), NeonAuthEmailServerConfig
 
 enum class StandardEmailServerTypeEnum(@JsonValue val value: String) {
@@ -393,40 +369,33 @@ enum class StandardEmailServerTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }
 
-@JsonDeserialize(using = JsonDeserializer.None::class) @JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
+@JsonDeserialize(using = JsonDeserializer.None::class)
+@JsonTypeInfo(use = JsonTypeInfo.Id.NONE)
 data class StandardEmailServerResponse(
-    /**
-     * Hostname of the email server.
-     */
+    /** Hostname of the email server. */
     val host: String,
-    /**
-     * TCP port of the SMTP server. Common values: 25 (SMTP), 465 (SMTPS), 587 (submission).
-     */
+    /** TCP port of the SMTP server. Common values: 25 (SMTP), 465 (SMTPS), 587 (submission). */
     val port: Long,
-    /**
-     * Username for authenticating with the SMTP server.
-     */
+    /** Username for authenticating with the SMTP server. */
     val username: String,
     /**
-     * On GET, returned redacted (empty) for ordinary callers, while callers with project-credential read permission
-     * receive the stored password — do not assume this field is empty. Update (PATCH) responses always return it
-     * redacted (empty) regardless of permission. Provide a value on update to set or rotate the password.
+     * On GET, returned redacted (empty) for ordinary callers, while callers with project-credential
+     * read permission receive the stored password — do not assume this field is empty. Update
+     * (PATCH) responses always return it redacted (empty) regardless of permission. Provide a value
+     * on update to set or rotate the password.
      */
     val password: String,
-    /**
-     * Email address used as the From address on outgoing auth emails.
-     */
+    /** Email address used as the From address on outgoing auth emails. */
     @JsonProperty("sender_email") val senderEmail: String,
-    /**
-     * Display name shown as the sender in outgoing emails.
-     */
+    /** Display name shown as the sender in outgoing emails. */
     @JsonProperty("sender_name") val senderName: String,
-    val type: StandardEmailServerResponseTypeEnum? = null
+    val type: StandardEmailServerResponseTypeEnum? = null,
 ) : SdkResource(), NeonAuthEmailServerConfigResponse
 
 enum class StandardEmailServerResponseTypeEnum(@JsonValue val value: String) {
@@ -437,7 +406,8 @@ enum class StandardEmailServerResponseTypeEnum(@JsonValue val value: String) {
     companion object {
         @JsonCreator
         @JvmStatic
-        fun fromValue(v: String) = values().find { it.value == v }
-            ?: throw IllegalArgumentException("Unknown enum value: $v")
+        fun fromValue(v: String) =
+            values().find { it.value == v }
+                ?: throw IllegalArgumentException("Unknown enum value: $v")
     }
 }

@@ -20,17 +20,23 @@ import kotlin.Deprecated
 object Users {
 
     /**
-     * Retrieves information about the currently authenticated Neon user, including account identifiers, plan details,
-     * and linked auth accounts.
+     * Retrieves information about the currently authenticated Neon user, including account
+     * identifiers, plan details, and linked auth accounts.
      */
-    fun getCurrentUserInfo(clientConfig: ClientConfig, options: RequestOptions? = null): CurrentUserInfoResponse {
+    fun getCurrentUserInfo(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): CurrentUserInfoResponse {
         return getCurrentUserInfoWithRawResponse(clientConfig, options).data
     }
 
-    /** [getCurrentUserInfo], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getCurrentUserInfo], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun getCurrentUserInfoWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CurrentUserInfoResponse> {
         return SdkClient.request<CurrentUserInfoResponse>(
             SdkClient.RequestSpec(
@@ -39,29 +45,30 @@ object Users {
                 config = clientConfig,
                 operationId = "getCurrentUserInfo",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves the organizations that the currently authenticated user belongs to. When called with an organization-
-     * or project-scoped API key (which is not tied to a user), this returns the single organization that owns the key.
+     * Retrieves the organizations that the currently authenticated user belongs to. When called
+     * with an organization- or project-scoped API key (which is not tied to a user), this returns
+     * the single organization that owns the key.
      */
     fun getCurrentUserOrganizations(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OrganizationsResponse {
         return getCurrentUserOrganizationsWithRawResponse(clientConfig, options).data
     }
 
     /**
-     * [getCurrentUserOrganizations], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getCurrentUserOrganizations], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun getCurrentUserOrganizationsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OrganizationsResponse> {
         return SdkClient.request<OrganizationsResponse>(
             SdkClient.RequestSpec(
@@ -70,20 +77,18 @@ object Users {
                 config = clientConfig,
                 operationId = "getCurrentUserOrganizations",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deprecated. Personal accounts have been migrated to organizations, so this operation no longer applies. Removal
-     * scheduled for July 1, 2026.
+     * Deprecated. Personal accounts have been migrated to organizations, so this operation no
+     * longer applies. Removal scheduled for July 1, 2026.
      *
      * @param destinationOrgId The destination organization identifier
-     * @param projectIds The list of projects ids to transfer. Maximum of 400 project
-     *   ids
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @param projectIds The list of projects ids to transfer. Maximum of 400 project ids
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -91,52 +96,76 @@ object Users {
         clientConfig: ClientConfig,
         destinationOrgId: String,
         projectIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
-        return transferUsersProjectsWithRawResponse(clientConfig, destinationOrgId, projectIds, options).data
+        return transferUsersProjectsWithRawResponse(
+                clientConfig,
+                destinationOrgId,
+                projectIds,
+                options,
+            )
+            .data
     }
 
-    /** [transferUsersProjects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [transferUsersProjects], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     fun transferUsersProjectsWithRawResponse(
         clientConfig: ClientConfig,
         destinationOrgId: String,
         projectIds: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EmptyResponse> {
         Validation.validatePattern("destination_org_id", destinationOrgId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateItems("project_ids", projectIds, Validation.LengthOpts(min = 1, max = 400))
+        Validation.validateItems(
+            "project_ids",
+            projectIds,
+            Validation.LengthOpts(min = 1, max = 400),
+        )
 
         return SdkClient.request<EmptyResponse>(
             SdkClient.RequestSpec(
                 "POST",
                 "/users/me/projects/transfer",
                 config = clientConfig,
-                body = SdkClient.bodyMap("destination_org_id" to destinationOrgId, "project_ids" to projectIds),
+                body =
+                    SdkClient.bodyMap(
+                        "destination_org_id" to destinationOrgId,
+                        "project_ids" to projectIds,
+                    ),
                 operationId = "transferUsersProjects",
                 options = options,
-                errors = mapOf(
-                    "406" to LimitsUnsatisfiedResponse::class.java,
-                    "422" to ProjectsWithIntegrationResponse::class.java,
-                    "default" to GeneralError::class.java
-                )
+                errors =
+                    mapOf(
+                        "406" to LimitsUnsatisfiedResponse::class.java,
+                        "422" to ProjectsWithIntegrationResponse::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Returns authentication details for the credentials used in the request, including the credential type (API key,
-     * Bearer token, or OAuth session) and the associated identity.
+     * Returns authentication details for the credentials used in the request, including the
+     * credential type (API key, Bearer token, or OAuth session) and the associated identity.
      */
-    fun getAuthDetails(clientConfig: ClientConfig, options: RequestOptions? = null): AuthDetailsResponse {
+    fun getAuthDetails(
+        clientConfig: ClientConfig,
+        options: RequestOptions? = null,
+    ): AuthDetailsResponse {
         return getAuthDetailsWithRawResponse(clientConfig, options).data
     }
 
-    /** [getAuthDetails], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuthDetails], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getAuthDetailsWithRawResponse(
         clientConfig: ClientConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AuthDetailsResponse> {
         return SdkClient.request<AuthDetailsResponse>(
             SdkClient.RequestSpec(
@@ -145,9 +174,8 @@ object Users {
                 config = clientConfig,
                 operationId = "getAuthDetails",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
-
 }

@@ -45,141 +45,123 @@ import kotlin.reflect.KProperty1
 
 object BranchMethods {
     /**
-     * Optional configuration for the new branch, for example `name`, `parent_id` (fork from a branch), `parent_lsn` or
-     * `parent_timestamp` (point-in-time branching), and `protected`.
+     * Optional configuration for the new branch, for example `name`, `parent_id` (fork from a
+     * branch), `parent_lsn` or `parent_timestamp` (point-in-time branching), and `protected`.
      */
     data class CreateBranchBranch(
         /**
-         * The `branch_id` of the parent branch. If omitted or empty, the branch will be created from the project's
-         * default branch.
+         * The `branch_id` of the parent branch. If omitted or empty, the branch will be created
+         * from the project's default branch.
          */
         @JsonProperty("parent_id") val parentId: String? = null,
-        /**
-         * The branch name
-         */
+        /** The branch name */
         val name: String? = null,
         /**
-         * A Log Sequence Number (LSN) on the parent branch. The branch will be created with data from this LSN.
+         * A Log Sequence Number (LSN) on the parent branch. The branch will be created with data
+         * from this LSN.
          */
         @JsonProperty("parent_lsn") val parentLsn: String? = null,
         /**
-         * A timestamp identifying a point in time on the parent branch. The branch will be created with data starting
-         * from this point in time. RFC 3339 format.
+         * A timestamp identifying a point in time on the parent branch. The branch will be created
+         * with data starting from this point in time. RFC 3339 format.
          */
         @JsonProperty("parent_timestamp") val parentTimestamp: OffsetDateTime? = null,
         /**
-         * Whether the branch is protected. Protected branches (and their computes) cannot be deleted, archived, or
-         * reset, and block deletion of the project. Can be gated by `protected_branches_only` in the IP allowlist. Paid
-         * plans only.
+         * Whether the branch is protected. Protected branches (and their computes) cannot be
+         * deleted, archived, or reset, and block deletion of the project. Can be gated by
+         * `protected_branches_only` in the IP allowlist. Paid plans only.
          */
         val protected: Boolean? = null,
         /**
-         * Enable Realtime for the branch with these options. A child of a Realtime branch is enabled even when this is
-         * omitted.
+         * Enable Realtime for the branch with these options. A child of a Realtime branch is
+         * enabled even when this is omitted.
          */
         val realtime: RealtimeOptions? = null,
         /**
-         * Whether to create the branch in the archived state. When omitted, the branch is created as a normal
-         * (non-archived) branch.
+         * Whether to create the branch in the archived state. When omitted, the branch is created
+         * as a normal (non-archived) branch.
          */
         val archived: Boolean? = null,
         /**
-         * Source of initialization for the branch. `parent-data` copies schema and data from the parent branch.
-         * `parent-schema` copies schema only from the parent branch. `schema-only` creates a new root branch containing
-         * schema only, using `parent_id` as the source; optionally, `parent_lsn` or `parent_timestamp` can narrow the
-         * source point. `import` initializes the branch from an external import.
+         * Source of initialization for the branch. `parent-data` copies schema and data from the
+         * parent branch. `parent-schema` copies schema only from the parent branch. `schema-only`
+         * creates a new root branch containing schema only, using `parent_id` as the source;
+         * optionally, `parent_lsn` or `parent_timestamp` can narrow the source point. `import`
+         * initializes the branch from an external import.
          */
         @JsonProperty("init_source") val initSource: String? = null,
         /**
-         * The timestamp when the branch is scheduled to expire and be automatically deleted. Must be set by the client
-         * following the RFC 3339, section 5.6 format with precision up to seconds (such as 2025-06-09T18:02:16Z).
-         * Deletion is performed by a background job and may not occur exactly at the specified time. Access to this
-         * feature is currently limited to participants in the Early Access Program.
+         * The timestamp when the branch is scheduled to expire and be automatically deleted. Must
+         * be set by the client following the RFC 3339, section 5.6 format with precision up to
+         * seconds (such as 2025-06-09T18:02:16Z). Deletion is performed by a background job and may
+         * not occur exactly at the specified time. Access to this feature is currently limited to
+         * participants in the Early Access Program.
          */
-        @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null
+        @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
     ) : SdkResource()
 
     /**
-     * Branch attributes to update. Supply only the fields you want to change, for example `name` or `protected`.
+     * Branch attributes to update. Supply only the fields you want to change, for example `name` or
+     * `protected`.
      */
     data class BranchUpdateRequestBranch(
-        /**
-         * New display name for the branch.
-         */
+        /** New display name for the branch. */
         val name: String? = null,
         /**
-         * Whether the branch is protected. Protected branches (and their computes) cannot be deleted, archived, or
-         * reset, and block deletion of the project. Can be gated by `protected_branches_only` in the IP allowlist. Paid
-         * plans only.
+         * Whether the branch is protected. Protected branches (and their computes) cannot be
+         * deleted, archived, or reset, and block deletion of the project. Can be gated by
+         * `protected_branches_only` in the IP allowlist. Paid plans only.
          */
         val protected: Boolean? = null,
         /**
-         * The timestamp when the branch is scheduled to expire and be automatically deleted. Must be set by the client
-         * following the RFC 3339, section 5.6 format with precision up to seconds (such as 2025-06-09T18:02:16Z).
-         * Deletion is performed by a background job and may not occur exactly at the specified time. If this field is
-         * set to null, the expiration timestamp is removed. Access to this feature is currently limited to participants
-         * in the Early Access Program.
+         * The timestamp when the branch is scheduled to expire and be automatically deleted. Must
+         * be set by the client following the RFC 3339, section 5.6 format with precision up to
+         * seconds (such as 2025-06-09T18:02:16Z). Deletion is performed by a background job and may
+         * not occur exactly at the specified time. If this field is set to null, the expiration
+         * timestamp is removed. Access to this feature is currently limited to participants in the
+         * Early Access Program.
          */
         @JsonProperty("expires_at") val expiresAt: OffsetDateTime? = null,
-        /** The fields to send as null, such as `BranchUpdateRequestBranch::expiresAt`. Any other null is left out. */
-        @get:JsonIgnore
-        val clear: Set<KProperty1<BranchUpdateRequestBranch, Any?>> = emptySet()
+        /**
+         * The fields to send as null, such as `BranchUpdateRequestBranch::expiresAt`. Any other
+         * null is left out.
+         */
+        @get:JsonIgnore val clear: Set<KProperty1<BranchUpdateRequestBranch, Any?>> = emptySet(),
     ) : SdkResource() {
-        @JsonAnyGetter
-        internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
+        @JsonAnyGetter internal fun clearedKeys(): Map<String, Any?> = sdkNulls(this, clear)
     }
 
-    /**
-     * Configuration for the new Postgres database.
-     */
+    /** Configuration for the new Postgres database. */
     data class DatabaseCreateRequestDatabase(
-        /**
-         * Name of the database to create.
-         */
+        /** Name of the database to create. */
         val name: String,
-        /**
-         * The name of the role that owns the database
-         */
-        @JsonProperty("owner_name") val ownerName: String
+        /** The name of the role that owns the database */
+        @JsonProperty("owner_name") val ownerName: String,
     ) : SdkResource()
 
-    /**
-     * Properties to update on the database.
-     */
+    /** Properties to update on the database. */
     data class DatabaseUpdateRequestDatabase(
-        /**
-         * Name of the database to update.
-         */
+        /** Name of the database to update. */
         val name: String? = null,
-        /**
-         * The name of the role that owns the database
-         */
-        @JsonProperty("owner_name") val ownerName: String? = null
+        /** The name of the role that owns the database */
+        @JsonProperty("owner_name") val ownerName: String? = null,
     ) : SdkResource()
 
-    /**
-     * Properties of the role to create.
-     */
+    /** Properties of the role to create. */
     data class RoleCreateRequestRole(
-        /**
-         * The role name. Cannot exceed 63 bytes in length.
-         */
+        /** The role name. Cannot exceed 63 bytes in length. */
         val name: String,
-        /**
-         * Whether to create a role that cannot login.
-         */
-        @JsonProperty("no_login") val noLogin: Boolean? = null
+        /** Whether to create a role that cannot login. */
+        @JsonProperty("no_login") val noLogin: Boolean? = null,
     ) : SdkResource()
 
     /**
-     * Creates a branch in the specified project.
-     * No request body is required, but you can specify one to create a compute endpoint or select a non-default parent
-     * branch.
-     * By default, the branch is created from the project's default branch with no compute endpoint, and the branch name
-     * is auto-generated.
-     * To access the branch, add a `read_write` endpoint.
-     * Each branch supports one read-write endpoint and multiple read-only endpoints.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Creates a branch in the specified project. No request body is required, but you can specify
+     * one to create a compute endpoint or select a non-default parent branch. By default, the
+     * branch is created from the project's default branch with no compute endpoint, and the branch
+     * name is auto-generated. To access the branch, add a `read_write` endpoint. Each branch
+     * supports one read-write endpoint and multiple read-only endpoints. For related information,
+     * see [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun createBranch(
         clientConfig: ClientConfig,
@@ -187,7 +169,7 @@ object BranchMethods {
         endpoints: List<BranchCreateRequestEndpointOptions>? = null,
         branch: CreateBranchBranch? = null,
         annotationValue: AnnotationValueData? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBranchResponse =
         dev.octri.showcase.neon.methods.BranchMethodsCreateBranchOperation.createBranch(
             clientConfig,
@@ -199,14 +181,12 @@ object BranchMethods {
         )
 
     /**
-     * Creates a branch in the specified project.
-     * No request body is required, but you can specify one to create a compute endpoint or select a non-default parent
-     * branch.
-     * By default, the branch is created from the project's default branch with no compute endpoint, and the branch name
-     * is auto-generated.
-     * To access the branch, add a `read_write` endpoint.
-     * Each branch supports one read-write endpoint and multiple read-only endpoints.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Creates a branch in the specified project. No request body is required, but you can specify
+     * one to create a compute endpoint or select a non-default parent branch. By default, the
+     * branch is created from the project's default branch with no compute endpoint, and the branch
+     * name is auto-generated. To access the branch, add a `read_write` endpoint. Each branch
+     * supports one read-write endpoint and multiple read-only endpoints. For related information,
+     * see [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun createBranchWithRawResponse(
         clientConfig: ClientConfig,
@@ -214,24 +194,24 @@ object BranchMethods {
         endpoints: List<BranchCreateRequestEndpointOptions>? = null,
         branch: CreateBranchBranch? = null,
         annotationValue: AnnotationValueData? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateBranchResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchOperation.createBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            endpoints,
-            branch,
-            annotationValue,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchOperation
+            .createBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                endpoints,
+                branch,
+                annotationValue,
+                options,
+            )
 
     /**
-     * Retrieves a list of branches for the specified project.
-     * Each Neon project has a root branch named `main`.
-     * A `branch_id` value has a `br-` prefix.
-     * A project may contain child branches that were branched from `main` or from another branch.
-     * A parent branch is identified by the `parent_id` value, which is the `id` of the parent branch.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Retrieves a list of branches for the specified project. Each Neon project has a root branch
+     * named `main`. A `branch_id` value has a `br-` prefix. A project may contain child branches
+     * that were branched from `main` or from another branch. A parent branch is identified by the
+     * `parent_id` value, which is the `id` of the parent branch. For related information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun listBranch(
         clientConfig: ClientConfig,
@@ -242,7 +222,7 @@ object BranchMethods {
         sortOrder: ListBranchSortOrder? = null,
         limit: Long? = null,
         includeDeleted: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListBranchResponse =
         dev.octri.showcase.neon.methods.BranchMethodsListBranchOperation.listBranch(
             clientConfig,
@@ -257,12 +237,11 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves a list of branches for the specified project.
-     * Each Neon project has a root branch named `main`.
-     * A `branch_id` value has a `br-` prefix.
-     * A project may contain child branches that were branched from `main` or from another branch.
-     * A parent branch is identified by the `parent_id` value, which is the `id` of the parent branch.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Retrieves a list of branches for the specified project. Each Neon project has a root branch
+     * named `main`. A `branch_id` value has a `br-` prefix. A project may contain child branches
+     * that were branched from `main` or from another branch. A parent branch is identified by the
+     * `parent_id` value, which is the `id` of the parent branch. For related information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun listBranchWithRawResponse(
         clientConfig: ClientConfig,
@@ -273,7 +252,7 @@ object BranchMethods {
         sortOrder: ListBranchSortOrder? = null,
         limit: Long? = null,
         includeDeleted: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListBranchResponse> =
         dev.octri.showcase.neon.methods.BranchMethodsListBranchOperation.listBranchWithRawResponse(
             clientConfig,
@@ -288,52 +267,56 @@ object BranchMethods {
         )
 
     /**
-     * Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply `branch_create` to
-     * configure the branch and optionally provide `masking_rules` or set `start_anonymization` to true to apply masking
-     * rules and start anonymization during creation. This endpoint is in beta; the response includes the created
-     * branch, operations, and any endpoints specified in the request.
+     * Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply
+     * `branch_create` to configure the branch and optionally provide `masking_rules` or set
+     * `start_anonymization` to true to apply masking rules and start anonymization during creation.
+     * This endpoint is in beta; the response includes the created branch, operations, and any
+     * endpoints specified in the request.
      */
     fun createBranchAnonymized(
         clientConfig: ClientConfig,
         projectId: String,
         body: BranchAnonymizedCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateBranchResponse =
-        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchAnonymizedOperation.createBranchAnonymized(
-            clientConfig,
-            projectId,
-            body,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchAnonymizedOperation
+            .createBranchAnonymized(
+                clientConfig,
+                projectId,
+                body,
+                options,
+            )
 
     /**
-     * Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply `branch_create` to
-     * configure the branch and optionally provide `masking_rules` or set `start_anonymization` to true to apply masking
-     * rules and start anonymization during creation. This endpoint is in beta; the response includes the created
-     * branch, operations, and any endpoints specified in the request.
+     * Creates a branch with anonymized data using PostgreSQL Anonymizer for static masking. Supply
+     * `branch_create` to configure the branch and optionally provide `masking_rules` or set
+     * `start_anonymization` to true to apply masking rules and start anonymization during creation.
+     * This endpoint is in beta; the response includes the created branch, operations, and any
+     * endpoints specified in the request.
      */
     fun createBranchAnonymizedWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         body: BranchAnonymizedCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateBranchResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchAnonymizedOperation.createBranchAnonymizedWithRawResponse(
-            clientConfig,
-            projectId,
-            body,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchAnonymizedOperation
+            .createBranchAnonymizedWithRawResponse(
+                clientConfig,
+                projectId,
+                body,
+                options,
+            )
 
     /**
-     * Retrieves the total number of branches in the specified project.
-     * Supports an optional `search` parameter to count branches matching a name filter.
+     * Retrieves the total number of branches in the specified project. Supports an optional
+     * `search` parameter to count branches matching a name filter.
      */
     fun countBranch(
         clientConfig: ClientConfig,
         projectId: String,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchesCountResponse =
         dev.octri.showcase.neon.methods.BranchMethodsCountBranchOperation.countBranch(
             clientConfig,
@@ -343,35 +326,35 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves the total number of branches in the specified project.
-     * Supports an optional `search` parameter to count branches matching a name filter.
+     * Retrieves the total number of branches in the specified project. Supports an optional
+     * `search` parameter to count branches matching a name filter.
      */
     fun countBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         search: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchesCountResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsCountBranchOperation.countBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            search,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCountBranchOperation
+            .countBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                search,
+                options,
+            )
 
     /**
-     * Retrieves information about the specified branch.
-     * A `branch_id` value has a `br-` prefix.
-     * Each Neon project is initially created with a root and default branch named `main`.
-     * A project can contain one or more branches.
-     * A parent branch is identified by a `parent_id` value, which is the `id` of the parent branch.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Retrieves information about the specified branch. A `branch_id` value has a `br-` prefix.
+     * Each Neon project is initially created with a root and default branch named `main`. A project
+     * can contain one or more branches. A parent branch is identified by a `parent_id` value, which
+     * is the `id` of the parent branch. For related information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun getBranch(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetBranchResponse =
         dev.octri.showcase.neon.methods.BranchMethodsGetBranchOperation.getBranch(
             clientConfig,
@@ -381,18 +364,17 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves information about the specified branch.
-     * A `branch_id` value has a `br-` prefix.
-     * Each Neon project is initially created with a root and default branch named `main`.
-     * A project can contain one or more branches.
-     * A parent branch is identified by a `parent_id` value, which is the `id` of the parent branch.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Retrieves information about the specified branch. A `branch_id` value has a `br-` prefix.
+     * Each Neon project is initially created with a root and default branch named `main`. A project
+     * can contain one or more branches. A parent branch is identified by a `parent_id` value, which
+     * is the `id` of the parent branch. For related information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun getBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<GetBranchResponse> =
         dev.octri.showcase.neon.methods.BranchMethodsGetBranchOperation.getBranchWithRawResponse(
             clientConfig,
@@ -402,18 +384,17 @@ object BranchMethods {
         )
 
     /**
-     * Deletes the specified branch from a project and places all compute endpoints into an idle state, breaking
-     * existing client connections.
-     * The deletion completes after all operations finish.
-     * You cannot delete a project's root or default branch, or a branch that has a child branch.
-     * A project must have at least one branch.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Deletes the specified branch from a project and places all compute endpoints into an idle
+     * state, breaking existing client connections. The deletion completes after all operations
+     * finish. You cannot delete a project's root or default branch, or a branch that has a child
+     * branch. A project must have at least one branch. For related information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun deleteBranch(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations =
         dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchOperation.deleteBranch(
             clientConfig,
@@ -423,36 +404,36 @@ object BranchMethods {
         )
 
     /**
-     * Deletes the specified branch from a project and places all compute endpoints into an idle state, breaking
-     * existing client connections.
-     * The deletion completes after all operations finish.
-     * You cannot delete a project's root or default branch, or a branch that has a child branch.
-     * A project must have at least one branch.
-     * For related information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Deletes the specified branch from a project and places all compute endpoints into an idle
+     * state, breaking existing client connections. The deletion completes after all operations
+     * finish. You cannot delete a project's root or default branch, or a branch that has a child
+     * branch. A project must have at least one branch. For related information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun deleteBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchOperation.deleteBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchOperation
+            .deleteBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the specified branch.
-     * For more information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Updates the specified branch. For more information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun updateBranch(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         branch: BranchUpdateRequestBranch,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations =
         dev.octri.showcase.neon.methods.BranchMethodsUpdateBranchOperation.updateBranch(
             clientConfig,
@@ -463,28 +444,28 @@ object BranchMethods {
         )
 
     /**
-     * Updates the specified branch.
-     * For more information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Updates the specified branch. For more information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun updateBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         branch: BranchUpdateRequestBranch,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsUpdateBranchOperation.updateBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            branch,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsUpdateBranchOperation
+            .updateBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                branch,
+                options,
+            )
 
     /**
-     * Restores a branch to an earlier state in its own or another branch's history
-     * by specifying an LSN or timestamp.
-     * Creates a new branch from the historical state.
+     * Restores a branch to an earlier state in its own or another branch's history by specifying an
+     * LSN or timestamp. Creates a new branch from the historical state.
      */
     fun restoreBranch(
         clientConfig: ClientConfig,
@@ -494,7 +475,7 @@ object BranchMethods {
         sourceLsn: String? = null,
         sourceTimestamp: OffsetDateTime? = null,
         preserveUnderName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations =
         dev.octri.showcase.neon.methods.BranchMethodsRestoreBranchOperation.restoreBranch(
             clientConfig,
@@ -508,9 +489,8 @@ object BranchMethods {
         )
 
     /**
-     * Restores a branch to an earlier state in its own or another branch's history
-     * by specifying an LSN or timestamp.
-     * Creates a new branch from the historical state.
+     * Restores a branch to an earlier state in its own or another branch's history by specifying an
+     * LSN or timestamp. Creates a new branch from the historical state.
      */
     fun restoreBranchWithRawResponse(
         clientConfig: ClientConfig,
@@ -520,22 +500,23 @@ object BranchMethods {
         sourceLsn: String? = null,
         sourceTimestamp: OffsetDateTime? = null,
         preserveUnderName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsRestoreBranchOperation.restoreBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            sourceBranchId,
-            sourceLsn,
-            sourceTimestamp,
-            preserveUnderName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsRestoreBranchOperation
+            .restoreBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                sourceBranchId,
+                sourceLsn,
+                sourceTimestamp,
+                preserveUnderName,
+                options,
+            )
 
     /**
-     * Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in time; omit both to
-     * read from the database's head.
+     * Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in
+     * time; omit both to read from the database's head.
      */
     fun getBranchSchema(
         clientConfig: ClientConfig,
@@ -545,7 +526,7 @@ object BranchMethods {
         lsn: String? = null,
         timestamp: OffsetDateTime? = null,
         format: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchSchemaResponse =
         dev.octri.showcase.neon.methods.BranchMethodsGetBranchSchemaOperation.getBranchSchema(
             clientConfig,
@@ -559,8 +540,8 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in time; omit both to
-     * read from the database's head.
+     * Retrieves the database schema. Specify `lsn` or `timestamp` (not both) to read at a point in
+     * time; omit both to read from the database's head.
      */
     fun getBranchSchemaWithRawResponse(
         clientConfig: ClientConfig,
@@ -570,22 +551,21 @@ object BranchMethods {
         lsn: String? = null,
         timestamp: OffsetDateTime? = null,
         format: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchSchemaResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsGetBranchSchemaOperation.getBranchSchemaWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            dbName,
-            lsn,
-            timestamp,
-            format,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetBranchSchemaOperation
+            .getBranchSchemaWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                dbName,
+                lsn,
+                timestamp,
+                format,
+                options,
+            )
 
-    /**
-     * Compares the schema from the specified database with another branch's schema.
-     */
+    /** Compares the schema from the specified database with another branch's schema. */
     fun compareBranchSchema(
         clientConfig: ClientConfig,
         projectId: String,
@@ -596,24 +576,23 @@ object BranchMethods {
         timestamp: OffsetDateTime? = null,
         baseLsn: String? = null,
         baseTimestamp: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchSchemaCompareResponse =
-        dev.octri.showcase.neon.methods.BranchMethodsCompareBranchSchemaOperation.compareBranchSchema(
-            clientConfig,
-            projectId,
-            branchId,
-            dbName,
-            baseBranchId,
-            lsn,
-            timestamp,
-            baseLsn,
-            baseTimestamp,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCompareBranchSchemaOperation
+            .compareBranchSchema(
+                clientConfig,
+                projectId,
+                branchId,
+                dbName,
+                baseBranchId,
+                lsn,
+                timestamp,
+                baseLsn,
+                baseTimestamp,
+                options,
+            )
 
-    /**
-     * Compares the schema from the specified database with another branch's schema.
-     */
+    /** Compares the schema from the specified database with another branch's schema. */
     fun compareBranchSchemaWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -624,31 +603,32 @@ object BranchMethods {
         timestamp: OffsetDateTime? = null,
         baseLsn: String? = null,
         baseTimestamp: OffsetDateTime? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchSchemaCompareResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsCompareBranchSchemaOperation.compareBranchSchemaWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            dbName,
-            baseBranchId,
-            lsn,
-            timestamp,
-            baseLsn,
-            baseTimestamp,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCompareBranchSchemaOperation
+            .compareBranchSchemaWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                dbName,
+                baseBranchId,
+                lsn,
+                timestamp,
+                baseLsn,
+                baseTimestamp,
+                options,
+            )
 
     /**
-     * Retrieves the masking rules for the specified anonymized branch.
-     * Masking rules define how sensitive data should be anonymized using PostgreSQL Anonymizer.
-     * **Note**: This endpoint is currently in Beta.
+     * Retrieves the masking rules for the specified anonymized branch. Masking rules define how
+     * sensitive data should be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is
+     * currently in Beta.
      */
     fun getMaskingRules(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MaskingRulesResponse =
         dev.octri.showcase.neon.methods.BranchMethodsGetMaskingRulesOperation.getMaskingRules(
             clientConfig,
@@ -658,34 +638,35 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves the masking rules for the specified anonymized branch.
-     * Masking rules define how sensitive data should be anonymized using PostgreSQL Anonymizer.
-     * **Note**: This endpoint is currently in Beta.
+     * Retrieves the masking rules for the specified anonymized branch. Masking rules define how
+     * sensitive data should be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is
+     * currently in Beta.
      */
     fun getMaskingRulesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MaskingRulesResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsGetMaskingRulesOperation.getMaskingRulesWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetMaskingRulesOperation
+            .getMaskingRulesWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the masking rules for the specified anonymized branch.
-     * Masking rules define how sensitive data should be anonymized using PostgreSQL Anonymizer.
-     * **Note**: This endpoint is currently in Beta.
+     * Updates the masking rules for the specified anonymized branch. Masking rules define how
+     * sensitive data should be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is
+     * currently in Beta.
      */
     fun updateMaskingRules(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         maskingRules: List<MaskingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): MaskingRulesResponse =
         dev.octri.showcase.neon.methods.BranchMethodsUpdateMaskingRulesOperation.updateMaskingRules(
             clientConfig,
@@ -696,74 +677,77 @@ object BranchMethods {
         )
 
     /**
-     * Updates the masking rules for the specified anonymized branch.
-     * Masking rules define how sensitive data should be anonymized using PostgreSQL Anonymizer.
-     * **Note**: This endpoint is currently in Beta.
+     * Updates the masking rules for the specified anonymized branch. Masking rules define how
+     * sensitive data should be anonymized using PostgreSQL Anonymizer. **Note**: This endpoint is
+     * currently in Beta.
      */
     fun updateMaskingRulesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         maskingRules: List<MaskingRule>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<MaskingRulesResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsUpdateMaskingRulesOperation.updateMaskingRulesWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            maskingRules,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsUpdateMaskingRulesOperation
+            .updateMaskingRulesWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                maskingRules,
+                options,
+            )
 
     /**
-     * Retrieves the current status of an anonymized branch, including its state and progress information.
-     * This endpoint allows you to monitor the anonymization process from initialization through completion.
-     * Only anonymized branches will have status information available.
-     * **Note**: This endpoint is currently in Beta.
+     * Retrieves the current status of an anonymized branch, including its state and progress
+     * information. This endpoint allows you to monitor the anonymization process from
+     * initialization through completion. Only anonymized branches will have status information
+     * available. **Note**: This endpoint is currently in Beta.
      */
     fun getAnonymizedBranchStatus(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AnonymizedBranchStatusResponse =
-        dev.octri.showcase.neon.methods.BranchMethodsGetAnonymizedBranchStatusOperation.getAnonymizedBranchStatus(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetAnonymizedBranchStatusOperation
+            .getAnonymizedBranchStatus(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Retrieves the current status of an anonymized branch, including its state and progress information.
-     * This endpoint allows you to monitor the anonymization process from initialization through completion.
-     * Only anonymized branches will have status information available.
-     * **Note**: This endpoint is currently in Beta.
+     * Retrieves the current status of an anonymized branch, including its state and progress
+     * information. This endpoint allows you to monitor the anonymization process from
+     * initialization through completion. Only anonymized branches will have status information
+     * available. **Note**: This endpoint is currently in Beta.
      */
     fun getAnonymizedBranchStatusWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AnonymizedBranchStatusResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsGetAnonymizedBranchStatusOperation.getAnonymizedBranchStatusWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetAnonymizedBranchStatusOperation
+            .getAnonymizedBranchStatusWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Starts the anonymization process for an anonymized branch that is in the initialized, error, or anonymized state.
-     * This will apply all defined masking rules to anonymize sensitive data in the branch databases.
-     * The branch must be an anonymized branch to start anonymization.
+     * Starts the anonymization process for an anonymized branch that is in the initialized, error,
+     * or anonymized state. This will apply all defined masking rules to anonymize sensitive data in
+     * the branch databases. The branch must be an anonymized branch to start anonymization.
      * **Note**: This endpoint is currently in Beta.
      */
     fun startAnonymization(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AnonymizedBranchStatusResponse =
         dev.octri.showcase.neon.methods.BranchMethodsStartAnonymizationOperation.startAnonymization(
             clientConfig,
@@ -773,34 +757,35 @@ object BranchMethods {
         )
 
     /**
-     * Starts the anonymization process for an anonymized branch that is in the initialized, error, or anonymized state.
-     * This will apply all defined masking rules to anonymize sensitive data in the branch databases.
-     * The branch must be an anonymized branch to start anonymization.
+     * Starts the anonymization process for an anonymized branch that is in the initialized, error,
+     * or anonymized state. This will apply all defined masking rules to anonymize sensitive data in
+     * the branch databases. The branch must be an anonymized branch to start anonymization.
      * **Note**: This endpoint is currently in Beta.
      */
     fun startAnonymizationWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AnonymizedBranchStatusResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsStartAnonymizationOperation.startAnonymizationWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsStartAnonymizationOperation
+            .startAnonymizationWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Sets the specified branch as the project's default branch.
-     * The default designation is automatically removed from the previous default branch.
-     * For more information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Sets the specified branch as the project's default branch. The default designation is
+     * automatically removed from the previous default branch. For more information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun setBranchDefault(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchOperations =
         dev.octri.showcase.neon.methods.BranchMethodsSetBranchDefaultOperation.setBranchDefault(
             clientConfig,
@@ -810,187 +795,194 @@ object BranchMethods {
         )
 
     /**
-     * Sets the specified branch as the project's default branch.
-     * The default designation is automatically removed from the previous default branch.
-     * For more information, see [Manage branches](https://neon.com/docs/manage/branches/).
+     * Sets the specified branch as the project's default branch. The default designation is
+     * automatically removed from the previous default branch. For more information, see
+     * [Manage branches](https://neon.com/docs/manage/branches/).
      */
     fun setBranchDefaultWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsSetBranchDefaultOperation.setBranchDefaultWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsSetBranchDefaultOperation
+            .setBranchDefaultWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Finalizes a branch restore from a snapshot, making the restored branch function as the original branch it
-     * replaced. Use this operation only for branches created with `restoreSnapshot` and `finalize_restore` set to
-     * `false`; you can optionally provide a replacement name with `name`. The operation reassigns computes to the
-     * restored branch, restarting them, and renames both branches.
+     * Finalizes a branch restore from a snapshot, making the restored branch function as the
+     * original branch it replaced. Use this operation only for branches created with
+     * `restoreSnapshot` and `finalize_restore` set to `false`; you can optionally provide a
+     * replacement name with `name`. The operation reassigns computes to the restored branch,
+     * restarting them, and renames both branches.
      */
     fun finalizeRestoreBranch(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OperationsResponse =
-        dev.octri.showcase.neon.methods.BranchMethodsFinalizeRestoreBranchOperation.finalizeRestoreBranch(
-            clientConfig,
-            projectId,
-            branchId,
-            name,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsFinalizeRestoreBranchOperation
+            .finalizeRestoreBranch(
+                clientConfig,
+                projectId,
+                branchId,
+                name,
+                options,
+            )
 
     /**
-     * Finalizes a branch restore from a snapshot, making the restored branch function as the original branch it
-     * replaced. Use this operation only for branches created with `restoreSnapshot` and `finalize_restore` set to
-     * `false`; you can optionally provide a replacement name with `name`. The operation reassigns computes to the
-     * restored branch, restarting them, and renames both branches.
+     * Finalizes a branch restore from a snapshot, making the restored branch function as the
+     * original branch it replaced. Use this operation only for branches created with
+     * `restoreSnapshot` and `finalize_restore` set to `false`; you can optionally provide a
+     * replacement name with `name`. The operation reassigns computes to the restored branch,
+     * restarting them, and renames both branches.
      */
     fun finalizeRestoreBranchWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OperationsResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsFinalizeRestoreBranchOperation.finalizeRestoreBranchWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            name,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsFinalizeRestoreBranchOperation
+            .finalizeRestoreBranchWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                name,
+                options,
+            )
 
     /**
-     * Retrieves a list of compute endpoints for the specified branch.
-     * Neon permits only one read-write compute endpoint per branch.
-     * A branch can have multiple read-only compute endpoints.
+     * Retrieves a list of compute endpoints for the specified branch. Neon permits only one
+     * read-write compute endpoint per branch. A branch can have multiple read-only compute
+     * endpoints.
      */
     fun listBranchEndpoints(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EndpointsResponse =
-        dev.octri.showcase.neon.methods.BranchMethodsListBranchEndpointsOperation.listBranchEndpoints(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsListBranchEndpointsOperation
+            .listBranchEndpoints(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Retrieves a list of compute endpoints for the specified branch.
-     * Neon permits only one read-write compute endpoint per branch.
-     * A branch can have multiple read-only compute endpoints.
+     * Retrieves a list of compute endpoints for the specified branch. Neon permits only one
+     * read-write compute endpoint per branch. A branch can have multiple read-only compute
+     * endpoints.
      */
     fun listBranchEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<EndpointsResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsListBranchEndpointsOperation.listBranchEndpointsWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsListBranchEndpointsOperation
+            .listBranchEndpointsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Retrieves a list of databases for the specified branch.
-     * A branch can have multiple databases.
+     * Retrieves a list of databases for the specified branch. A branch can have multiple databases.
      * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun listBranchDatabases(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabasesResponse =
-        dev.octri.showcase.neon.methods.BranchMethodsListBranchDatabasesOperation.listBranchDatabases(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsListBranchDatabasesOperation
+            .listBranchDatabases(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Retrieves a list of databases for the specified branch.
-     * A branch can have multiple databases.
+     * Retrieves a list of databases for the specified branch. A branch can have multiple databases.
      * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun listBranchDatabasesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabasesResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsListBranchDatabasesOperation.listBranchDatabasesWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsListBranchDatabasesOperation
+            .listBranchDatabasesWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Creates a database in the specified branch.
-     * A branch can have multiple databases.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Creates a database in the specified branch. A branch can have multiple databases. For related
+     * information, see [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun createBranchDatabase(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         database: DatabaseCreateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseOperations =
-        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchDatabaseOperation.createBranchDatabase(
-            clientConfig,
-            projectId,
-            branchId,
-            database,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchDatabaseOperation
+            .createBranchDatabase(
+                clientConfig,
+                projectId,
+                branchId,
+                database,
+                options,
+            )
 
     /**
-     * Creates a database in the specified branch.
-     * A branch can have multiple databases.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Creates a database in the specified branch. A branch can have multiple databases. For related
+     * information, see [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun createBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         database: DatabaseCreateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchDatabaseOperation.createBranchDatabaseWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            database,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchDatabaseOperation
+            .createBranchDatabaseWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                database,
+                options,
+            )
 
     /**
-     * Retrieves information about the specified database.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Retrieves information about the specified database. For related information, see
+     * [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun getBranchDatabase(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseResponse =
         dev.octri.showcase.neon.methods.BranchMethodsGetBranchDatabaseOperation.getBranchDatabase(
             clientConfig,
@@ -1001,27 +993,28 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves information about the specified database.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Retrieves information about the specified database. For related information, see
+     * [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun getBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsGetBranchDatabaseOperation.getBranchDatabaseWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            databaseName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetBranchDatabaseOperation
+            .getBranchDatabaseWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                options,
+            )
 
     /**
-     * Updates the specified database in the branch.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Updates the specified database in the branch. For related information, see
+     * [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun updateBranchDatabase(
         clientConfig: ClientConfig,
@@ -1029,20 +1022,21 @@ object BranchMethods {
         branchId: String,
         databaseName: String,
         database: DatabaseUpdateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseOperations =
-        dev.octri.showcase.neon.methods.BranchMethodsUpdateBranchDatabaseOperation.updateBranchDatabase(
-            clientConfig,
-            projectId,
-            branchId,
-            databaseName,
-            database,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsUpdateBranchDatabaseOperation
+            .updateBranchDatabase(
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                database,
+                options,
+            )
 
     /**
-     * Updates the specified database in the branch.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Updates the specified database in the branch. For related information, see
+     * [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun updateBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
@@ -1050,64 +1044,67 @@ object BranchMethods {
         branchId: String,
         databaseName: String,
         database: DatabaseUpdateRequestDatabase,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsUpdateBranchDatabaseOperation.updateBranchDatabaseWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            databaseName,
-            database,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsUpdateBranchDatabaseOperation
+            .updateBranchDatabaseWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                database,
+                options,
+            )
 
     /**
-     * Deletes the specified database from the branch.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Deletes the specified database from the branch. For related information, see
+     * [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun deleteBranchDatabase(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseOperations =
-        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchDatabaseOperation.deleteBranchDatabase(
-            clientConfig,
-            projectId,
-            branchId,
-            databaseName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchDatabaseOperation
+            .deleteBranchDatabase(
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                options,
+            )
 
     /**
-     * Deletes the specified database from the branch.
-     * For related information, see [Manage databases](https://neon.com/docs/manage/databases/).
+     * Deletes the specified database from the branch. For related information, see
+     * [Manage databases](https://neon.com/docs/manage/databases/).
      */
     fun deleteBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchDatabaseOperation.deleteBranchDatabaseWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            databaseName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchDatabaseOperation
+            .deleteBranchDatabaseWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                options,
+            )
 
     /**
-     * Retrieves a list of Postgres roles from the specified branch.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Retrieves a list of Postgres roles from the specified branch. For related information, see
+     * [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun listBranchRoles(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RolesResponse =
         dev.octri.showcase.neon.methods.BranchMethodsListBranchRolesOperation.listBranchRoles(
             clientConfig,
@@ -1117,35 +1114,35 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves a list of Postgres roles from the specified branch.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Retrieves a list of Postgres roles from the specified branch. For related information, see
+     * [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun listBranchRolesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RolesResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsListBranchRolesOperation.listBranchRolesWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsListBranchRolesOperation
+            .listBranchRolesWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Creates a Postgres role in the specified branch.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
-     * Connections established to the active compute endpoint will be dropped.
-     * If the compute endpoint is idle, the endpoint becomes active for a short period of time and is suspended
-     * afterward.
+     * Creates a Postgres role in the specified branch. For related information, see
+     * [Manage roles](https://neon.com/docs/manage/roles/). Connections established to the active
+     * compute endpoint will be dropped. If the compute endpoint is idle, the endpoint becomes
+     * active for a short period of time and is suspended afterward.
      */
     fun createBranchRole(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         role: RoleCreateRequestRole,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleOperations =
         dev.octri.showcase.neon.methods.BranchMethodsCreateBranchRoleOperation.createBranchRole(
             clientConfig,
@@ -1156,38 +1153,37 @@ object BranchMethods {
         )
 
     /**
-     * Creates a Postgres role in the specified branch.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
-     * Connections established to the active compute endpoint will be dropped.
-     * If the compute endpoint is idle, the endpoint becomes active for a short period of time and is suspended
-     * afterward.
+     * Creates a Postgres role in the specified branch. For related information, see
+     * [Manage roles](https://neon.com/docs/manage/roles/). Connections established to the active
+     * compute endpoint will be dropped. If the compute endpoint is idle, the endpoint becomes
+     * active for a short period of time and is suspended afterward.
      */
     fun createBranchRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         role: RoleCreateRequestRole,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchRoleOperation.createBranchRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            role,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsCreateBranchRoleOperation
+            .createBranchRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                role,
+                options,
+            )
 
     /**
-     * Retrieves details about the specified role.
-     * In Neon, the terms "role" and "user" are synonymous.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Retrieves details about the specified role. In Neon, the terms "role" and "user" are
+     * synonymous. For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun getBranchRole(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleResponse =
         dev.octri.showcase.neon.methods.BranchMethodsGetBranchRoleOperation.getBranchRole(
             clientConfig,
@@ -1198,35 +1194,35 @@ object BranchMethods {
         )
 
     /**
-     * Retrieves details about the specified role.
-     * In Neon, the terms "role" and "user" are synonymous.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Retrieves details about the specified role. In Neon, the terms "role" and "user" are
+     * synonymous. For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun getBranchRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsGetBranchRoleOperation.getBranchRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            roleName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetBranchRoleOperation
+            .getBranchRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
 
     /**
-     * Deletes the specified Postgres role from the branch.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Deletes the specified Postgres role from the branch. For related information, see
+     * [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun deleteBranchRole(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleOperations =
         dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchRoleOperation.deleteBranchRole(
             clientConfig,
@@ -1237,105 +1233,108 @@ object BranchMethods {
         )
 
     /**
-     * Deletes the specified Postgres role from the branch.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Deletes the specified Postgres role from the branch. For related information, see
+     * [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun deleteBranchRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchRoleOperation.deleteBranchRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            roleName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsDeleteBranchRoleOperation
+            .deleteBranchRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
 
     /**
-     * Retrieves the password for the specified Postgres role, if possible.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Retrieves the password for the specified Postgres role, if possible. For related information,
+     * see [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun getBranchRolePassword(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RolePasswordResponse =
-        dev.octri.showcase.neon.methods.BranchMethodsGetBranchRolePasswordOperation.getBranchRolePassword(
-            clientConfig,
-            projectId,
-            branchId,
-            roleName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetBranchRolePasswordOperation
+            .getBranchRolePassword(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
 
     /**
-     * Retrieves the password for the specified Postgres role, if possible.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Retrieves the password for the specified Postgres role, if possible. For related information,
+     * see [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun getBranchRolePasswordWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RolePasswordResponse> =
-        dev.octri.showcase.neon.methods.BranchMethodsGetBranchRolePasswordOperation.getBranchRolePasswordWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            roleName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsGetBranchRolePasswordOperation
+            .getBranchRolePasswordWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
 
     /**
-     * Resets the password for the specified Postgres role.
-     * Returns a new password and operations. The new password is ready to use when the last operation finishes.
-     * The old password remains valid until last operation finishes.
-     * Connections to the compute endpoint are dropped. If idle,
-     * the compute endpoint becomes active for a short period of time.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Resets the password for the specified Postgres role. Returns a new password and operations.
+     * The new password is ready to use when the last operation finishes. The old password remains
+     * valid until last operation finishes. Connections to the compute endpoint are dropped. If
+     * idle, the compute endpoint becomes active for a short period of time. For related
+     * information, see [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun resetBranchRolePassword(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleOperations =
-        dev.octri.showcase.neon.methods.BranchMethodsResetBranchRolePasswordOperation.resetBranchRolePassword(
-            clientConfig,
-            projectId,
-            branchId,
-            roleName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsResetBranchRolePasswordOperation
+            .resetBranchRolePassword(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
 
     /**
-     * Resets the password for the specified Postgres role.
-     * Returns a new password and operations. The new password is ready to use when the last operation finishes.
-     * The old password remains valid until last operation finishes.
-     * Connections to the compute endpoint are dropped. If idle,
-     * the compute endpoint becomes active for a short period of time.
-     * For related information, see [Manage roles](https://neon.com/docs/manage/roles/).
+     * Resets the password for the specified Postgres role. Returns a new password and operations.
+     * The new password is ready to use when the last operation finishes. The old password remains
+     * valid until last operation finishes. Connections to the compute endpoint are dropped. If
+     * idle, the compute endpoint becomes active for a short period of time. For related
+     * information, see [Manage roles](https://neon.com/docs/manage/roles/).
      */
     fun resetBranchRolePasswordWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleOperations> =
-        dev.octri.showcase.neon.methods.BranchMethodsResetBranchRolePasswordOperation.resetBranchRolePasswordWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            roleName,
-            options,
-        )
+        dev.octri.showcase.neon.methods.BranchMethodsResetBranchRolePasswordOperation
+            .resetBranchRolePasswordWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
 }

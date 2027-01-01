@@ -13,8 +13,8 @@ import dev.octri.showcase.neon.models.NeonAuthConfigResponse
 
 internal object AuthUpdateAuthConfigOperation {
     /**
-     * Updates the auth configuration for the branch. Currently supports updating the application name used in auth
-     * emails.
+     * Updates the auth configuration for the branch. Currently supports updating the application
+     * name used in auth emails.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -25,18 +25,22 @@ internal object AuthUpdateAuthConfigOperation {
         projectId: String,
         branchId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthConfigResponse {
-        return updateAuthConfigWithRawResponse(clientConfig, projectId, branchId, name, options).data
+        return updateAuthConfigWithRawResponse(clientConfig, projectId, branchId, name, options)
+            .data
     }
 
-    /** [updateAuthConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAuthConfig], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun updateAuthConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthConfigResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -54,7 +58,7 @@ internal object AuthUpdateAuthConfigOperation {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "updateAuthConfig",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

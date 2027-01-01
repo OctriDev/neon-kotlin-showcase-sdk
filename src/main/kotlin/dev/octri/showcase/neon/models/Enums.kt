@@ -6,11 +6,12 @@ package dev.octri.showcase.neon.models
 import com.fasterxml.jackson.annotation.JsonCreator
 import com.fasterxml.jackson.annotation.JsonValue
 
-class ConsumptionHistoryGranularity private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ConsumptionHistoryGranularity && value == other.value
+class ConsumptionHistoryGranularity private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ConsumptionHistoryGranularity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -20,16 +21,18 @@ class ConsumptionHistoryGranularity private constructor(
         @JvmField val MONTHLY = ConsumptionHistoryGranularity("monthly")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ConsumptionHistoryGranularity(value)
+        @JvmStatic
+        fun fromValue(value: String) = ConsumptionHistoryGranularity(value)
     }
 }
 
-class GetProjectAdvisorSecurityIssuesMinSeverity private constructor(
-    @get:JsonValue val value: String,
-) {
+class GetProjectAdvisorSecurityIssuesMinSeverity
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is GetProjectAdvisorSecurityIssuesMinSeverity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -39,15 +42,16 @@ class GetProjectAdvisorSecurityIssuesMinSeverity private constructor(
         @JvmField val ERROR = GetProjectAdvisorSecurityIssuesMinSeverity("ERROR")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = GetProjectAdvisorSecurityIssuesMinSeverity(value)
+        @JvmStatic
+        fun fromValue(value: String) = GetProjectAdvisorSecurityIssuesMinSeverity(value)
     }
 }
 
-class ListBranchSortBy private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBranchSortBy private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ListBranchSortBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -57,15 +61,16 @@ class ListBranchSortBy private constructor(
         @JvmField val UPDATED_AT = ListBranchSortBy("updated_at")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBranchSortBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBranchSortBy(value)
     }
 }
 
-class ListBranchSortOrder private constructor(
-    @get:JsonValue val value: String,
-) {
+class ListBranchSortOrder private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is ListBranchSortOrder && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -74,15 +79,17 @@ class ListBranchSortOrder private constructor(
         @JvmField val DESC = ListBranchSortOrder("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListBranchSortOrder(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListBranchSortOrder(value)
     }
 }
 
-class ListOrganizationsMembersSortBy private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ListOrganizationsMembersSortBy && value == other.value
+class ListOrganizationsMembersSortBy private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ListOrganizationsMembersSortBy && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -92,6 +99,7 @@ class ListOrganizationsMembersSortBy private constructor(
         @JvmField val JOINED_AT = ListOrganizationsMembersSortBy("joined_at")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ListOrganizationsMembersSortBy(value)
+        @JvmStatic
+        fun fromValue(value: String) = ListOrganizationsMembersSortBy(value)
     }
 }

@@ -9,62 +9,53 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.neon.SdkResource
 
 data class ProjectMember(
-    /**
-     * The organization member ID.
-     */
+    /** The organization member ID. */
     @JsonProperty("member_id") val memberId: String,
-    /**
-     * The user ID for the organization member.
-     */
+    /** The user ID for the organization member. */
     @JsonProperty("user_id") val userId: String,
-    /**
-     * Organization-level role used by project member role management.
-     */
+    /** Organization-level role used by project member role management. */
     @JsonProperty("org_role") val orgRole: ProjectMemberOrgRole,
-    /**
-     * Email address of the user who has been granted access to the project.
-     */
+    /** Email address of the user who has been granted access to the project. */
     val email: String? = null,
-    /**
-     * The user's display name.
-     */
+    /** The user's display name. */
     val name: String? = null,
     /**
-     * Per-project role. `viewer` maps to `VIEWER`, `editor` maps to `EDITOR`, and `admin` maps to `ADMIN`.
+     * Per-project role. `viewer` maps to `VIEWER`, `editor` maps to `EDITOR`, and `admin` maps to
+     * `ADMIN`.
      */
     @JsonProperty("project_role") val projectRole: ProjectRole? = null,
     /**
-     * The caller's effective permission for a project when per-project permissions are enabled. `VIEWER` grants read
-     * access, `EDITOR` adds update access, and `ADMIN` grants full management. Omitted for personal projects, flag-off
-     * organizations, and non-user subjects.
+     * The caller's effective permission for a project when per-project permissions are enabled.
+     * `VIEWER` grants read access, `EDITOR` adds update access, and `ADMIN` grants full management.
+     * Omitted for personal projects, flag-off organizations, and non-user subjects.
      */
-    @JsonProperty("org_default_project_permission") val orgDefaultProjectPermission: ProjectPermissionLevel? = null,
+    @JsonProperty("org_default_project_permission")
+    val orgDefaultProjectPermission: ProjectPermissionLevel? = null,
     /**
-     * The caller's effective permission for a project when per-project permissions are enabled. `VIEWER` grants read
-     * access, `EDITOR` adds update access, and `ADMIN` grants full management. Omitted for personal projects, flag-off
-     * organizations, and non-user subjects.
+     * The caller's effective permission for a project when per-project permissions are enabled.
+     * `VIEWER` grants read access, `EDITOR` adds update access, and `ADMIN` grants full management.
+     * Omitted for personal projects, flag-off organizations, and non-user subjects.
      */
-    @JsonProperty("explicit_project_permission") val explicitProjectPermission: ProjectPermissionLevel? = null,
+    @JsonProperty("explicit_project_permission")
+    val explicitProjectPermission: ProjectPermissionLevel? = null,
     /**
-     * The caller's effective permission for a project when per-project permissions are enabled. `VIEWER` grants read
-     * access, `EDITOR` adds update access, and `ADMIN` grants full management. Omitted for personal projects, flag-off
-     * organizations, and non-user subjects.
+     * The caller's effective permission for a project when per-project permissions are enabled.
+     * `VIEWER` grants read access, `EDITOR` adds update access, and `ADMIN` grants full management.
+     * Omitted for personal projects, flag-off organizations, and non-user subjects.
      */
-    @JsonProperty("effective_project_permission") val effectiveProjectPermission: ProjectPermissionLevel? = null,
-    /**
-     * How a member's project access is granted.
-     */
-    @JsonProperty("grant_source") val grantSource: ProjectMemberGrantSource? = null
+    @JsonProperty("effective_project_permission")
+    val effectiveProjectPermission: ProjectPermissionLevel? = null,
+    /** How a member's project access is granted. */
+    @JsonProperty("grant_source") val grantSource: ProjectMemberGrantSource? = null,
 ) : SdkResource()
 
-/**
- * Organization-level role used by project member role management.
- */
-class ProjectMemberOrgRole private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectMemberOrgRole && value == other.value
+/** Organization-level role used by project member role management. */
+class ProjectMemberOrgRole private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectMemberOrgRole && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -76,18 +67,18 @@ class ProjectMemberOrgRole private constructor(
         @JvmField val COLLABORATOR = ProjectMemberOrgRole("collaborator")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectMemberOrgRole(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectMemberOrgRole(value)
     }
 }
 
-/**
- * How a member's project access is granted.
- */
-class ProjectMemberGrantSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectMemberGrantSource && value == other.value
+/** How a member's project access is granted. */
+class ProjectMemberGrantSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectMemberGrantSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -98,17 +89,19 @@ class ProjectMemberGrantSource private constructor(
         @JvmField val UNASSIGNED = ProjectMemberGrantSource("unassigned")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectMemberGrantSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectMemberGrantSource(value)
     }
 }
 
 data class ProjectMembers(
     @JsonProperty("project_members") val projectMembers: List<ProjectMember>,
     /**
-     * To paginate the response, issue an initial request with `limit` value. Then, add the value returned in the
-     * response `.pagination.next` attribute into the request under the `cursor` query parameter to the subsequent
-     * request to retrieve next page in pagination. The contents on cursor `next` are opaque, clients are not expected
-     * to make any assumptions on the format of the data inside the cursor.
+     * To paginate the response, issue an initial request with `limit` value. Then, add the value
+     * returned in the response `.pagination.next` attribute into the request under the `cursor`
+     * query parameter to the subsequent request to retrieve next page in pagination. The contents
+     * on cursor `next` are opaque, clients are not expected to make any assumptions on the format
+     * of the data inside the cursor.
      */
-    val pagination: CursorPagination? = null
+    val pagination: CursorPagination? = null,
 ) : SdkResource()

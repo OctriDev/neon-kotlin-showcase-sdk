@@ -15,7 +15,8 @@ import dev.octri.showcase.neon.models.OperationResponse
 object OperationMethods {
 
     /**
-     * Retrieves details for the specified operation. An operation is an action performed on a Neon project resource.
+     * Retrieves details for the specified operation. An operation is an action performed on a Neon
+     * project resource.
      *
      * @param projectId The Neon project ID
      * @param operationId The operation ID
@@ -24,17 +25,20 @@ object OperationMethods {
         clientConfig: ClientConfig,
         projectId: String,
         operationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): OperationResponse {
         return getOperationWithRawResponse(clientConfig, projectId, operationId, options).data
     }
 
-    /** [getOperation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getOperation], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getOperationWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         operationId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<OperationResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -48,40 +52,43 @@ object OperationMethods {
                 config = clientConfig,
                 operationId = "getOperation",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Retrieves a list of operations for the specified Neon project. The number of operations returned can be large. To
-     * paginate the response, issue an initial request with a `limit` value. Then, add the `cursor` value that was
-     * returned in the response to the next request. Operations older than 6 months may be deleted from our systems. If
-     * you need more history than that, you should store your own history.
+     * Retrieves a list of operations for the specified Neon project. The number of operations
+     * returned can be large. To paginate the response, issue an initial request with a `limit`
+     * value. Then, add the `cursor` value that was returned in the response to the next request.
+     * Operations older than 6 months may be deleted from our systems. If you need more history than
+     * that, you should store your own history.
      *
      * @param projectId The Neon project ID
-     * @param cursor Specify the cursor value from the previous response to get the
-     *   next batch of operations
-     * @param limit Specify a value from 1 to 1000 to limit number of operations in
-     *   the response
+     * @param cursor Specify the cursor value from the previous response to get the next batch of
+     *   operations
+     * @param limit Specify a value from 1 to 1000 to limit number of operations in the response
      */
     fun listOperation(
         clientConfig: ClientConfig,
         projectId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListOperationResponse {
         return listOperationWithRawResponse(clientConfig, projectId, cursor, limit, options).data
     }
 
-    /** [listOperation], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listOperation], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listOperationWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListOperationResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -95,12 +102,15 @@ object OperationMethods {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/operations",
                 config = clientConfig,
-                query = mapOf("cursor" to SdkClient.queryValue(cursor), "limit" to SdkClient.queryValue(limit)),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listOperation",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
-
 }

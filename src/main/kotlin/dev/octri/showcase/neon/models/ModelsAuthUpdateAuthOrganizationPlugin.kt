@@ -9,41 +9,39 @@ import com.fasterxml.jackson.annotation.JsonValue
 import dev.octri.showcase.neon.SdkResource
 
 data class NeonAuthOrganizationConfigUpdate(
-    /**
-     * Controls whether the organization plugin is active for the organization.
-     */
+    /** Controls whether the organization plugin is active for the organization. */
     val enabled: Boolean? = null,
     /**
-     * Maximum organizations a user can belong to (created or joined). At the limit, the user cannot create or join
-     * more.
+     * Maximum organizations a user can belong to (created or joined). At the limit, the user cannot
+     * create or join more.
      */
     @JsonProperty("organization_limit") val organizationLimit: Int? = null,
-    /**
-     * Maximum members per organization.
-     */
+    /** Maximum members per organization. */
     @JsonProperty("membership_limit") val membershipLimit: Int? = null,
     /**
-     * Role of the organization's creator. `owner`: full control, including deleting the org and transferring ownership.
-     * `admin`: manage members and settings only.
+     * Role of the organization's creator. `owner`: full control, including deleting the org and
+     * transferring ownership. `admin`: manage members and settings only.
      */
-    @JsonProperty("creator_role") val creatorRole: NeonAuthOrganizationConfigUpdateCreatorRoleEnum? = null,
+    @JsonProperty("creator_role")
+    val creatorRole: NeonAuthOrganizationConfigUpdateCreatorRoleEnum? = null,
     /**
-     * When true, invited users receive an email containing an accept link. Requires that the invited user has a
-     * verified email address.
+     * When true, invited users receive an email containing an accept link. Requires that the
+     * invited user has a verified email address.
      */
-    @JsonProperty("send_invitation_email") val sendInvitationEmail: Boolean? = null
+    @JsonProperty("send_invitation_email") val sendInvitationEmail: Boolean? = null,
 ) : SdkResource()
 
 /**
- * Role of the organization's creator. `owner`: full control, including deleting the org and transferring ownership.
- * `admin`: manage members and settings only.
+ * Role of the organization's creator. `owner`: full control, including deleting the org and
+ * transferring ownership. `admin`: manage members and settings only.
  */
-class NeonAuthOrganizationConfigUpdateCreatorRoleEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+class NeonAuthOrganizationConfigUpdateCreatorRoleEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is NeonAuthOrganizationConfigUpdateCreatorRoleEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -52,6 +50,7 @@ class NeonAuthOrganizationConfigUpdateCreatorRoleEnum private constructor(
         @JvmField val OWNER = NeonAuthOrganizationConfigUpdateCreatorRoleEnum("owner")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NeonAuthOrganizationConfigUpdateCreatorRoleEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = NeonAuthOrganizationConfigUpdateCreatorRoleEnum(value)
     }
 }

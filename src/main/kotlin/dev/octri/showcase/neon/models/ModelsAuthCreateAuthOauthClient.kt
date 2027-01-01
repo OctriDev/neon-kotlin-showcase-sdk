@@ -8,64 +8,41 @@ import dev.octri.showcase.neon.SdkResource
 import java.time.OffsetDateTime
 
 data class NeonAuthOAuthClientCreated(
-    /**
-     * The OAuth client ID.
-     */
+    /** The OAuth client ID. */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * Display name of the client.
-     */
+    /** Display name of the client. */
     val name: String,
-    /**
-     * Confidential clients authenticate with a client secret. Public clients have no secret.
-     */
+    /** Confidential clients authenticate with a client secret. Public clients have no secret. */
     val type: NeonAuthOAuthClientType,
-    /**
-     * Redirect URIs the client may use.
-     */
+    /** Redirect URIs the client may use. */
     @JsonProperty("redirect_uris") val redirectUris: List<String>,
-    /**
-     * Identifiers of the protected resources the client is linked to.
-     */
+    /** Identifiers of the protected resources the client is linked to. */
     val resources: List<String>,
-    /**
-     * Whether users are not asked for consent when authorizing this client.
-     */
+    /** Whether users are not asked for consent when authorizing this client. */
     @JsonProperty("skip_consent") val skipConsent: Boolean,
-    /**
-     * Whether the client is disabled.
-     */
+    /** Whether the client is disabled. */
     val disabled: Boolean,
-    /**
-     * When the client was created.
-     */
+    /** When the client was created. */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * The client secret. Returned only for confidential clients and only in this response.
-     */
-    @JsonProperty("client_secret") val clientSecret: String? = null
+    /** The client secret. Returned only for confidential clients and only in this response. */
+    @JsonProperty("client_secret") val clientSecret: String? = null,
 ) : SdkResource()
 
 data class NeonAuthOAuthClientCreateRequest(
-    /**
-     * Display name of the client.
-     */
+    /** Display name of the client. */
     val name: String,
     /**
-     * Redirect URIs the client may use. Must be https, or http on loopback hosts when localhost is allowed.
+     * Redirect URIs the client may use. Must be https, or http on loopback hosts when localhost is
+     * allowed.
      */
     @JsonProperty("redirect_uris") val redirectUris: List<String>,
-    /**
-     * Confidential clients authenticate with a client secret. Public clients have no secret.
-     */
+    /** Confidential clients authenticate with a client secret. Public clients have no secret. */
     val type: NeonAuthOAuthClientType,
     /**
-     * Identifiers of the protected resources to link the client to. Each must be configured on the OAuth provider
-     * plugin.
+     * Identifiers of the protected resources to link the client to. Each must be configured on the
+     * OAuth provider plugin.
      */
     val resources: List<String>,
-    /**
-     * Whether to skip the consent prompt for this client.
-     */
-    @JsonProperty("skip_consent") val skipConsent: Boolean? = null
+    /** Whether to skip the consent prompt for this client. */
+    @JsonProperty("skip_consent") val skipConsent: Boolean? = null,
 ) : SdkResource()

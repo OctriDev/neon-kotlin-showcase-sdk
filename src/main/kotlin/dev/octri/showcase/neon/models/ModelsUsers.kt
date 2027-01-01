@@ -10,29 +10,30 @@ import dev.octri.showcase.neon.SdkResource
 import java.time.OffsetDateTime
 
 data class AuthDetailsResponse(
-    /**
-     * The ID of the account associated with this authentication record.
-     */
+    /** The ID of the account associated with this authentication record. */
     @JsonProperty("account_id") val accountId: String,
     /**
-     * Authentication method used for the request: - `keycloak`: Keycloak identity provider authentication. -
-     * `session_cookie`: Browser session cookie authentication. - `api_key_user`: API key scoped to a user account. -
-     * `api_key_org`: API key scoped to an organization. - `oauth`: OAuth-based authentication.
+     * Authentication method used for the request: - `keycloak`: Keycloak identity provider
+     * authentication. - `session_cookie`: Browser session cookie authentication. - `api_key_user`:
+     * API key scoped to a user account. - `api_key_org`: API key scoped to an organization. -
+     * `oauth`: OAuth-based authentication.
      */
     @JsonProperty("auth_method") val authMethod: AuthDetailsResponseAuthMethodEnum,
-    @JsonProperty("auth_data") val authData: String? = null
+    @JsonProperty("auth_data") val authData: String? = null,
 ) : SdkResource()
 
 /**
- * Authentication method used for the request: - `keycloak`: Keycloak identity provider authentication. -
- * `session_cookie`: Browser session cookie authentication. - `api_key_user`: API key scoped to a user account. -
- * `api_key_org`: API key scoped to an organization. - `oauth`: OAuth-based authentication.
+ * Authentication method used for the request: - `keycloak`: Keycloak identity provider
+ * authentication. - `session_cookie`: Browser session cookie authentication. - `api_key_user`: API
+ * key scoped to a user account. - `api_key_org`: API key scoped to an organization. - `oauth`:
+ * OAuth-based authentication.
  */
-class AuthDetailsResponseAuthMethodEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is AuthDetailsResponseAuthMethodEnum && value == other.value
+class AuthDetailsResponseAuthMethodEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is AuthDetailsResponseAuthMethodEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -44,100 +45,74 @@ class AuthDetailsResponseAuthMethodEnum private constructor(
         @JvmField val OAUTH = AuthDetailsResponseAuthMethodEnum("oauth")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = AuthDetailsResponseAuthMethodEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = AuthDetailsResponseAuthMethodEnum(value)
     }
 }
 
 data class BillingAccount(
     /**
-     * State of the billing account. `UNKNOWN`: state is not determined. `active`: the account is active and in normal
-     * operation. `suspended`: the account has been suspended. `deactivated`: the account has been deactivated.
-     * `deleted`: the account has been deleted.
+     * State of the billing account. `UNKNOWN`: state is not determined. `active`: the account is
+     * active and in normal operation. `suspended`: the account has been suspended. `deactivated`:
+     * the account has been deactivated. `deleted`: the account has been deleted.
      */
     val state: BillingAccountState,
-    /**
-     * Payment source attached to the billing account, such as a credit card on file.
-     */
+    /** Payment source attached to the billing account, such as a credit card on file. */
     @JsonProperty("payment_source") val paymentSource: PaymentSource,
     /**
-     * Type of subscription to Neon Cloud. Notice that for users without billing account this will be "UNKNOWN"
+     * Type of subscription to Neon Cloud. Notice that for users without billing account this will
+     * be "UNKNOWN"
      */
     @JsonProperty("subscription_type") val subscriptionType: BillingSubscriptionType,
-    /**
-     * Indicates whether and how an account makes payments.
-     */
+    /** Indicates whether and how an account makes payments. */
     @JsonProperty("payment_method") val paymentMethod: BillingPaymentMethod,
     /**
-     * Timestamp of the last quota reset. Set to the account creation time when the account is first created.
+     * Timestamp of the last quota reset. Set to the account creation time when the account is first
+     * created.
      */
     @JsonProperty("quota_reset_at_last") val quotaResetAtLast: OffsetDateTime,
     /**
-     * The full name of the individual or entity that owns the billing account. This name appears on invoices.
+     * The full name of the individual or entity that owns the billing account. This name appears on
+     * invoices.
      */
     val name: String,
-    /**
-     * Billing email, to receive emails related to invoices and subscriptions.
-     */
+    /** Billing email, to receive emails related to invoices and subscriptions. */
     val email: String,
-    /**
-     * Billing address city.
-     */
+    /** Billing address city. */
     @JsonProperty("address_city") val addressCity: String,
-    /**
-     * Billing address country code defined by ISO 3166-1 alpha-2.
-     */
+    /** Billing address country code defined by ISO 3166-1 alpha-2. */
     @JsonProperty("address_country") val addressCountry: String,
-    /**
-     * Billing address line 1.
-     */
+    /** Billing address line 1. */
     @JsonProperty("address_line1") val addressLine1: String,
-    /**
-     * Billing address line 2.
-     */
+    /** Billing address line 2. */
     @JsonProperty("address_line2") val addressLine2: String,
-    /**
-     * Billing address postal code.
-     */
+    /** Billing address postal code. */
     @JsonProperty("address_postal_code") val addressPostalCode: String,
-    /**
-     * Billing address state or region.
-     */
+    /** Billing address state or region. */
     @JsonProperty("address_state") val addressState: String,
-    /**
-     * Billing address country name.
-     */
+    /** Billing address country name. */
     @JsonProperty("address_country_name") val addressCountryName: String? = null,
-    /**
-     * Orb user portal url
-     */
+    /** Orb user portal url */
     @JsonProperty("orb_portal_url") val orbPortalUrl: String? = null,
-    /**
-     * The tax identification number for the billing account, displayed on invoices.
-     */
+    /** The tax identification number for the billing account, displayed on invoices. */
     @JsonProperty("tax_id") val taxId: String? = null,
-    /**
-     * The type of the tax identification number based on the country.
-     */
+    /** The type of the tax identification number based on the country. */
     @JsonProperty("tax_id_type") val taxIdType: String? = null,
-    /**
-     * Details of the subscription plan associated with the billing account.
-     */
+    /** Details of the subscription plan associated with the billing account. */
     @JsonProperty("plan_details") val planDetails: PlanDetails? = null,
     /**
-     * Monthly spending cap in cents for V3 paid plans. When set, notifications are sent at 80% and 100% of this limit.
-     * `null` means no limit is configured.
+     * Monthly spending cap in cents for V3 paid plans. When set, notifications are sent at 80% and
+     * 100% of this limit. `null` means no limit is configured.
      */
-    @JsonProperty("spending_limit_cents") val spendingLimitCents: Long? = null
+    @JsonProperty("spending_limit_cents") val spendingLimitCents: Long? = null,
 ) : SdkResource()
 
-/**
- * State of the billing account.
- */
-class BillingAccountState private constructor(
-    @get:JsonValue val value: String,
-) {
+/** State of the billing account. */
+class BillingAccountState private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BillingAccountState && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -149,18 +124,18 @@ class BillingAccountState private constructor(
         @JvmField val DELETED = BillingAccountState("deleted")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BillingAccountState(value)
+        @JvmStatic
+        fun fromValue(value: String) = BillingAccountState(value)
     }
 }
 
-/**
- * Indicates whether and how an account makes payments.
- */
-class BillingPaymentMethod private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BillingPaymentMethod && value == other.value
+/** Indicates whether and how an account makes payments. */
+class BillingPaymentMethod private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BillingPaymentMethod && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -178,41 +153,30 @@ class BillingPaymentMethod private constructor(
         @JvmField val SHARED_PAYMENT_TOKEN = BillingPaymentMethod("shared_payment_token")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BillingPaymentMethod(value)
+        @JvmStatic
+        fun fromValue(value: String) = BillingPaymentMethod(value)
     }
 }
 
 data class CurrentUserAuthAccount(
-    /**
-     * Email address associated with this auth account.
-     */
+    /** Email address associated with this auth account. */
     val email: String,
-    /**
-     * URL of the user's profile picture as provided by the identity provider.
-     */
+    /** URL of the user's profile picture as provided by the identity provider. */
     val image: String,
-    /**
-     * Deprecated. Use the `email` field.
-     */
+    /** Deprecated. Use the `email` field. */
     val login: String,
-    /**
-     * Display name of the account as provided by the identity provider.
-     */
+    /** Display name of the account as provided by the identity provider. */
     val name: String,
-    /**
-     * Identity provider id from keycloak
-     */
-    val provider: IdentityProviderId
+    /** Identity provider id from keycloak */
+    val provider: IdentityProviderId,
 ) : SdkResource()
 
-/**
- * Identity provider id from keycloak
- */
-class IdentityProviderId private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Identity provider id from keycloak */
+class IdentityProviderId private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is IdentityProviderId && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -226,114 +190,83 @@ class IdentityProviderId private constructor(
         @JvmField val KEYCLOAK = IdentityProviderId("keycloak")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = IdentityProviderId(value)
+        @JvmStatic
+        fun fromValue(value: String) = IdentityProviderId(value)
     }
 }
 
 data class CurrentUserInfoResponse(
-    /**
-     * Control plane observes active endpoints of a user this amount of wall-clock time.
-     */
+    /** Control plane observes active endpoints of a user this amount of wall-clock time. */
     @JsonProperty("active_seconds_limit") val activeSecondsLimit: Long,
-    /**
-     * Authentication provider accounts linked to the current user.
-     */
+    /** Authentication provider accounts linked to the current user. */
     @JsonProperty("auth_accounts") val authAccounts: List<CurrentUserAuthAccount>,
-    /**
-     * Email address of the authenticated user.
-     */
+    /** Email address of the authenticated user. */
     val email: String,
-    /**
-     * The Neon user ID.
-     */
+    /** The Neon user ID. */
     val id: String,
-    /**
-     * URL of the user's profile avatar image.
-     */
+    /** URL of the user's profile avatar image. */
     val image: String,
-    /**
-     * Deprecated. Use the `email` field.
-     */
+    /** Deprecated. Use the `email` field. */
     val login: String,
-    /**
-     * First name of the current user.
-     */
+    /** First name of the current user. */
     val name: String,
-    /**
-     * Last name of the current user.
-     */
+    /** Last name of the current user. */
     @JsonProperty("last_name") val lastName: String,
-    /**
-     * Maximum number of projects the account is allowed to create under the current plan.
-     */
+    /** Maximum number of projects the account is allowed to create under the current plan. */
     @JsonProperty("projects_limit") val projectsLimit: Long,
-    /**
-     * Maximum number of branches allowed for the account under the current plan.
-     */
+    /** Maximum number of branches allowed for the account under the current plan. */
     @JsonProperty("branches_limit") val branchesLimit: Long,
     /**
-     * The maximum autoscaling limit in Compute Units. A value of 0 indicates no limit is configured.
+     * The maximum autoscaling limit in Compute Units. A value of 0 indicates no limit is
+     * configured.
      */
     @JsonProperty("max_autoscaling_limit") val maxAutoscalingLimit: Double,
-    /**
-     * Current billing plan for the user's account.
-     */
+    /** Current billing plan for the user's account. */
     val plan: String,
     /**
      * Billing account associated with the current user, including plan and subscription details.
      */
     @JsonProperty("billing_account") val billingAccount: BillingAccount? = null,
-    /**
-     * Maximum Postgres compute time, in seconds, allowed under the account's current plan.
-     */
-    @JsonProperty("compute_seconds_limit") val computeSecondsLimit: Long? = null
+    /** Maximum Postgres compute time, in seconds, allowed under the account's current plan. */
+    @JsonProperty("compute_seconds_limit") val computeSecondsLimit: Long? = null,
 ) : SdkResource()
 
 data class OrganizationsResponse(
-    /**
-     * Organizations returned by the request. Each includes `id`, `name`, `handle`, and `plan`.
-     */
+    /** Organizations returned by the request. Each includes `id`, `name`, `handle`, and `plan`. */
     val organizations: List<Organization>
 ) : SdkResource()
 
 data class PaymentSource(
-    /**
-     * Type of payment source. E.g. "card".
-     */
+    /** Type of payment source. E.g. "card". */
     val type: String,
-    /**
-     * Bank card details for this payment source.
-     */
-    val card: PaymentSourceBankCard? = null
+    /** Bank card details for this payment source. */
+    val card: PaymentSourceBankCard? = null,
 ) : SdkResource()
 
 data class PaymentSourceBankCard(
-    /**
-     * Last 4 digits of the card.
-     */
+    /** Last 4 digits of the card. */
     val last4: String,
     /**
-     * Card network reported by the payment processor. Set to `unknown` when the network cannot be determined.
+     * Card network reported by the payment processor. Set to `unknown` when the network cannot be
+     * determined.
      */
     val brand: PaymentSourceBankCardBrandEnum? = null,
-    /**
-     * Credit card expiration month
-     */
+    /** Credit card expiration month */
     @JsonProperty("exp_month") val expMonth: Long? = null,
-    /**
-     * Credit card expiration year
-     */
-    @JsonProperty("exp_year") val expYear: Long? = null
+    /** Credit card expiration year */
+    @JsonProperty("exp_year") val expYear: Long? = null,
 ) : SdkResource()
 
 /**
- * Card network reported by the payment processor. Set to `unknown` when the network cannot be determined.
+ * Card network reported by the payment processor. Set to `unknown` when the network cannot be
+ * determined.
  */
-class PaymentSourceBankCardBrandEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PaymentSourceBankCardBrandEnum && value == other.value
+class PaymentSourceBankCardBrandEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PaymentSourceBankCardBrandEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -348,22 +281,19 @@ class PaymentSourceBankCardBrandEnum private constructor(
         @JvmField val VISA = PaymentSourceBankCardBrandEnum("visa")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PaymentSourceBankCardBrandEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PaymentSourceBankCardBrandEnum(value)
     }
 }
 
 data class PlanDetails(
-    /**
-     * Plan name, for example `free`, `launch`, or `scale`.
-     */
+    /** Plan name, for example `free`, `launch`, or `scale`. */
     val name: String,
-    /**
-     * Version of the plan, expressed as `major` and `minor` components.
-     */
-    val version: PlanVersion? = null
+    /** Version of the plan, expressed as `major` and `minor` components. */
+    val version: PlanVersion? = null,
 ) : SdkResource()
 
 data class PlanVersion(
     val major: Long,
-    val minor: Long
+    val minor: Long,
 ) : SdkResource()

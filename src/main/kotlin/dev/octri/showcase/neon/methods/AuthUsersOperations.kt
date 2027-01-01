@@ -14,14 +14,15 @@ import dev.octri.showcase.neon.models.UpdateNeonAuthUserRoleResponse
 
 internal object AuthCreateAuthUserOperation {
     /**
-     * Creates a new user in the Neon Auth user directory for the specified branch. The user is created in the
-     * `neon_auth.users_sync` table and can immediately authenticate using the branch's configured auth providers.
+     * Creates a new user in the Neon Auth user directory for the specified branch. The user is
+     * created in the `neon_auth.users_sync` table and can immediately authenticate using the
+     * branch's configured auth providers.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param email Email address of the new Neon Auth user to create.
-     * @param name Display name for the new user. Optional. Pair with the required
-     *   email field when creating a new user.
+     * @param name Display name for the new user. Optional. Pair with the required email field when
+     *   creating a new user.
      */
     fun createAuthUser(
         clientConfig: ClientConfig,
@@ -29,19 +30,30 @@ internal object AuthCreateAuthUserOperation {
         branchId: String,
         email: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateNewUserResponse {
-        return createAuthUserWithRawResponse(clientConfig, projectId, branchId, email, name, options).data
+        return createAuthUserWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                email,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [createAuthUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAuthUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun createAuthUserWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         email: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthCreateNewUserResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -64,7 +76,7 @@ internal object AuthCreateAuthUserOperation {
                 body = SdkClient.bodyMap("email" to email, "name" to SdkClient.omitIfNull(name)),
                 operationId = "createAuthUser",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -72,8 +84,8 @@ internal object AuthCreateAuthUserOperation {
 
 internal object AuthDeleteAuthUserOperation {
     /**
-     * Deletes the specified user from the Neon Auth user directory for the specified branch. Removes the user record
-     * from `neon_auth.users_sync`. This action cannot be undone.
+     * Deletes the specified user from the Neon Auth user directory for the specified branch.
+     * Removes the user record from `neon_auth.users_sync`. This action cannot be undone.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -84,18 +96,22 @@ internal object AuthDeleteAuthUserOperation {
         projectId: String,
         branchId: String,
         authUserId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteAuthUserWithRawResponse(clientConfig, projectId, branchId, authUserId, options).data
+        return deleteAuthUserWithRawResponse(clientConfig, projectId, branchId, authUserId, options)
+            .data
     }
 
-    /** [deleteAuthUser], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAuthUser], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun deleteAuthUserWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         authUserId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -111,7 +127,7 @@ internal object AuthDeleteAuthUserOperation {
                 operationId = "deleteAuthUser",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -119,15 +135,14 @@ internal object AuthDeleteAuthUserOperation {
 
 internal object AuthUpdateAuthUserRoleOperation {
     /**
-     * Updates the role of a user in the Neon Auth user directory for the specified branch. The role controls the user's
-     * level of access within the Neon Auth integration.
+     * Updates the role of a user in the Neon Auth user directory for the specified branch. The role
+     * controls the user's level of access within the Neon Auth integration.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param authUserId The Neon user ID
-     * @param roles Roles to assign to the user in the Neon Auth (Better Auth)
-     *   directory. `user` and `admin` are the built-in roles; custom role strings are
-     *   also supported.
+     * @param roles Roles to assign to the user in the Neon Auth (Better Auth) directory. `user` and
+     *   `admin` are the built-in roles; custom role strings are also supported.
      */
     fun updateAuthUserRole(
         clientConfig: ClientConfig,
@@ -135,19 +150,30 @@ internal object AuthUpdateAuthUserRoleOperation {
         branchId: String,
         authUserId: String,
         roles: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateNeonAuthUserRoleResponse {
-        return updateAuthUserRoleWithRawResponse(clientConfig, projectId, branchId, authUserId, roles, options).data
+        return updateAuthUserRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                authUserId,
+                roles,
+                options,
+            )
+            .data
     }
 
-    /** [updateAuthUserRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAuthUserRole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun updateAuthUserRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         authUserId: String,
         roles: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateNeonAuthUserRoleResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -165,7 +191,7 @@ internal object AuthUpdateAuthUserRoleOperation {
                 body = SdkClient.bodyMap("roles" to roles),
                 operationId = "updateAuthUserRole",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

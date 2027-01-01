@@ -15,11 +15,12 @@ import dev.octri.showcase.neon.models.SendNeonAuthTestEmailResponse
 
 internal object AuthSendAuthEmailProviderTestOperation {
     /**
-     * Sends a test email using the branch's already-saved custom SMTP configuration. Only the `recipient_email` is
-     * provided — the stored SMTP settings and password are used server-side, so the caller does not need to re-supply
-     * (or be able to read) the password. This avoids the GET response's masked password being sent back, which would
-     * fail SMTP authentication. Requires a configured custom SMTP provider on a Better Auth integration. A shared
-     * provider, a missing configuration, or a…
+     * Sends a test email using the branch's already-saved custom SMTP configuration. Only the
+     * `recipient_email` is provided — the stored SMTP settings and password are used server-side,
+     * so the caller does not need to re-supply (or be able to read) the password. This avoids the
+     * GET response's masked password being sent back, which would fail SMTP authentication.
+     * Requires a configured custom SMTP provider on a Better Auth integration. A shared provider, a
+     * missing configuration, or a…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -30,26 +31,38 @@ internal object AuthSendAuthEmailProviderTestOperation {
         projectId: String,
         branchId: String,
         recipientEmail: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendNeonAuthTestEmailResponse {
-        return sendAuthEmailProviderTestWithRawResponse(clientConfig, projectId, branchId, recipientEmail, options).data
+        return sendAuthEmailProviderTestWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                recipientEmail,
+                options,
+            )
+            .data
     }
 
     /**
-     * [sendAuthEmailProviderTest], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [sendAuthEmailProviderTest], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun sendAuthEmailProviderTestWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         recipientEmail: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SendNeonAuthTestEmailResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("recipient_email", recipientEmail, Validation.LengthOpts(min = 1, max = 256))
+        Validation.validateLength(
+            "recipient_email",
+            recipientEmail,
+            Validation.LengthOpts(min = 1, max = 256),
+        )
         Validation.validateEmail("recipient_email", recipientEmail)
 
         return SdkClient.request<SendNeonAuthTestEmailResponse>(
@@ -62,7 +75,7 @@ internal object AuthSendAuthEmailProviderTestOperation {
                 body = SdkClient.bodyMap("recipient_email" to recipientEmail),
                 operationId = "sendAuthEmailProviderTest",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -70,8 +83,8 @@ internal object AuthSendAuthEmailProviderTestOperation {
 
 internal object AuthGetAuthEmailProviderOperation {
     /**
-     * Retrieves the email provider configuration for the specified branch's Neon Auth integration, including the
-     * provider type and server settings.
+     * Retrieves the email provider configuration for the specified branch's Neon Auth integration,
+     * including the provider type and server settings.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -80,17 +93,20 @@ internal object AuthGetAuthEmailProviderOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailServerConfigResponse {
         return getAuthEmailProviderWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getAuthEmailProvider], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuthEmailProvider], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun getAuthEmailProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailServerConfigResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -105,7 +121,7 @@ internal object AuthGetAuthEmailProviderOperation {
                 config = clientConfig,
                 operationId = "getAuthEmailProvider",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -113,16 +129,17 @@ internal object AuthGetAuthEmailProviderOperation {
 
 internal object AuthUpdateAuthEmailProviderOperation {
     /**
-     * Updates the email provider configuration for a branch's Neon Auth integration. Use the `standard` fields to
-     * configure SMTP settings and the sender identity; Better Auth integrations merge omitted fields, while Legacy
-     * Stack Auth integrations require all six standard fields on each update. Returns the updated email provider
-     * configuration.
+     * Updates the email provider configuration for a branch's Neon Auth integration. Use the
+     * `standard` fields to configure SMTP settings and the sender identity; Better Auth
+     * integrations merge omitted fields, while Legacy Stack Auth integrations require all six
+     * standard fields on each update. Returns the updated email provider configuration.
      *
-     * Updates the email provider configuration for the specified branch's Neon Auth integration. The email provider
-     * handles transactional messages such as verification emails and password reset links. Partial `standard` updates —
-     * omitting fields to keep their stored values — are supported only for Better Auth integrations, which merge
-     * omitted fields server-side. Legacy Stack Auth integrations do not merge and require all six `standard` fields
-     * (`host`, `port`, `username`,…
+     * Updates the email provider configuration for the specified branch's Neon Auth integration.
+     * The email provider handles transactional messages such as verification emails and password
+     * reset links. Partial `standard` updates — omitting fields to keep their stored values — are
+     * supported only for Better Auth integrations, which merge omitted fields server-side. Legacy
+     * Stack Auth integrations do not merge and require all six `standard` fields (`host`, `port`,
+     * `username`,…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -132,20 +149,28 @@ internal object AuthUpdateAuthEmailProviderOperation {
         projectId: String,
         branchId: String,
         body: NeonAuthEmailServerConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailServerConfigResponse {
-        return updateAuthEmailProviderWithRawResponse(clientConfig, projectId, branchId, body, options).data
+        return updateAuthEmailProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                body,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthEmailProvider], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateAuthEmailProvider], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthEmailProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         body: NeonAuthEmailServerConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailServerConfigResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -161,7 +186,7 @@ internal object AuthUpdateAuthEmailProviderOperation {
                 body = body,
                 operationId = "updateAuthEmailProvider",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

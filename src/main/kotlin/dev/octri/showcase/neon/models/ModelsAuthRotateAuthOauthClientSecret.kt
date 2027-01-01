@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class NeonAuthOAuthClientSecret(
-    /**
-     * The OAuth client ID.
-     */
+    /** The OAuth client ID. */
     @JsonProperty("client_id") val clientId: String,
-    /**
-     * The new client secret. Shown only once.
-     */
-    @JsonProperty("client_secret") val clientSecret: String
+    /** The new client secret. Shown only once. */
+    @JsonProperty("client_secret") val clientSecret: String,
 ) : SdkResource()

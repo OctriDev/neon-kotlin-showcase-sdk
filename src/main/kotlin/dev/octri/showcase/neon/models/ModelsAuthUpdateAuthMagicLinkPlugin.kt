@@ -7,16 +7,10 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class NeonAuthMagicLinkConfigUpdate(
-    /**
-     * Whether to enable the magic link plugin.
-     */
+    /** Whether to enable the magic link plugin. */
     val enabled: Boolean? = null,
-    /**
-     * Minutes until the magic link expires.
-     */
+    /** Minutes until the magic link expires. */
     @JsonProperty("expires_in") val expiresIn: Int? = null,
-    /**
-     * When true, sign-up via magic link is disabled.
-     */
-    @JsonProperty("disable_sign_up") val disableSignUp: Boolean? = null
+    /** When true, sign-up via magic link is disabled. */
+    @JsonProperty("disable_sign_up") val disableSignUp: Boolean? = null,
 ) : SdkResource()

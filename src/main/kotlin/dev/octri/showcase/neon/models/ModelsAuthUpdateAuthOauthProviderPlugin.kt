@@ -7,37 +7,29 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class NeonAuthOAuthProviderConfigUpdate(
-    /**
-     * Whether the OAuth provider plugin is enabled.
-     */
+    /** Whether the OAuth provider plugin is enabled. */
     val enabled: Boolean? = null,
-    /**
-     * URL of the page that authorization requests redirect to for sign-in.
-     */
+    /** URL of the page that authorization requests redirect to for sign-in. */
     @JsonProperty("login_page") val loginPage: String? = null,
-    /**
-     * URL of the page that authorization requests redirect to for consent.
-     */
+    /** URL of the page that authorization requests redirect to for consent. */
     @JsonProperty("consent_page") val consentPage: String? = null,
     /**
-     * MCP resource configuration. When provided, `resource` is required and the stored MCP configuration is replaced as
-     * a whole.
+     * MCP resource configuration. When provided, `resource` is required and the stored MCP
+     * configuration is replaced as a whole.
      */
     val mcp: NeonAuthOAuthProviderMcpUpdate? = null,
     /**
      * Protected resources that clients can be linked to. When provided, replaces the stored list.
      */
-    val resources: List<NeonAuthOAuthProviderResource>? = null
+    val resources: List<NeonAuthOAuthProviderResource>? = null,
 ) : SdkResource()
 
 data class NeonAuthOAuthProviderMcpUpdate(
-    /**
-     * The MCP server URL that dynamically registered clients are linked to.
-     */
+    /** The MCP server URL that dynamically registered clients are linked to. */
     val resource: String,
     /**
-     * Whether MCP clients may register themselves via dynamic client registration (RFC 7591). When omitted, the stored
-     * value is kept.
+     * Whether MCP clients may register themselves via dynamic client registration (RFC 7591). When
+     * omitted, the stored value is kept.
      */
-    @JsonProperty("dynamic_registration") val dynamicRegistration: Boolean? = null
+    @JsonProperty("dynamic_registration") val dynamicRegistration: Boolean? = null,
 ) : SdkResource()

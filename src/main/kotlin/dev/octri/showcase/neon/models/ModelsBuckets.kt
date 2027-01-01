@@ -10,33 +10,31 @@ import dev.octri.showcase.neon.SdkResource
 import java.time.OffsetDateTime
 
 data class Bucket(
-    /**
-     * The bucket name (unique within a branch).
-     */
+    /** The bucket name (unique within a branch). */
     val name: String,
     /**
-     * Controls anonymous access to objects in the bucket. - `private`: all reads and writes require authenticated
-     * requests (default). - `public_read`: anonymous `GetObject`/`HeadObject` requests succeed; listing, writes, and
-     * deletes still require authenticated requests.
+     * Controls anonymous access to objects in the bucket. - `private`: all reads and writes require
+     * authenticated requests (default). - `public_read`: anonymous `GetObject`/`HeadObject`
+     * requests succeed; listing, writes, and deletes still require authenticated requests.
      */
     @JsonProperty("access_level") val accessLevel: BucketAccessLevel,
     /**
-     * When the bucket was created. For a bucket inherited from an ancestor branch this is the ancestor's creation time
-     * (the branch fork never re-creates the bucket).
+     * When the bucket was created. For a bucket inherited from an ancestor branch this is the
+     * ancestor's creation time (the branch fork never re-creates the bucket).
      */
-    @JsonProperty("created_at") val createdAt: OffsetDateTime
+    @JsonProperty("created_at") val createdAt: OffsetDateTime,
 ) : SdkResource()
 
 /**
- * Controls anonymous access to objects in the bucket. - `private`: all reads and writes require authenticated requests
- * (default). - `public_read`: anonymous `GetObject`/`HeadObject` requests succeed; listing, writes, and deletes still
- * require authenticated requests.
+ * Controls anonymous access to objects in the bucket. - `private`: all reads and writes require
+ * authenticated requests (default). - `public_read`: anonymous `GetObject`/`HeadObject` requests
+ * succeed; listing, writes, and deletes still require authenticated requests.
  */
-class BucketAccessLevel private constructor(
-    @get:JsonValue val value: String,
-) {
+class BucketAccessLevel private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean = other is BucketAccessLevel && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -45,31 +43,31 @@ class BucketAccessLevel private constructor(
         @JvmField val PUBLIC_READ = BucketAccessLevel("public_read")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BucketAccessLevel(value)
+        @JvmStatic
+        fun fromValue(value: String) = BucketAccessLevel(value)
     }
 }
 
 data class BucketCreateRequest(
-    /**
-     * The bucket name.
-     */
+    /** The bucket name. */
     val name: String,
     /**
      * Access level for the bucket. Defaults to `private`. Set to `public_read` to allow anonymous
      * `GetObject`/`HeadObject` on objects in this bucket.
      */
-    @JsonProperty("access_level") val accessLevel: BucketCreateRequestAccessLevelEnum? = null
+    @JsonProperty("access_level") val accessLevel: BucketCreateRequestAccessLevelEnum? = null,
 ) : SdkResource()
 
 /**
- * Access level for the bucket. Defaults to `private`. Set to `public_read` to allow anonymous `GetObject`/`HeadObject`
- * on objects in this bucket.
+ * Access level for the bucket. Defaults to `private`. Set to `public_read` to allow anonymous
+ * `GetObject`/`HeadObject` on objects in this bucket.
  */
-class BucketCreateRequestAccessLevelEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is BucketCreateRequestAccessLevelEnum && value == other.value
+class BucketCreateRequestAccessLevelEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is BucketCreateRequestAccessLevelEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -78,96 +76,86 @@ class BucketCreateRequestAccessLevelEnum private constructor(
         @JvmField val PUBLIC_READ = BucketCreateRequestAccessLevelEnum("public_read")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = BucketCreateRequestAccessLevelEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = BucketCreateRequestAccessLevelEnum(value)
     }
 }
 
 data class BucketObject(
-    /**
-     * The full object key.
-     */
+    /** The full object key. */
     val key: String,
-    /**
-     * The object size in bytes.
-     */
+    /** The object size in bytes. */
     val size: Long,
-    /**
-     * The time the object was last modified.
-     */
+    /** The time the object was last modified. */
     @JsonProperty("last_modified") val lastModified: OffsetDateTime,
-    /**
-     * The object's entity tag (content hash).
-     */
-    val etag: String
+    /** The object's entity tag (content hash). */
+    val etag: String,
 ) : SdkResource()
 
 data class BucketObjectsDeletePrefixResponse(
     /**
-     * The number of objects soft-deleted under the prefix. 0 when no live object matched the prefix on this branch.
+     * The number of objects soft-deleted under the prefix. 0 when no live object matched the prefix
+     * on this branch.
      */
     val deleted: Long
 ) : SdkResource()
 
 data class BucketObjectsListResponse(
     /**
-     * Common prefixes (folder names) collapsed under the requested `delimiter`. Empty when no `delimiter` was supplied.
+     * Common prefixes (folder names) collapsed under the requested `delimiter`. Empty when no
+     * `delimiter` was supplied.
      */
     val folders: List<String>,
-    /**
-     * Objects whose keys did not collapse into a folder.
-     */
+    /** Objects whose keys did not collapse into a folder. */
     val objects: List<BucketObject>,
-    /**
-     * The prefix that was applied to this listing (echoed back).
-     */
+    /** The prefix that was applied to this listing (echoed back). */
     val prefix: String,
-    /**
-     * True when more results exist beyond this page.
-     */
+    /** True when more results exist beyond this page. */
     @JsonProperty("is_truncated") val isTruncated: Boolean,
     /**
-     * Pagination cursor to pass as `cursor` on the next request. Empty when the listing is not truncated.
+     * Pagination cursor to pass as `cursor` on the next request. Empty when the listing is not
+     * truncated.
      */
-    @JsonProperty("next_cursor") val nextCursor: String? = null
+    @JsonProperty("next_cursor") val nextCursor: String? = null,
 ) : SdkResource()
 
-data class BucketResponse(
-    val bucket: Bucket
-) : SdkResource()
+data class BucketResponse(val bucket: Bucket) : SdkResource()
 
-data class BucketsListResponse(
-    val buckets: List<Bucket>
-) : SdkResource()
+data class BucketsListResponse(val buckets: List<Bucket>) : SdkResource()
 
 /**
- * Options for the presigned URL. The `operation` selects upload (`PUT`) or download (`GET`); the remaining fields are
- * optional.
+ * Options for the presigned URL. The `operation` selects upload (`PUT`) or download (`GET`); the
+ * remaining fields are optional.
  */
 data class PresignRequest(
     /**
-     * The transfer direction. `upload` returns a presigned `PUT` URL; `download` returns a presigned `GET` URL.
+     * The transfer direction. `upload` returns a presigned `PUT` URL; `download` returns a
+     * presigned `GET` URL.
      */
     val operation: PresignRequestOperationEnum,
     /**
-     * The `Content-Type` to bind into the signed request. Only meaningful for `upload`: when set, the caller MUST send
-     * the same `Content-Type` header on the `PUT`, and the value is echoed back in the response `headers`. Ignored for
-     * `download`.
+     * The `Content-Type` to bind into the signed request. Only meaningful for `upload`: when set,
+     * the caller MUST send the same `Content-Type` header on the `PUT`, and the value is echoed
+     * back in the response `headers`. Ignored for `download`.
      */
     @JsonProperty("content_type") val contentType: String? = null,
     /**
-     * How long the presigned URL stays valid, in seconds. Defaults to 900 (15 minutes); capped at 604800 (7 days).
+     * How long the presigned URL stays valid, in seconds. Defaults to 900 (15 minutes); capped at
+     * 604800 (7 days).
      */
-    @JsonProperty("expires_in_seconds") val expiresInSeconds: Long? = null
+    @JsonProperty("expires_in_seconds") val expiresInSeconds: Long? = null,
 ) : SdkResource()
 
 /**
- * The transfer direction. `upload` returns a presigned `PUT` URL; `download` returns a presigned `GET` URL.
+ * The transfer direction. `upload` returns a presigned `PUT` URL; `download` returns a presigned
+ * `GET` URL.
  */
-class PresignRequestOperationEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is PresignRequestOperationEnum && value == other.value
+class PresignRequestOperationEnum private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is PresignRequestOperationEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -176,26 +164,24 @@ class PresignRequestOperationEnum private constructor(
         @JvmField val DOWNLOAD = PresignRequestOperationEnum("download")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = PresignRequestOperationEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = PresignRequestOperationEnum(value)
     }
 }
 
 data class PresignResponse(
     /**
-     * The presigned URL. Transfer the object bytes by issuing `method url` with the returned `headers`.
+     * The presigned URL. Transfer the object bytes by issuing `method url` with the returned
+     * `headers`.
      */
     val url: String,
-    /**
-     * The HTTP method to use against `url`: `PUT` for an upload, `GET` for a download.
-     */
+    /** The HTTP method to use against `url`: `PUT` for an upload, `GET` for a download. */
     val method: String,
     /**
-     * Headers the caller MUST send verbatim on the request (e.g. `Content-Type` when it was signed on an upload). May
-     * be empty.
+     * Headers the caller MUST send verbatim on the request (e.g. `Content-Type` when it was signed
+     * on an upload). May be empty.
      */
     val headers: Map<String, String>,
-    /**
-     * When the presigned URL stops being valid.
-     */
-    @JsonProperty("expires_at") val expiresAt: OffsetDateTime
+    /** When the presigned URL stops being valid. */
+    @JsonProperty("expires_at") val expiresAt: OffsetDateTime,
 ) : SdkResource()

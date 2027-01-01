@@ -33,17 +33,16 @@ import dev.octri.showcase.neon.models.VPCEndpointsResponse
 
 internal object ProjectMethodsGetProjectAdvisorSecurityIssuesOperation {
     /**
-     * Analyzes the database for security and performance issues. Returns a list of issues categorized by severity
-     * (ERROR, WARN, INFO). Requires read access to the project and Data API enabled.
+     * Analyzes the database for security and performance issues. Returns a list of issues
+     * categorized by severity (ERROR, WARN, INFO). Requires read access to the project and Data API
+     * enabled.
      *
      * @param projectId Neon project ID
-     * @param branchId Branch ID to analyze. If not specified, the project's default
-     *   branch is used.
-     * @param databaseName Database name to analyze. Required if branch has multiple
-     *   databases.
+     * @param branchId Branch ID to analyze. If not specified, the project's default branch is used.
+     * @param databaseName Database name to analyze. Required if branch has multiple databases.
      * @param category Filter issues by category
-     * @param minSeverity Minimum severity level to include. For example, WARN
-     *   returns WARN and ERROR issues, excluding INFO.
+     * @param minSeverity Minimum severity level to include. For example, WARN returns WARN and
+     *   ERROR issues, excluding INFO.
      */
     fun getProjectAdvisorSecurityIssues(
         clientConfig: ClientConfig,
@@ -52,22 +51,23 @@ internal object ProjectMethodsGetProjectAdvisorSecurityIssuesOperation {
         databaseName: String? = null,
         category: AdvisorCategory? = null,
         minSeverity: GetProjectAdvisorSecurityIssuesMinSeverity? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectMethods.GetProjectAdvisorSecurityIssuesResponse {
         return getProjectAdvisorSecurityIssuesWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            databaseName,
-            category,
-            minSeverity,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                category,
+                minSeverity,
+                options,
+            )
+            .data
     }
 
     /**
-     * [getProjectAdvisorSecurityIssues], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getProjectAdvisorSecurityIssues], returning the [SdkResponse] envelope: status code,
+     * headers, request ID and latency.
      */
     fun getProjectAdvisorSecurityIssuesWithRawResponse(
         clientConfig: ClientConfig,
@@ -76,7 +76,7 @@ internal object ProjectMethodsGetProjectAdvisorSecurityIssuesOperation {
         databaseName: String? = null,
         category: AdvisorCategory? = null,
         minSeverity: GetProjectAdvisorSecurityIssuesMinSeverity? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectMethods.GetProjectAdvisorSecurityIssuesResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -90,15 +90,16 @@ internal object ProjectMethodsGetProjectAdvisorSecurityIssuesOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/advisors",
                 config = clientConfig,
-                query = mapOf(
-                    "branch_id" to SdkClient.queryValue(branchId),
-                    "database_name" to SdkClient.queryValue(databaseName),
-                    "category" to SdkClient.queryValue(category),
-                    "min_severity" to SdkClient.queryValue(minSeverity)
-                ),
+                query =
+                    mapOf(
+                        "branch_id" to SdkClient.queryValue(branchId),
+                        "database_name" to SdkClient.queryValue(databaseName),
+                        "category" to SdkClient.queryValue(category),
+                        "min_severity" to SdkClient.queryValue(minSeverity),
+                    ),
                 operationId = "getProjectAdvisorSecurityIssues",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -106,23 +107,22 @@ internal object ProjectMethodsGetProjectAdvisorSecurityIssuesOperation {
 
 internal object ProjectMethodsListProjectsOperation {
     /**
-     * Retrieves a list of projects for the specified organization. If using a personal API key, include the `org_id`
-     * parameter to specify which organization to work with. If using an org API key, `org_id` is automatically inferred
-     * from the key. For more information, see Manage organizations using the Neon API and Manage projects.
+     * Retrieves a list of projects for the specified organization. If using a personal API key,
+     * include the `org_id` parameter to specify which organization to work with. If using an org
+     * API key, `org_id` is automatically inferred from the key. For more information, see Manage
+     * organizations using the Neon API and Manage projects.
      *
-     * @param cursor Specify the cursor value from the previous response to retrieve
-     *   the next batch of projects.
-     * @param limit Specify a value from 1 to 400 to limit number of projects in the
-     *   response.
-     * @param search Search by project `name` or `id`. You can specify partial `name`
-     *   or `id` values to filter results.
+     * @param cursor Specify the cursor value from the previous response to retrieve the next batch
+     *   of projects.
+     * @param limit Specify a value from 1 to 400 to limit number of projects in the response.
+     * @param search Search by project `name` or `id`. You can specify partial `name` or `id` values
+     *   to filter results.
      * @param orgId Search for projects by `org_id`.
-     * @param timeout Specify an explicit timeout in milliseconds to limit response
-     *   delay. After timing out, the incomplete list of project data fetched so far
-     *   will be returned. Projects still being fetched when the timeout occurred are
-     *   listed in the "unavailable" attribute of the response. If not specified, an
-     *   implicit implementation defined timeout is chosen with the same behaviour as
-     *   above
+     * @param timeout Specify an explicit timeout in milliseconds to limit response delay. After
+     *   timing out, the incomplete list of project data fetched so far will be returned. Projects
+     *   still being fetched when the timeout occurred are listed in the "unavailable" attribute of
+     *   the response. If not specified, an implicit implementation defined timeout is chosen with
+     *   the same behaviour as above
      * @param recoverable Show only deleted projects within the recovery window.
      */
     fun listProjects(
@@ -133,21 +133,25 @@ internal object ProjectMethodsListProjectsOperation {
         orgId: String? = null,
         timeout: Long? = null,
         recoverable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListProjectsResponse {
         return listProjectsWithRawResponse(
-            clientConfig,
-            cursor,
-            limit,
-            search,
-            orgId,
-            timeout,
-            recoverable,
-            options
-        ).data
+                clientConfig,
+                cursor,
+                limit,
+                search,
+                orgId,
+                timeout,
+                recoverable,
+                options,
+            )
+            .data
     }
 
-    /** [listProjects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjects], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listProjectsWithRawResponse(
         clientConfig: ClientConfig,
         cursor: String? = null,
@@ -156,7 +160,7 @@ internal object ProjectMethodsListProjectsOperation {
         orgId: String? = null,
         timeout: Long? = null,
         recoverable: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListProjectsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 400.0))
@@ -167,7 +171,11 @@ internal object ProjectMethodsListProjectsOperation {
         }
 
         if (timeout != null) {
-            Validation.validateRange("timeout", timeout, Validation.RangeOpts(min = 100.0, max = 30000.0))
+            Validation.validateRange(
+                "timeout",
+                timeout,
+                Validation.RangeOpts(min = 100.0, max = 30000.0),
+            )
         }
 
         return SdkClient.request<ListProjectsResponse>(
@@ -175,17 +183,18 @@ internal object ProjectMethodsListProjectsOperation {
                 "GET",
                 "/projects",
                 config = clientConfig,
-                query = mapOf(
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "limit" to SdkClient.queryValue(limit),
-                    "search" to SdkClient.queryValue(search),
-                    "org_id" to SdkClient.queryValue(orgId),
-                    "timeout" to SdkClient.queryValue(timeout),
-                    "recoverable" to SdkClient.queryValue(recoverable)
-                ),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                        "search" to SdkClient.queryValue(search),
+                        "org_id" to SdkClient.queryValue(orgId),
+                        "timeout" to SdkClient.queryValue(timeout),
+                        "recoverable" to SdkClient.queryValue(recoverable),
+                    ),
                 operationId = "listProjects",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -193,28 +202,32 @@ internal object ProjectMethodsListProjectsOperation {
 
 internal object ProjectMethodsCreateProjectOperation {
     /**
-     * Creates a Neon project within an organization. If using a personal API key, include the `org_id` parameter to
-     * specify which organization to create the project in. If using an org API key, `org_id` is automatically inferred
-     * from the key. Plan limits define how many projects you can create. For more information, see Manage projects. You
-     * can specify a region and Postgres version in the request body. Neon supports Postgres 14 through 18, with 19
+     * Creates a Neon project within an organization. If using a personal API key, include the
+     * `org_id` parameter to specify which organization to create the project in. If using an org
+     * API key, `org_id` is automatically inferred from the key. Plan limits define how many
+     * projects you can create. For more information, see Manage projects. You can specify a region
+     * and Postgres version in the request body. Neon supports Postgres 14 through 18, with 19
      * rolling out to enabled regions.…
      *
-     * @param project Configuration for the new project, including name, region, and
-     *   Postgres compute and storage settings.
+     * @param project Configuration for the new project, including name, region, and Postgres
+     *   compute and storage settings.
      */
     fun createProject(
         clientConfig: ClientConfig,
         project: ProjectMethods.ProjectCreateRequestProject,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateProjectResponse {
         return createProjectWithRawResponse(clientConfig, project, options).data
     }
 
-    /** [createProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createProject], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun createProjectWithRawResponse(
         clientConfig: ClientConfig,
         project: ProjectMethods.ProjectCreateRequestProject,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateProjectResponse> {
         return SdkClient.request<CreateProjectResponse>(
             SdkClient.RequestSpec(
@@ -224,7 +237,7 @@ internal object ProjectMethodsCreateProjectOperation {
                 body = SdkClient.bodyMap("project" to project),
                 operationId = "createProject",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -232,19 +245,18 @@ internal object ProjectMethodsCreateProjectOperation {
 
 internal object ProjectMethodsListSharedProjectsOperation {
     /**
-     * Retrieves a list of projects shared with your Neon account. For more information, see Manage projects.
+     * Retrieves a list of projects shared with your Neon account. For more information, see Manage
+     * projects.
      *
-     * @param cursor Specify the cursor value from the previous response to get the
-     *   next batch of projects.
-     * @param limit Specify a value from 1 to 400 to limit number of projects in the
-     *   response.
+     * @param cursor Specify the cursor value from the previous response to get the next batch of
+     *   projects.
+     * @param limit Specify a value from 1 to 400 to limit number of projects in the response.
      * @param search Search query by name or id.
-     * @param timeout Specify an explicit timeout in milliseconds to limit response
-     *   delay. After timing out, the incomplete list of project data fetched so far
-     *   will be returned. Projects still being fetched when the timeout occurred are
-     *   listed in the "unavailable" attribute of the response. If not specified, an
-     *   implicit implementation defined timeout is chosen with the same behaviour as
-     *   above
+     * @param timeout Specify an explicit timeout in milliseconds to limit response delay. After
+     *   timing out, the incomplete list of project data fetched so far will be returned. Projects
+     *   still being fetched when the timeout occurred are listed in the "unavailable" attribute of
+     *   the response. If not specified, an implicit implementation defined timeout is chosen with
+     *   the same behaviour as above
      */
     fun listSharedProjects(
         clientConfig: ClientConfig,
@@ -252,26 +264,41 @@ internal object ProjectMethodsListSharedProjectsOperation {
         limit: Long? = null,
         search: String? = null,
         timeout: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListSharedProjectsResponse {
-        return listSharedProjectsWithRawResponse(clientConfig, cursor, limit, search, timeout, options).data
+        return listSharedProjectsWithRawResponse(
+                clientConfig,
+                cursor,
+                limit,
+                search,
+                timeout,
+                options,
+            )
+            .data
     }
 
-    /** [listSharedProjects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listSharedProjects], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun listSharedProjectsWithRawResponse(
         clientConfig: ClientConfig,
         cursor: String? = null,
         limit: Long? = null,
         search: String? = null,
         timeout: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListSharedProjectsResponse> {
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 400.0))
         }
 
         if (timeout != null) {
-            Validation.validateRange("timeout", timeout, Validation.RangeOpts(min = 100.0, max = 30000.0))
+            Validation.validateRange(
+                "timeout",
+                timeout,
+                Validation.RangeOpts(min = 100.0, max = 30000.0),
+            )
         }
 
         return SdkClient.request<ListSharedProjectsResponse>(
@@ -279,15 +306,16 @@ internal object ProjectMethodsListSharedProjectsOperation {
                 "GET",
                 "/projects/shared",
                 config = clientConfig,
-                query = mapOf(
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "limit" to SdkClient.queryValue(limit),
-                    "search" to SdkClient.queryValue(search),
-                    "timeout" to SdkClient.queryValue(timeout)
-                ),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                        "search" to SdkClient.queryValue(search),
+                        "timeout" to SdkClient.queryValue(timeout),
+                    ),
                 operationId = "listSharedProjects",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -295,20 +323,28 @@ internal object ProjectMethodsListSharedProjectsOperation {
 
 internal object ProjectMethodsGetProjectOperation {
     /**
-     * Retrieves information about the specified project. Returned details include the project settings, compute
-     * configuration, history retention, owner information, and current usage metrics.
+     * Retrieves information about the specified project. Returned details include the project
+     * settings, compute configuration, history retention, owner information, and current usage
+     * metrics.
      *
      * @param projectId The Neon project ID
      */
-    fun getProject(clientConfig: ClientConfig, projectId: String, options: RequestOptions? = null): ProjectResponse {
+    fun getProject(
+        clientConfig: ClientConfig,
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ProjectResponse {
         return getProjectWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [getProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProject], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -319,7 +355,7 @@ internal object ProjectMethodsGetProjectOperation {
                 config = clientConfig,
                 operationId = "getProject",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -327,12 +363,13 @@ internal object ProjectMethodsGetProjectOperation {
 
 internal object ProjectMethodsUpdateProjectOperation {
     /**
-     * Updates configurable properties of a Neon project, including its name, project settings, default endpoint
-     * settings, and history retention period. Supply the required `project` object and include only the properties you
-     * want to change. The response includes the updated project and any operations associated with the update.
+     * Updates configurable properties of a Neon project, including its name, project settings,
+     * default endpoint settings, and history retention period. Supply the required `project` object
+     * and include only the properties you want to change. The response includes the updated project
+     * and any operations associated with the update.
      *
-     * Updates the specified project. Configurable properties include the project name, default compute settings,
-     * history retention period, and IP allowlist.
+     * Updates the specified project. Configurable properties include the project name, default
+     * compute settings, history retention period, and IP allowlist.
      *
      * @param projectId The Neon project ID
      */
@@ -340,17 +377,20 @@ internal object ProjectMethodsUpdateProjectOperation {
         clientConfig: ClientConfig,
         projectId: String,
         project: ProjectMethods.ProjectUpdateRequestProject,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateProjectResponse {
         return updateProjectWithRawResponse(clientConfig, projectId, project, options).data
     }
 
-    /** [updateProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateProject], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun updateProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         project: ProjectMethods.ProjectUpdateRequestProject,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateProjectResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -362,7 +402,7 @@ internal object ProjectMethodsUpdateProjectOperation {
                 body = SdkClient.bodyMap("project" to project),
                 operationId = "updateProject",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -370,21 +410,28 @@ internal object ProjectMethodsUpdateProjectOperation {
 
 internal object ProjectMethodsDeleteProjectOperation {
     /**
-     * Deletes the specified project and all its endpoints, branches, databases, and users. Deleted projects can be
-     * recovered within 7 days using `POST /projects/{project_id}/recover`. To list recoverable projects, use `GET
-     * /projects?recoverable=true`.
+     * Deletes the specified project and all its endpoints, branches, databases, and users. Deleted
+     * projects can be recovered within 7 days using `POST /projects/{project_id}/recover`. To list
+     * recoverable projects, use `GET /projects?recoverable=true`.
      *
      * @param projectId The Neon project ID
      */
-    fun deleteProject(clientConfig: ClientConfig, projectId: String, options: RequestOptions? = null): ProjectResponse {
+    fun deleteProject(
+        clientConfig: ClientConfig,
+        projectId: String,
+        options: RequestOptions? = null,
+    ): ProjectResponse {
         return deleteProjectWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [deleteProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteProject], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun deleteProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -395,7 +442,7 @@ internal object ProjectMethodsDeleteProjectOperation {
                 config = clientConfig,
                 operationId = "deleteProject",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -403,25 +450,28 @@ internal object ProjectMethodsDeleteProjectOperation {
 
 internal object ProjectMethodsRecoverProjectOperation {
     /**
-     * Recovers a deleted project within the 7-day deletion recovery period. Restores branches, endpoints, settings, and
-     * connection strings. Some integrations require manual reconfiguration after recovery. To list recoverable
-     * projects, use `GET /projects?recoverable=true`.
+     * Recovers a deleted project within the 7-day deletion recovery period. Restores branches,
+     * endpoints, settings, and connection strings. Some integrations require manual reconfiguration
+     * after recovery. To list recoverable projects, use `GET /projects?recoverable=true`.
      *
      * @param projectId The Neon project ID
      */
     fun recoverProject(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectRecoverResponse {
         return recoverProjectWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [recoverProject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [recoverProject], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun recoverProjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectRecoverResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -432,7 +482,7 @@ internal object ProjectMethodsRecoverProjectOperation {
                 config = clientConfig,
                 operationId = "recoverProject",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -440,25 +490,29 @@ internal object ProjectMethodsRecoverProjectOperation {
 
 internal object ProjectMethodsListProjectPermissionsOperation {
     /**
-     * Lists users who have access to a project, including each permission ID, the granted-to email address, and the
-     * grant date. Use the permission ID to identify a specific project access grant when you need to revoke it.
+     * Lists users who have access to a project, including each permission ID, the granted-to email
+     * address, and the grant date. Use the permission ID to identify a specific project access
+     * grant when you need to revoke it.
      *
-     * Retrieves details about users who have access to the project, including the permission `id`, the granted-to email
-     * address, and the date project access was granted.
+     * Retrieves details about users who have access to the project, including the permission `id`,
+     * the granted-to email address, and the date project access was granted.
      */
     fun listProjectPermissions(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectPermissions {
         return listProjectPermissionsWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [listProjectPermissions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectPermissions], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listProjectPermissionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectPermissions> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -470,7 +524,7 @@ internal object ProjectMethodsListProjectPermissionsOperation {
                 config = clientConfig,
                 operationId = "listProjectPermissions",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -478,9 +532,9 @@ internal object ProjectMethodsListProjectPermissionsOperation {
 
 internal object ProjectMethodsGrantProjectPermissionOperation {
     /**
-     * Grants project access to the account associated with an email address. Supply the recipient's `email` in the
-     * request body to create a project permission. The response includes the new permission's identifier and grant
-     * details.
+     * Grants project access to the account associated with an email address. Supply the recipient's
+     * `email` in the request body to create a project permission. The response includes the new
+     * permission's identifier and grant details.
      *
      * Grants project access to the account associated with the specified email address.
      *
@@ -490,17 +544,20 @@ internal object ProjectMethodsGrantProjectPermissionOperation {
         clientConfig: ClientConfig,
         projectId: String,
         email: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectPermission {
         return grantProjectPermissionWithRawResponse(clientConfig, projectId, email, options).data
     }
 
-    /** [grantProjectPermission], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [grantProjectPermission], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun grantProjectPermissionWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         email: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectPermission> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -516,7 +573,7 @@ internal object ProjectMethodsGrantProjectPermissionOperation {
                 body = SdkClient.bodyMap("email" to email),
                 operationId = "grantProjectPermission",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -524,18 +581,18 @@ internal object ProjectMethodsGrantProjectPermissionOperation {
 
 internal object ProjectMethodsListProjectMembersOperation {
     /**
-     * Lists organization members and their project roles for an organization-owned project. The members shown depend on
-     * the authenticated user's access: VIEWER and EDITOR see members with effective project access, while ADMIN also
-     * sees unassigned organization members. Use `limit` and the response's `pagination.next` cursor to retrieve
-     * subsequent pages.
+     * Lists organization members and their project roles for an organization-owned project. The
+     * members shown depend on the authenticated user's access: VIEWER and EDITOR see members with
+     * effective project access, while ADMIN also sees unassigned organization members. Use `limit`
+     * and the response's `pagination.next` cursor to retrieve subsequent pages.
      *
-     * Lists organization members and their per-project roles for an org-owned project. Returns 404 when the project is
-     * not org-owned, per-project role management is disabled, or the caller has no access. Callers with VIEWER or
-     * EDITOR see members with effective project access. Callers with ADMIN also see unassigned org members.
+     * Lists organization members and their per-project roles for an org-owned project. Returns 404
+     * when the project is not org-owned, per-project role management is disabled, or the caller has
+     * no access. Callers with VIEWER or EDITOR see members with effective project access. Callers
+     * with ADMIN also see unassigned org members.
      *
-     * @param cursor A cursor to use in pagination. A cursor defines your place in
-     *   the data list. Include `response.pagination.next` in subsequent API calls to
-     *   fetch next page of the list.
+     * @param cursor A cursor to use in pagination. A cursor defines your place in the data list.
+     *   Include `response.pagination.next` in subsequent API calls to fetch next page of the list.
      * @param limit The maximum number of members to return in the response
      */
     fun listProjectMembers(
@@ -543,18 +600,22 @@ internal object ProjectMethodsListProjectMembersOperation {
         projectId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectMembers {
-        return listProjectMembersWithRawResponse(clientConfig, projectId, cursor, limit, options).data
+        return listProjectMembersWithRawResponse(clientConfig, projectId, cursor, limit, options)
+            .data
     }
 
-    /** [listProjectMembers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listProjectMembers], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun listProjectMembersWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectMembers> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -567,10 +628,14 @@ internal object ProjectMethodsListProjectMembersOperation {
                 "GET",
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/members",
                 config = clientConfig,
-                query = mapOf("cursor" to SdkClient.queryValue(cursor), "limit" to SdkClient.queryValue(limit)),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listProjectMembers",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -578,15 +643,15 @@ internal object ProjectMethodsListProjectMembersOperation {
 
 internal object ProjectMethodsSetProjectMemberRoleOperation {
     /**
-     * Sets or updates an organization's member's explicit role on a project. Provide `role` as `viewer`, `editor`, or
-     * `admin` to set the corresponding project permission. If the authenticated user is demoting themself, set
-     * `confirm_self_demotion` to true.
+     * Sets or updates an organization's member's explicit role on a project. Provide `role` as
+     * `viewer`, `editor`, or `admin` to set the corresponding project permission. If the
+     * authenticated user is demoting themself, set `confirm_self_demotion` to true.
      *
-     * Idempotently sets or updates the explicit project grant of the specified org member. Self-demotion requires
-     * `confirm_self_demotion=true`.
+     * Idempotently sets or updates the explicit project grant of the specified org member.
+     * Self-demotion requires `confirm_self_demotion=true`.
      *
-     * @param role Per-project role. `viewer` maps to `VIEWER`, `editor` maps to
-     *   `EDITOR`, and `admin` maps to `ADMIN`.
+     * @param role Per-project role. `viewer` maps to `VIEWER`, `editor` maps to `EDITOR`, and
+     *   `admin` maps to `ADMIN`.
      */
     fun setProjectMemberRole(
         clientConfig: ClientConfig,
@@ -594,26 +659,30 @@ internal object ProjectMethodsSetProjectMemberRoleOperation {
         memberId: String,
         role: ProjectRole,
         confirmSelfDemotion: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectMemberRoleResponse {
         return setProjectMemberRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            memberId,
-            role,
-            confirmSelfDemotion,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                memberId,
+                role,
+                confirmSelfDemotion,
+                options,
+            )
+            .data
     }
 
-    /** [setProjectMemberRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [setProjectMemberRole], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun setProjectMemberRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         memberId: String,
         role: ProjectRole,
         confirmSelfDemotion: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectMemberRoleResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -625,12 +694,11 @@ internal object ProjectMethodsSetProjectMemberRoleOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/members" +
                     "/${SdkClient.encodePathSegment(memberId, name = "member_id")}/role",
                 config = clientConfig,
-                query = mapOf("confirm_self_demotion" to
-                        SdkClient.queryValue(confirmSelfDemotion)),
+                query = mapOf("confirm_self_demotion" to SdkClient.queryValue(confirmSelfDemotion)),
                 body = SdkClient.bodyMap("role" to role),
                 operationId = "setProjectMemberRole",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -638,38 +706,42 @@ internal object ProjectMethodsSetProjectMemberRoleOperation {
 
 internal object ProjectMethodsRemoveProjectMemberRoleOperation {
     /**
-     * Removes an organization's member's explicit role on a project. The member's organization-role default project
-     * permission continues to apply, and the operation is a no-op if no explicit role exists. If removing your own role
-     * would remove your effective management access, confirm the change with `confirm_self_lockout`.
+     * Removes an organization's member's explicit role on a project. The member's organization-role
+     * default project permission continues to apply, and the operation is a no-op if no explicit
+     * role exists. If removing your own role would remove your effective management access, confirm
+     * the change with `confirm_self_lockout`.
      *
-     * Idempotently removes the explicit project grant. The member's organization-role default project permission still
-     * applies. Self-DELETE requires `confirm_self_lockout=true` when effective manage access would be lost.
+     * Idempotently removes the explicit project grant. The member's organization-role default
+     * project permission still applies. Self-DELETE requires `confirm_self_lockout=true` when
+     * effective manage access would be lost.
      */
     fun removeProjectMemberRole(
         clientConfig: ClientConfig,
         projectId: String,
         memberId: String,
         confirmSelfLockout: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectMemberRoleResponse {
         return removeProjectMemberRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            memberId,
-            confirmSelfLockout,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                memberId,
+                confirmSelfLockout,
+                options,
+            )
+            .data
     }
 
     /**
-     * [removeProjectMemberRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [removeProjectMemberRole], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun removeProjectMemberRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         memberId: String,
         confirmSelfLockout: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectMemberRoleResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -681,11 +753,10 @@ internal object ProjectMethodsRemoveProjectMemberRoleOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/members" +
                     "/${SdkClient.encodePathSegment(memberId, name = "member_id")}/role",
                 config = clientConfig,
-                query = mapOf("confirm_self_lockout" to
-                        SdkClient.queryValue(confirmSelfLockout)),
+                query = mapOf("confirm_self_lockout" to SdkClient.queryValue(confirmSelfLockout)),
                 operationId = "removeProjectMemberRole",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -693,30 +764,37 @@ internal object ProjectMethodsRemoveProjectMemberRoleOperation {
 
 internal object ProjectMethodsRevokeProjectPermissionOperation {
     /**
-     * Revokes a user's access to a project using the ID of the access permission. Retrieve the permission ID by listing
-     * project access, then provide it with the project identifier. The response includes the permission's grant and
-     * revocation details.
+     * Revokes a user's access to a project using the ID of the access permission. Retrieve the
+     * permission ID by listing project access, then provide it with the project identifier. The
+     * response includes the permission's grant and revocation details.
      *
-     * Revokes project access from the user associated with the specified permission `id`. You can retrieve a user's
-     * permission `id` by listing project access.
+     * Revokes project access from the user associated with the specified permission `id`. You can
+     * retrieve a user's permission `id` by listing project access.
      */
     fun revokeProjectPermission(
         clientConfig: ClientConfig,
         projectId: String,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectPermission {
-        return revokeProjectPermissionWithRawResponse(clientConfig, projectId, permissionId, options).data
+        return revokeProjectPermissionWithRawResponse(
+                clientConfig,
+                projectId,
+                permissionId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [revokeProjectPermission], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [revokeProjectPermission], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun revokeProjectPermissionWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         permissionId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectPermission> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -729,7 +807,7 @@ internal object ProjectMethodsRevokeProjectPermissionOperation {
                 config = clientConfig,
                 operationId = "revokeProjectPermission",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -737,31 +815,31 @@ internal object ProjectMethodsRevokeProjectPermissionOperation {
 
 internal object ProjectMethodsGetAvailablePreloadLibrariesOperation {
     /**
-     * Lists the shared preload libraries available for the specified project's Postgres version. Use the list to choose
-     * libraries for the project's `settings.preload_libraries` configuration; activating these libraries requires a
-     * compute restart.
+     * Lists the shared preload libraries available for the specified project's Postgres version.
+     * Use the list to choose libraries for the project's `settings.preload_libraries`
+     * configuration; activating these libraries requires a compute restart.
      *
-     * Returns the shared preload libraries available for the specified project's Postgres version. Shared preload
-     * libraries are Postgres extensions that require the `shared_preload_libraries` setting and a compute restart to
-     * activate. Use this list to determine which libraries can be enabled in the project's `settings.preload_libraries`
-     * configuration.
+     * Returns the shared preload libraries available for the specified project's Postgres version.
+     * Shared preload libraries are Postgres extensions that require the `shared_preload_libraries`
+     * setting and a compute restart to activate. Use this list to determine which libraries can be
+     * enabled in the project's `settings.preload_libraries` configuration.
      */
     fun getAvailablePreloadLibraries(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): AvailablePreloadLibraries {
         return getAvailablePreloadLibrariesWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [getAvailablePreloadLibraries], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [getAvailablePreloadLibraries], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun getAvailablePreloadLibrariesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<AvailablePreloadLibraries> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -773,7 +851,7 @@ internal object ProjectMethodsGetAvailablePreloadLibrariesOperation {
                 config = clientConfig,
                 operationId = "getAvailablePreloadLibraries",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -781,32 +859,39 @@ internal object ProjectMethodsGetAvailablePreloadLibrariesOperation {
 
 internal object ProjectMethodsCreateProjectTransferRequestOperation {
     /**
-     * Creates a transfer request for the specified project. The request expires after a set period. To accept the
-     * request, the recipient calls `PUT /projects/{project_id}/transfer_requests/{request_id}` or uses the Neon Console
-     * claim link. The optional `ru` parameter redirects the recipient after acceptance.
+     * Creates a transfer request for the specified project. The request expires after a set period.
+     * To accept the request, the recipient calls `PUT
+     * /projects/{project_id}/transfer_requests/{request_id}` or uses the Neon Console claim link.
+     * The optional `ru` parameter redirects the recipient after acceptance.
      *
      * @param projectId The Neon project ID
-     * @param ttlSeconds Number of seconds the transfer request stays valid before it
-     *   expires. Defaults to 86400 (24 hours).
+     * @param ttlSeconds Number of seconds the transfer request stays valid before it expires.
+     *   Defaults to 86400 (24 hours).
      */
     fun createProjectTransferRequest(
         clientConfig: ClientConfig,
         projectId: String,
         ttlSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectTransferRequestResponse {
-        return createProjectTransferRequestWithRawResponse(clientConfig, projectId, ttlSeconds, options).data
+        return createProjectTransferRequestWithRawResponse(
+                clientConfig,
+                projectId,
+                ttlSeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [createProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun createProjectTransferRequestWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         ttlSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectTransferRequestResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -819,7 +904,7 @@ internal object ProjectMethodsCreateProjectTransferRequestOperation {
                 body = SdkClient.bodyMap("ttl_seconds" to SdkClient.omitIfNull(ttlSeconds)),
                 operationId = "createProjectTransferRequest",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -827,35 +912,42 @@ internal object ProjectMethodsCreateProjectTransferRequestOperation {
 
 internal object ProjectMethodsAcceptProjectTransferRequestOperation {
     /**
-     * Accepts a transfer request for the specified project, transferring it to the specified organization or user. If
-     * org_id is not passed, the project will be transferred to the current user or organization account.
+     * Accepts a transfer request for the specified project, transferring it to the specified
+     * organization or user. If org_id is not passed, the project will be transferred to the current
+     * user or organization account.
      *
      * @param projectId The Neon project ID
      * @param requestId The Neon project transfer request ID
-     * @param orgId The Neon organization ID to transfer the project to. If not
-     *   provided, the project will be transferred to the current user or organization
-     *   account.
+     * @param orgId The Neon organization ID to transfer the project to. If not provided, the
+     *   project will be transferred to the current user or organization account.
      */
     fun acceptProjectTransferRequest(
         clientConfig: ClientConfig,
         projectId: String,
         requestId: String,
         orgId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return acceptProjectTransferRequestWithRawResponse(clientConfig, projectId, requestId, orgId, options).data
+        return acceptProjectTransferRequestWithRawResponse(
+                clientConfig,
+                projectId,
+                requestId,
+                orgId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [acceptProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [acceptProjectTransferRequest], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun acceptProjectTransferRequestWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         requestId: String,
         orgId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -876,10 +968,11 @@ internal object ProjectMethodsAcceptProjectTransferRequestOperation {
                 operationId = "acceptProjectTransferRequest",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf(
-                    "406" to AcceptProjectTransferRequestSatisfiesPlanError::class.java,
-                    "default" to GeneralError::class.java
-                )
+                errors =
+                    mapOf(
+                        "406" to AcceptProjectTransferRequestSatisfiesPlanError::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
@@ -887,24 +980,27 @@ internal object ProjectMethodsAcceptProjectTransferRequestOperation {
 
 internal object ProjectMethodsGetProjectJWKSOperation {
     /**
-     * Returns the JWKS URLs available for verifying JWTs used as the authentication mechanism for the specified
-     * project.
+     * Returns the JWKS URLs available for verifying JWTs used as the authentication mechanism for
+     * the specified project.
      *
      * @param projectId The Neon project ID
      */
     fun getProjectJwks(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ProjectJWKSResponse {
         return getProjectJwksWithRawResponse(clientConfig, projectId, options).data
     }
 
-    /** [getProjectJwks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getProjectJwks], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getProjectJwksWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ProjectJWKSResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -915,7 +1011,7 @@ internal object ProjectMethodsGetProjectJWKSOperation {
                 config = clientConfig,
                 operationId = "getProjectJwks",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -923,26 +1019,25 @@ internal object ProjectMethodsGetProjectJWKSOperation {
 
 internal object ProjectMethodsAddProjectJWKSOperation {
     /**
-     * Adds a JWKS URL to the specified project for verifying JWTs used as the authentication mechanism. The URL must be
-     * a valid HTTPS URL that returns a JSON Web Key Set. The `provider_name` field allows you to specify which
-     * authentication provider you're using (e.g., Clerk, Auth0, AWS Cognito). The `branch_id` scopes the JWKS URL to
-     * specific branches; if not specified, it applies to all branches. The `role_names` scopes the URL to specific
-     * roles; if not specified, default roles…
+     * Adds a JWKS URL to the specified project for verifying JWTs used as the authentication
+     * mechanism. The URL must be a valid HTTPS URL that returns a JSON Web Key Set. The
+     * `provider_name` field allows you to specify which authentication provider you're using (e.g.,
+     * Clerk, Auth0, AWS Cognito). The `branch_id` scopes the JWKS URL to specific branches; if not
+     * specified, it applies to all branches. The `role_names` scopes the URL to specific roles; if
+     * not specified, default roles…
      *
      * @param projectId The Neon project ID
      * @param jwksUrl URL of the provider's JWKS endpoint used to verify JWTs.
-     * @param providerName The name of the authentication provider (e.g., Clerk,
-     *   Stytch, Auth0)
+     * @param providerName The name of the authentication provider (e.g., Clerk, Stytch, Auth0)
      * @param branchId The Neon branch ID. Returned as `id` from `GET
      *   /projects/{project_id}/branches`.
-     * @param jwtAudience Expected `aud` claim in incoming JWTs. When set, tokens
-     *   with a different audience are rejected; tokens with no audience are still
-     *   accepted. Omit to skip audience validation.
-     * @param roleNames Deprecated. The roles the JWKS should be mapped to. By
-     *   default, the JWKS is mapped to the `authenticator`, `authenticated`, and
-     *   `anonymous` roles.
-     * @param skipRoleCreation Deprecated. Only used with Neon RLS. If true, role
-     *   creation is skipped.
+     * @param jwtAudience Expected `aud` claim in incoming JWTs. When set, tokens with a different
+     *   audience are rejected; tokens with no audience are still accepted. Omit to skip audience
+     *   validation.
+     * @param roleNames Deprecated. The roles the JWKS should be mapped to. By default, the JWKS is
+     *   mapped to the `authenticator`, `authenticated`, and `anonymous` roles.
+     * @param skipRoleCreation Deprecated. Only used with Neon RLS. If true, role creation is
+     *   skipped.
      */
     fun addProjectJwks(
         clientConfig: ClientConfig,
@@ -953,22 +1048,26 @@ internal object ProjectMethodsAddProjectJWKSOperation {
         jwtAudience: String? = null,
         roleNames: List<String>? = null,
         skipRoleCreation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JWKSCreationOperation {
         return addProjectJwksWithRawResponse(
-            clientConfig,
-            projectId,
-            jwksUrl,
-            providerName,
-            branchId,
-            jwtAudience,
-            roleNames,
-            skipRoleCreation,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                jwksUrl,
+                providerName,
+                branchId,
+                jwtAudience,
+                roleNames,
+                skipRoleCreation,
+                options,
+            )
+            .data
     }
 
-    /** [addProjectJwks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [addProjectJwks], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun addProjectJwksWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -978,7 +1077,7 @@ internal object ProjectMethodsAddProjectJWKSOperation {
         jwtAudience: String? = null,
         roleNames: List<String>? = null,
         skipRoleCreation: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<JWKSCreationOperation> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -987,7 +1086,11 @@ internal object ProjectMethodsAddProjectJWKSOperation {
         }
 
         if (roleNames != null) {
-            Validation.validateItems("role_names", roleNames, Validation.LengthOpts(min = 0, max = 10))
+            Validation.validateItems(
+                "role_names",
+                roleNames,
+                Validation.LengthOpts(min = 0, max = 10),
+            )
         }
 
         return SdkClient.request<JWKSCreationOperation>(
@@ -995,17 +1098,18 @@ internal object ProjectMethodsAddProjectJWKSOperation {
                 "POST",
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}/jwks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "jwks_url" to jwksUrl,
-                    "provider_name" to providerName,
-                    "branch_id" to SdkClient.omitIfNull(branchId),
-                    "jwt_audience" to SdkClient.omitIfNull(jwtAudience),
-                    "role_names" to SdkClient.omitIfNull(roleNames),
-                    "skip_role_creation" to
-                            SdkClient.omitIfNull(skipRoleCreation)),
+                body =
+                    SdkClient.bodyMap(
+                        "jwks_url" to jwksUrl,
+                        "provider_name" to providerName,
+                        "branch_id" to SdkClient.omitIfNull(branchId),
+                        "jwt_audience" to SdkClient.omitIfNull(jwtAudience),
+                        "role_names" to SdkClient.omitIfNull(roleNames),
+                        "skip_role_creation" to SdkClient.omitIfNull(skipRoleCreation),
+                    ),
                 operationId = "addProjectJwks",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1013,8 +1117,8 @@ internal object ProjectMethodsAddProjectJWKSOperation {
 
 internal object ProjectMethodsDeleteProjectJWKSOperation {
     /**
-     * Removes the specified JWKS URL from the project. JWTs signed by keys from the removed URL can no longer
-     * authenticate to the project's endpoints.
+     * Removes the specified JWKS URL from the project. JWTs signed by keys from the removed URL can
+     * no longer authenticate to the project's endpoints.
      *
      * @param projectId The Neon project ID
      * @param jwksId The JWKS ID
@@ -1023,17 +1127,20 @@ internal object ProjectMethodsDeleteProjectJWKSOperation {
         clientConfig: ClientConfig,
         projectId: String,
         jwksId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): JWKS {
         return deleteProjectJwksWithRawResponse(clientConfig, projectId, jwksId, options).data
     }
 
-    /** [deleteProjectJwks], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteProjectJwks], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun deleteProjectJwksWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         jwksId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<JWKS> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1045,7 +1152,7 @@ internal object ProjectMethodsDeleteProjectJWKSOperation {
                 config = clientConfig,
                 operationId = "deleteProjectJwks",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1053,18 +1160,19 @@ internal object ProjectMethodsDeleteProjectJWKSOperation {
 
 internal object ProjectMethodsGetConnectionURIOperation {
     /**
-     * Retrieves a connection URI for the specified database. The URI uses the standard PostgreSQL connection string
-     * format. Set `pooled=true` to include the `-pooler` suffix for a connection pooler URI.
+     * Retrieves a connection URI for the specified database. The URI uses the standard PostgreSQL
+     * connection string format. Set `pooled=true` to include the `-pooler` suffix for a connection
+     * pooler URI.
      *
      * @param projectId The Neon project ID
      * @param databaseName The database name
      * @param roleName The role name
-     * @param branchId The branch ID. Defaults to your project's default `branch_id`
-     *   if not specified.
-     * @param endpointId The endpoint ID. Defaults to the read-write `endpoint_id`
-     *   associated with the `branch_id` if not specified.
-     * @param pooled Adds the `-pooler` option to the connection URI when set to
-     *   `true`, creating a pooled connection URI.
+     * @param branchId The branch ID. Defaults to your project's default `branch_id` if not
+     *   specified.
+     * @param endpointId The endpoint ID. Defaults to the read-write `endpoint_id` associated with
+     *   the `branch_id` if not specified.
+     * @param pooled Adds the `-pooler` option to the connection URI when set to `true`, creating a
+     *   pooled connection URI.
      */
     fun getConnectionUri(
         clientConfig: ClientConfig,
@@ -1074,21 +1182,25 @@ internal object ProjectMethodsGetConnectionURIOperation {
         branchId: String? = null,
         endpointId: String? = null,
         pooled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ConnectionURIResponse {
         return getConnectionUriWithRawResponse(
-            clientConfig,
-            projectId,
-            databaseName,
-            roleName,
-            branchId,
-            endpointId,
-            pooled,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                databaseName,
+                roleName,
+                branchId,
+                endpointId,
+                pooled,
+                options,
+            )
+            .data
     }
 
-    /** [getConnectionUri], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getConnectionUri], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun getConnectionUriWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -1097,7 +1209,7 @@ internal object ProjectMethodsGetConnectionURIOperation {
         branchId: String? = null,
         endpointId: String? = null,
         pooled: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ConnectionURIResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1115,16 +1227,17 @@ internal object ProjectMethodsGetConnectionURIOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/connection_uri",
                 config = clientConfig,
-                query = mapOf(
-                    "database_name" to SdkClient.queryValue(databaseName),
-                    "role_name" to SdkClient.queryValue(roleName),
-                    "branch_id" to SdkClient.queryValue(branchId),
-                    "endpoint_id" to SdkClient.queryValue(endpointId),
-                    "pooled" to SdkClient.queryValue(pooled)
-                ),
+                query =
+                    mapOf(
+                        "database_name" to SdkClient.queryValue(databaseName),
+                        "role_name" to SdkClient.queryValue(roleName),
+                        "branch_id" to SdkClient.queryValue(branchId),
+                        "endpoint_id" to SdkClient.queryValue(endpointId),
+                        "pooled" to SdkClient.queryValue(pooled),
+                    ),
                 operationId = "getConnectionUri",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1139,18 +1252,19 @@ internal object ProjectMethodsListProjectVPCEndpointsOperation {
     fun listProjectVpcEndpoints(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): VPCEndpointsResponse {
         return listProjectVpcEndpointsWithRawResponse(clientConfig, projectId, options).data
     }
 
     /**
-     * [listProjectVpcEndpoints], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listProjectVpcEndpoints], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listProjectVpcEndpointsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<VPCEndpointsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1162,7 +1276,7 @@ internal object ProjectMethodsListProjectVPCEndpointsOperation {
                 config = clientConfig,
                 operationId = "listProjectVpcEndpoints",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1170,34 +1284,43 @@ internal object ProjectMethodsListProjectVPCEndpointsOperation {
 
 internal object ProjectMethodsAssignProjectVPCEndpointOperation {
     /**
-     * Sets or updates a VPC endpoint restriction for a Neon project. When a VPC endpoint restriction is set, the
-     * project only accepts connections from the specified VPC. A VPC endpoint can be set as a restriction only after it
-     * is assigned to the parent organization of the Neon project.
+     * Sets or updates a VPC endpoint restriction for a Neon project. When a VPC endpoint
+     * restriction is set, the project only accepts connections from the specified VPC. A VPC
+     * endpoint can be set as a restriction only after it is assigned to the parent organization of
+     * the Neon project.
      *
      * @param projectId The Neon project ID
      * @param vpcEndpointId The VPC endpoint ID
-     * @param label Human-readable name for the VPC endpoint assignment, used to
-     *   identify it within the organization.
+     * @param label Human-readable name for the VPC endpoint assignment, used to identify it within
+     *   the organization.
      */
     fun assignProjectVpcEndpoint(
         clientConfig: ClientConfig,
         projectId: String,
         vpcEndpointId: String,
         label: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return assignProjectVpcEndpointWithRawResponse(clientConfig, projectId, vpcEndpointId, label, options).data
+        return assignProjectVpcEndpointWithRawResponse(
+                clientConfig,
+                projectId,
+                vpcEndpointId,
+                label,
+                options,
+            )
+            .data
     }
 
     /**
-     * [assignProjectVpcEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [assignProjectVpcEndpoint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun assignProjectVpcEndpointWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         vpcEndpointId: String,
         label: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1212,7 +1335,7 @@ internal object ProjectMethodsAssignProjectVPCEndpointOperation {
                 operationId = "assignProjectVpcEndpoint",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -1229,19 +1352,26 @@ internal object ProjectMethodsDeleteProjectVPCEndpointOperation {
         clientConfig: ClientConfig,
         projectId: String,
         vpcEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteProjectVpcEndpointWithRawResponse(clientConfig, projectId, vpcEndpointId, options).data
+        return deleteProjectVpcEndpointWithRawResponse(
+                clientConfig,
+                projectId,
+                vpcEndpointId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteProjectVpcEndpoint], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [deleteProjectVpcEndpoint], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteProjectVpcEndpointWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         vpcEndpointId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -1255,7 +1385,7 @@ internal object ProjectMethodsDeleteProjectVPCEndpointOperation {
                 operationId = "deleteProjectVpcEndpoint",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

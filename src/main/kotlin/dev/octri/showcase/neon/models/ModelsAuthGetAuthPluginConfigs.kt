@@ -6,43 +6,32 @@ package dev.octri.showcase.neon.models
 import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
-/**
- * Aggregated plugin configurations for Neon Auth
- */
+/** Aggregated plugin configurations for Neon Auth */
 data class NeonAuthPluginConfigs(
     /**
-     * Configuration for the Neon Auth organization plugin, which enables user organizations within the authentication
-     * system. This is distinct from a Neon platform organization.
+     * Configuration for the Neon Auth organization plugin, which enables user organizations within
+     * the authentication system. This is distinct from a Neon platform organization.
      */
     val organization: NeonAuthOrganizationConfig? = null,
-    /**
-     * Configuration for passwordless magic-link email authentication.
-     */
+    /** Configuration for passwordless magic-link email authentication. */
     @JsonProperty("magic_link") val magicLink: NeonAuthMagicLinkConfig? = null,
-    /**
-     * Configuration for the phone number authentication plugin.
-     */
+    /** Configuration for the phone number authentication plugin. */
     @JsonProperty("phone_number") val phoneNumber: NeonAuthPhoneNumberConfig? = null,
     /**
-     * Configuration for the OAuth provider plugin, which lets Neon Auth act as an OAuth authorization server for your
-     * own clients.
+     * Configuration for the OAuth provider plugin, which lets Neon Auth act as an OAuth
+     * authorization server for your own clients.
      */
     @JsonProperty("oauth_provider") val oauthProvider: NeonAuthOAuthProviderConfig? = null,
-    /**
-     * Email server configuration used to send authentication emails.
-     */
+    /** Email server configuration used to send authentication emails. */
     @JsonProperty("email_provider") val emailProvider: NeonAuthEmailServerConfigResponse? = null,
-    /**
-     * Configuration for email and password authentication.
-     */
-    @JsonProperty("email_and_password") val emailAndPassword: NeonAuthEmailAndPasswordConfig? = null,
-    /**
-     * OAuth provider configurations enabled for this auth setup.
-     */
+    /** Configuration for email and password authentication. */
+    @JsonProperty("email_and_password")
+    val emailAndPassword: NeonAuthEmailAndPasswordConfig? = null,
+    /** OAuth provider configurations enabled for this auth setup. */
     @JsonProperty("oauth_providers") val oauthProviders: List<NeonAuthOauthProvider>? = null,
     /**
-     * Permits authentication requests from localhost origins when true. Intended for local development; disable in
-     * production environments.
+     * Permits authentication requests from localhost origins when true. Intended for local
+     * development; disable in production environments.
      */
-    @JsonProperty("allow_localhost") val allowLocalhost: Boolean? = null
+    @JsonProperty("allow_localhost") val allowLocalhost: Boolean? = null,
 ) : SdkResource()

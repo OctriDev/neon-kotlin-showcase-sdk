@@ -17,7 +17,8 @@ import dev.octri.showcase.neon.models.NeonAuthOAuthClientType
 
 internal object AuthListAuthOAuthClientsOperation {
     /**
-     * Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets are never returned.
+     * Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets
+     * are never returned.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -26,17 +27,20 @@ internal object AuthListAuthOAuthClientsOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNeonAuthOAuthClientsResponse {
         return listAuthOAuthClientsWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listAuthOAuthClients], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listAuthOAuthClients], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listAuthOAuthClientsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNeonAuthOAuthClientsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -51,7 +55,7 @@ internal object AuthListAuthOAuthClientsOperation {
                 config = clientConfig,
                 operationId = "listAuthOAuthClients",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -59,19 +63,19 @@ internal object AuthListAuthOAuthClientsOperation {
 
 internal object AuthCreateAuthOAuthClientOperation {
     /**
-     * Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential` clients the response
-     * includes the `client_secret`, which is shown only once. Every entry in `resources` must be configured on the
-     * OAuth provider plugin.
+     * Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential`
+     * clients the response includes the `client_secret`, which is shown only once. Every entry in
+     * `resources` must be configured on the OAuth provider plugin.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param name Display name of the client.
-     * @param redirectUris Redirect URIs the client may use. Must be https, or http
-     *   on loopback hosts when localhost is allowed.
-     * @param type Confidential clients authenticate with a client secret. Public
-     *   clients have no secret.
-     * @param resources Identifiers of the protected resources to link the client to.
-     *   Each must be configured on the OAuth provider plugin.
+     * @param redirectUris Redirect URIs the client may use. Must be https, or http on loopback
+     *   hosts when localhost is allowed.
+     * @param type Confidential clients authenticate with a client secret. Public clients have no
+     *   secret.
+     * @param resources Identifiers of the protected resources to link the client to. Each must be
+     *   configured on the OAuth provider plugin.
      * @param skipConsent Whether to skip the consent prompt for this client.
      */
     fun createAuthOAuthClient(
@@ -83,22 +87,26 @@ internal object AuthCreateAuthOAuthClientOperation {
         type: NeonAuthOAuthClientType,
         resources: List<String>,
         skipConsent: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClientCreated {
         return createAuthOAuthClientWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            name,
-            redirectUris,
-            type,
-            resources,
-            skipConsent,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                name,
+                redirectUris,
+                type,
+                resources,
+                skipConsent,
+                options,
+            )
+            .data
     }
 
-    /** [createAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun createAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -108,7 +116,7 @@ internal object AuthCreateAuthOAuthClientOperation {
         type: NeonAuthOAuthClientType,
         resources: List<String>,
         skipConsent: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClientCreated> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -116,7 +124,11 @@ internal object AuthCreateAuthOAuthClientOperation {
 
         Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 100))
 
-        Validation.validateItems("redirect_uris", redirectUris, Validation.LengthOpts(min = 1, max = 10))
+        Validation.validateItems(
+            "redirect_uris",
+            redirectUris,
+            Validation.LengthOpts(min = 1, max = 10),
+        )
 
         Validation.validateItems("resources", resources, Validation.LengthOpts(min = 1, max = 11))
 
@@ -127,16 +139,17 @@ internal object AuthCreateAuthOAuthClientOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/oauth-provider/clients",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to name,
-                    "redirect_uris" to redirectUris,
-                    "type" to type,
-                    "resources" to resources,
-                    "skip_consent" to SdkClient.omitIfNull(skipConsent)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "redirect_uris" to redirectUris,
+                        "type" to type,
+                        "resources" to resources,
+                        "skip_consent" to SdkClient.omitIfNull(skipConsent),
+                    ),
                 operationId = "createAuthOAuthClient",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -144,8 +157,8 @@ internal object AuthCreateAuthOAuthClientOperation {
 
 internal object AuthGetAuthOAuthClientOperation {
     /**
-     * Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client secret is never
-     * returned.
+     * Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client
+     * secret is never returned.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -156,18 +169,28 @@ internal object AuthGetAuthOAuthClientOperation {
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClient {
-        return getAuthOAuthClientWithRawResponse(clientConfig, projectId, branchId, clientId, options).data
+        return getAuthOAuthClientWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                options,
+            )
+            .data
     }
 
-    /** [getAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun getAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClient> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -186,7 +209,7 @@ internal object AuthGetAuthOAuthClientOperation {
                 config = clientConfig,
                 operationId = "getAuthOAuthClient",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -194,19 +217,19 @@ internal object AuthGetAuthOAuthClientOperation {
 
 internal object AuthUpdateAuthOAuthClientOperation {
     /**
-     * Updates an OAuth client. Only the fields provided in the request body are updated. A provided `resources` list
-     * replaces the client's stored list. The client `type` cannot be changed.
+     * Updates an OAuth client. Only the fields provided in the request body are updated. A provided
+     * `resources` list replaces the client's stored list. The client `type` cannot be changed.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param clientId The OAuth client ID
      * @param name Display name of the client.
-     * @param redirectUris Redirect URIs the client may use. When provided, replaces
-     *   the stored list.
+     * @param redirectUris Redirect URIs the client may use. When provided, replaces the stored
+     *   list.
      * @param skipConsent Whether to skip the consent prompt for this client.
      * @param disabled Whether the client is disabled.
-     * @param resources Identifiers of the protected resources to link the client to.
-     *   When provided, replaces the stored list.
+     * @param resources Identifiers of the protected resources to link the client to. When provided,
+     *   replaces the stored list.
      */
     fun updateAuthOAuthClient(
         clientConfig: ClientConfig,
@@ -218,23 +241,27 @@ internal object AuthUpdateAuthOAuthClientOperation {
         skipConsent: Boolean? = null,
         disabled: Boolean? = null,
         resources: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClient {
         return updateAuthOAuthClientWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            clientId,
-            name,
-            redirectUris,
-            skipConsent,
-            disabled,
-            resources,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                name,
+                redirectUris,
+                skipConsent,
+                disabled,
+                resources,
+                options,
+            )
+            .data
     }
 
-    /** [updateAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun updateAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -245,7 +272,7 @@ internal object AuthUpdateAuthOAuthClientOperation {
         skipConsent: Boolean? = null,
         disabled: Boolean? = null,
         resources: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClient> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -274,16 +301,17 @@ internal object AuthUpdateAuthOAuthClientOperation {
                     "/oauth-provider/clients" +
                     "/${SdkClient.encodePathSegment(clientId, name = "client_id")}",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "name" to SdkClient.omitIfNull(name),
-                    "redirect_uris" to SdkClient.omitIfNull(redirectUris),
-                    "skip_consent" to SdkClient.omitIfNull(skipConsent),
-                    "disabled" to SdkClient.omitIfNull(disabled),
-                    "resources" to SdkClient.omitIfNull(resources)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to SdkClient.omitIfNull(name),
+                        "redirect_uris" to SdkClient.omitIfNull(redirectUris),
+                        "skip_consent" to SdkClient.omitIfNull(skipConsent),
+                        "disabled" to SdkClient.omitIfNull(disabled),
+                        "resources" to SdkClient.omitIfNull(resources),
+                    ),
                 operationId = "updateAuthOAuthClient",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -302,18 +330,28 @@ internal object AuthDeleteAuthOAuthClientOperation {
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteAuthOAuthClientWithRawResponse(clientConfig, projectId, branchId, clientId, options).data
+        return deleteAuthOAuthClientWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                options,
+            )
+            .data
     }
 
-    /** [deleteAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteAuthOAuthClient], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun deleteAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -333,7 +371,7 @@ internal object AuthDeleteAuthOAuthClientOperation {
                 operationId = "deleteAuthOAuthClient",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -341,8 +379,8 @@ internal object AuthDeleteAuthOAuthClientOperation {
 
 internal object AuthRotateAuthOAuthClientSecretOperation {
     /**
-     * Generates a new secret for a confidential OAuth client and invalidates the previous one. The new secret is shown
-     * only once.
+     * Generates a new secret for a confidential OAuth client and invalidates the previous one. The
+     * new secret is shown only once.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -353,21 +391,28 @@ internal object AuthRotateAuthOAuthClientSecretOperation {
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClientSecret {
-        return rotateAuthOAuthClientSecretWithRawResponse(clientConfig, projectId, branchId, clientId, options).data
+        return rotateAuthOAuthClientSecretWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [rotateAuthOAuthClientSecret], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [rotateAuthOAuthClientSecret], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun rotateAuthOAuthClientSecretWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClientSecret> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -386,7 +431,7 @@ internal object AuthRotateAuthOAuthClientSecretOperation {
                 config = clientConfig,
                 operationId = "rotateAuthOAuthClientSecret",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

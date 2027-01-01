@@ -9,53 +9,42 @@ import java.time.OffsetDateTime
 
 data class AnnotationCreateValueRequest(
     /**
-     * A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit
-     * reference). Maximum 50 entries.
+     * A free-form map of string key-value pairs for attaching metadata to a resource (for example,
+     * a git commit reference). Maximum 50 entries.
      */
     @JsonProperty("annotation_value") val annotationValue: AnnotationValueData? = null
 ) : SdkResource()
 
 data class AnnotationData(
-    /**
-     * Resource that this annotation is attached to.
-     */
+    /** Resource that this annotation is attached to. */
     @JsonProperty("object") val `object`: AnnotationObjectData,
     /**
-     * A free-form map of string key-value pairs for attaching metadata to a resource (for example, a git commit
-     * reference). Maximum 50 entries.
+     * A free-form map of string key-value pairs for attaching metadata to a resource (for example,
+     * a git commit reference). Maximum 50 entries.
      */
     val value: AnnotationValueData,
-    /**
-     * Timestamp when the annotation was created, in RFC 3339 format (UTC).
-     */
+    /** Timestamp when the annotation was created, in RFC 3339 format (UTC). */
     @JsonProperty("created_at") val createdAt: OffsetDateTime? = null,
-    /**
-     * Timestamp of the most recent update to the annotation, in RFC 3339 format (UTC).
-     */
-    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null
+    /** Timestamp of the most recent update to the annotation, in RFC 3339 format (UTC). */
+    @JsonProperty("updated_at") val updatedAt: OffsetDateTime? = null,
 ) : SdkResource()
 
 data class AnnotationObjectData(
-    /**
-     * Kind of resource the annotation is attached to, for example "branch" or "endpoint".
-     */
+    /** Kind of resource the annotation is attached to, for example "branch" or "endpoint". */
     val type: String,
-    /**
-     * The annotated object's ID.
-     */
-    val id: String
+    /** The annotated object's ID. */
+    val id: String,
 ) : SdkResource()
 
 data class AnnotationResponse(
-    /**
-     * Annotation data associated with the annotated object.
-     */
+    /** Annotation data associated with the annotated object. */
     val annotation: AnnotationData
 ) : SdkResource()
 
 data class AnnotationsMapResponse(
     /**
-     * Map of annotations keyed by resource identifier, where each value contains the annotation data for that resource.
+     * Map of annotations keyed by resource identifier, where each value contains the annotation
+     * data for that resource.
      */
     val annotations: Map<String, AnnotationData>
 ) : SdkResource()

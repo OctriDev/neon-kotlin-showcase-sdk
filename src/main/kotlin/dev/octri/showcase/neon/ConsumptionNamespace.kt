@@ -12,9 +12,9 @@ import java.time.OffsetDateTime
 
 class ConsumptionNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Retrieves consumption metrics for Scale, Business, and Enterprise plan projects. History begins at the time of
-     * upgrade. Results are ordered by time in ascending order (oldest to newest). Issuing a call to this API does not
-     * wake a project's compute endpoint.
+     * Retrieves consumption metrics for Scale, Business, and Enterprise plan projects. History
+     * begins at the time of upgrade. Results are ordered by time in ascending order (oldest to
+     * newest). Issuing a call to this API does not wake a project's compute endpoint.
      */
     fun getHistoryPerProject(
         from: OffsetDateTime,
@@ -26,7 +26,7 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
         orgId: String? = null,
         includeV1Metrics: Boolean? = null,
         metrics: ConsumptionHistoryQueryMetrics? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConsumptionHistoryPerProjectResponse {
         return dev.octri.showcase.neon.methods.Consumption.getConsumptionHistoryPerProject(
             clientConfig,
@@ -39,16 +39,17 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
             orgId,
             includeV1Metrics,
             metrics,
-            options
+            options,
         )
     }
 
     /**
-     * Returns consumption metrics for up to `limit` projects per page. If `project_ids` is omitted, projects in the
-     * organization are included across pages (use `cursor`). If `project_ids` is provided, the response is limited to
-     * those projects (up to 100). Available for accounts on Launch, Scale, Agent, Business, and Enterprise plans.
-     * History starts when the account upgrades to an eligible plan. The `metrics` query parameter is required.
-     * Supported values: `compute_unit_seconds`,…
+     * Returns consumption metrics for up to `limit` projects per page. If `project_ids` is omitted,
+     * projects in the organization are included across pages (use `cursor`). If `project_ids` is
+     * provided, the response is limited to those projects (up to 100). Available for accounts on
+     * Launch, Scale, Agent, Business, and Enterprise plans. History starts when the account
+     * upgrades to an eligible plan. The `metrics` query parameter is required. Supported values:
+     * `compute_unit_seconds`,…
      */
     fun getHistoryPerProjectV2(
         from: OffsetDateTime,
@@ -59,7 +60,7 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         limit: Long? = null,
         projectIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConsumptionHistoryPerProjectV2Response {
         return dev.octri.showcase.neon.methods.Consumption.getConsumptionHistoryPerProjectV2(
             clientConfig,
@@ -71,15 +72,16 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
             cursor,
             limit,
             projectIds,
-            options
+            options,
         )
     }
 
     /**
-     * Returns consumption metrics for each branch across one or more projects listed in `project_ids` (1 to 100
-     * projects). Available for accounts on paid usage-based Launch, Scale, Agent, and Enterprise plans. History starts
-     * when the account first ingests branch-level consumption data. The `metrics` query parameter is required. Only
-     * these six values are supported on this endpoint: `compute_unit_seconds`, `root_branch_bytes_month`,
+     * Returns consumption metrics for each branch across one or more projects listed in
+     * `project_ids` (1 to 100 projects). Available for accounts on paid usage-based Launch, Scale,
+     * Agent, and Enterprise plans. History starts when the account first ingests branch-level
+     * consumption data. The `metrics` query parameter is required. Only these six values are
+     * supported on this endpoint: `compute_unit_seconds`, `root_branch_bytes_month`,
      * `child_branch_bytes_month`,…
      */
     fun getHistoryPerBranchV2(
@@ -92,7 +94,7 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
         cursor: String? = null,
         limit: Long? = null,
         branchIds: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): GetConsumptionHistoryPerBranchV2Response {
         return dev.octri.showcase.neon.methods.Consumption.getConsumptionHistoryPerBranchV2(
             clientConfig,
@@ -105,19 +107,25 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
             cursor,
             limit,
             branchIds,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [ConsumptionNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [ConsumptionNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Retrieves consumption metrics for Scale, Business, and Enterprise plan projects. History begins at the time
-         * of upgrade. Results are ordered by time in ascending order (oldest to newest). Issuing a call to this API
-         * does not wake a project's compute endpoint.
+         * Retrieves consumption metrics for Scale, Business, and Enterprise plan projects. History
+         * begins at the time of upgrade. Results are ordered by time in ascending order (oldest to
+         * newest). Issuing a call to this API does not wake a project's compute endpoint.
          */
         fun getHistoryPerProject(
             from: OffsetDateTime,
@@ -129,28 +137,30 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
             orgId: String? = null,
             includeV1Metrics: Boolean? = null,
             metrics: ConsumptionHistoryQueryMetrics? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetConsumptionHistoryPerProjectResponse> {
-            return dev.octri.showcase.neon.methods.Consumption.getConsumptionHistoryPerProjectWithRawResponse(
-                clientConfig,
-                from,
-                to,
-                granularity,
-                cursor,
-                limit,
-                projectIds,
-                orgId,
-                includeV1Metrics,
-                metrics,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Consumption
+                .getConsumptionHistoryPerProjectWithRawResponse(
+                    clientConfig,
+                    from,
+                    to,
+                    granularity,
+                    cursor,
+                    limit,
+                    projectIds,
+                    orgId,
+                    includeV1Metrics,
+                    metrics,
+                    options,
+                )
         }
 
         /**
-         * Returns consumption metrics for up to `limit` projects per page. If `project_ids` is omitted, projects in the
-         * organization are included across pages (use `cursor`). If `project_ids` is provided, the response is limited
-         * to those projects (up to 100). Available for accounts on Launch, Scale, Agent, Business, and Enterprise
-         * plans. History starts when the account upgrades to an eligible plan. The `metrics` query parameter is
+         * Returns consumption metrics for up to `limit` projects per page. If `project_ids` is
+         * omitted, projects in the organization are included across pages (use `cursor`). If
+         * `project_ids` is provided, the response is limited to those projects (up to 100).
+         * Available for accounts on Launch, Scale, Agent, Business, and Enterprise plans. History
+         * starts when the account upgrades to an eligible plan. The `metrics` query parameter is
          * required. Supported values: `compute_unit_seconds`,…
          */
         fun getHistoryPerProjectV2(
@@ -162,28 +172,30 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
             cursor: String? = null,
             limit: Long? = null,
             projectIds: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetConsumptionHistoryPerProjectV2Response> {
-            return dev.octri.showcase.neon.methods.Consumption.getConsumptionHistoryPerProjectV2WithRawResponse(
-                clientConfig,
-                from,
-                to,
-                granularity,
-                orgId,
-                metrics,
-                cursor,
-                limit,
-                projectIds,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Consumption
+                .getConsumptionHistoryPerProjectV2WithRawResponse(
+                    clientConfig,
+                    from,
+                    to,
+                    granularity,
+                    orgId,
+                    metrics,
+                    cursor,
+                    limit,
+                    projectIds,
+                    options,
+                )
         }
 
         /**
-         * Returns consumption metrics for each branch across one or more projects listed in `project_ids` (1 to 100
-         * projects). Available for accounts on paid usage-based Launch, Scale, Agent, and Enterprise plans. History
-         * starts when the account first ingests branch-level consumption data. The `metrics` query parameter is
-         * required. Only these six values are supported on this endpoint: `compute_unit_seconds`,
-         * `root_branch_bytes_month`, `child_branch_bytes_month`,…
+         * Returns consumption metrics for each branch across one or more projects listed in
+         * `project_ids` (1 to 100 projects). Available for accounts on paid usage-based Launch,
+         * Scale, Agent, and Enterprise plans. History starts when the account first ingests
+         * branch-level consumption data. The `metrics` query parameter is required. Only these six
+         * values are supported on this endpoint: `compute_unit_seconds`, `root_branch_bytes_month`,
+         * `child_branch_bytes_month`,…
          */
         fun getHistoryPerBranchV2(
             projectIds: List<String>,
@@ -195,22 +207,22 @@ class ConsumptionNamespace(private val clientConfig: ClientConfig) {
             cursor: String? = null,
             limit: Long? = null,
             branchIds: List<String>? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<GetConsumptionHistoryPerBranchV2Response> {
-            return dev.octri.showcase.neon.methods.Consumption.getConsumptionHistoryPerBranchV2WithRawResponse(
-                clientConfig,
-                projectIds,
-                from,
-                to,
-                granularity,
-                orgId,
-                metrics,
-                cursor,
-                limit,
-                branchIds,
-                options
-            )
+            return dev.octri.showcase.neon.methods.Consumption
+                .getConsumptionHistoryPerBranchV2WithRawResponse(
+                    clientConfig,
+                    projectIds,
+                    from,
+                    to,
+                    granularity,
+                    orgId,
+                    metrics,
+                    cursor,
+                    limit,
+                    branchIds,
+                    options,
+                )
         }
-
     }
 }

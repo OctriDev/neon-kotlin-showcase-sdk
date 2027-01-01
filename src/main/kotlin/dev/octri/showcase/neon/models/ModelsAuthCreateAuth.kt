@@ -10,27 +10,30 @@ import dev.octri.showcase.neon.SdkResource
 
 data class EnableNeonAuthIntegrationRequest(
     /**
-     * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better Auth
-     * (the current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a simulated
-     * provider for local development and testing only.
+     * Authentication provider integrated with this Neon Auth configuration. `better_auth`
+     * integrates with Better Auth (the current, recommended provider). `stack` integrates with
+     * Stack Auth (deprecated). `mock` is a simulated provider for local development and testing
+     * only.
      */
     @JsonProperty("auth_provider") val authProvider: NeonAuthSupportedAuthProvider,
     /**
-     * Name of the database to enable Neon Auth on. When omitted, the integration uses the project's default database.
+     * Name of the database to enable Neon Auth on. When omitted, the integration uses the project's
+     * default database.
      */
-    @JsonProperty("database_name") val databaseName: String? = null
+    @JsonProperty("database_name") val databaseName: String? = null,
 ) : SdkResource()
 
 /**
- * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates with Better Auth (the
- * current, recommended provider). `stack` integrates with Stack Auth (deprecated). `mock` is a simulated provider for
- * local development and testing only.
+ * Authentication provider integrated with this Neon Auth configuration. `better_auth` integrates
+ * with Better Auth (the current, recommended provider). `stack` integrates with Stack Auth
+ * (deprecated). `mock` is a simulated provider for local development and testing only.
  */
-class NeonAuthSupportedAuthProvider private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is NeonAuthSupportedAuthProvider && value == other.value
+class NeonAuthSupportedAuthProvider private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is NeonAuthSupportedAuthProvider && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -40,6 +43,7 @@ class NeonAuthSupportedAuthProvider private constructor(
         @JvmField val BETTER_AUTH = NeonAuthSupportedAuthProvider("better_auth")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = NeonAuthSupportedAuthProvider(value)
+        @JvmStatic
+        fun fromValue(value: String) = NeonAuthSupportedAuthProvider(value)
     }
 }

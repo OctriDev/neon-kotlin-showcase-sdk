@@ -24,15 +24,15 @@ import dev.octri.showcase.neon.sdkPages
 object Buckets {
 
     /**
-     * Creates a new branchable object storage bucket on the specified branch. Buckets are managed by the Neon Platform
-     * branchable object storage service. **Note**: This endpoint is currently in Beta.
+     * Creates a new branchable object storage bucket on the specified branch. Buckets are managed
+     * by the Neon Platform branchable object storage service. **Note**: This endpoint is currently
+     * in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param name The bucket name.
-     * @param accessLevel Access level for the bucket. Defaults to `private`. Set to
-     *   `public_read` to allow anonymous `GetObject`/`HeadObject` on objects in this
-     *   bucket.
+     * @param accessLevel Access level for the bucket. Defaults to `private`. Set to `public_read`
+     *   to allow anonymous `GetObject`/`HeadObject` on objects in this bucket.
      */
     fun createBuckets(
         clientConfig: ClientConfig,
@@ -40,19 +40,30 @@ object Buckets {
         branchId: String,
         name: String,
         accessLevel: BucketCreateRequestAccessLevelEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BucketResponse {
-        return createBucketsWithRawResponse(clientConfig, projectId, branchId, name, accessLevel, options).data
+        return createBucketsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                name,
+                accessLevel,
+                options,
+            )
+            .data
     }
 
-    /** [createBuckets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBuckets], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun createBucketsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String,
         accessLevel: BucketCreateRequestAccessLevelEnum? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BucketResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -66,17 +77,22 @@ object Buckets {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/buckets",
                 config = clientConfig,
-                body = SdkClient.bodyMap("name" to name, "access_level" to SdkClient.omitIfNull(accessLevel)),
+                body =
+                    SdkClient.bodyMap(
+                        "name" to name,
+                        "access_level" to SdkClient.omitIfNull(accessLevel),
+                    ),
                 operationId = "createBuckets",
                 options = options,
-                errors = mapOf("410" to GeneralError::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf("410" to GeneralError::class.java, "default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Lists branchable object storage buckets visible on the specified branch, including those inherited from ancestor
-     * branches. **Note**: This endpoint is currently in Beta.
+     * Lists branchable object storage buckets visible on the specified branch, including those
+     * inherited from ancestor branches. **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -85,17 +101,20 @@ object Buckets {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BucketsListResponse {
         return listBucketsWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listBuckets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBuckets], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listBucketsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BucketsListResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -109,13 +128,14 @@ object Buckets {
                 config = clientConfig,
                 operationId = "listBuckets",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in Beta.
+     * Deletes the named bucket from the specified branch. **Note**: This endpoint is currently in
+     * Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -126,24 +146,32 @@ object Buckets {
         projectId: String,
         branchId: String,
         bucketName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteBucketsWithRawResponse(clientConfig, projectId, branchId, bucketName, options).data
+        return deleteBucketsWithRawResponse(clientConfig, projectId, branchId, bucketName, options)
+            .data
     }
 
-    /** [deleteBuckets], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBuckets], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun deleteBucketsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         bucketName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("bucket_name", bucketName, Validation.LengthOpts(min = 1, max = 255))
+        Validation.validateLength(
+            "bucket_name",
+            bucketName,
+            Validation.LengthOpts(min = 1, max = 255),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -155,26 +183,28 @@ object Buckets {
                 operationId = "deleteBuckets",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
-     * branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
-     * supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
-     * folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**:
-     * This endpoint is currently in Beta.
+     * Lists objects visible in the named bucket on the specified branch, including those inherited
+     * from ancestor branches. Listing is served by the user's session (no customer S3 credentials
+     * required). When `delimiter` is supplied (typically `/`), keys are collapsed into common
+     * prefixes (`folders`) so callers can render a folder-style browser; keys that do not contain
+     * the delimiter after `prefix` are returned as `objects`. **Note**: This endpoint is currently
+     * in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param bucketName The bucket name
      * @param prefix Only list objects whose key starts with this prefix.
-     * @param delimiter Collapse keys sharing a common prefix up to the first
-     *   occurrence of this delimiter (typically `/`) into the `folders` array.
-     * @param cursor Opaque pagination cursor returned as `next_cursor` by a previous
-     *   call. Resume listing after the last item of the previous page.
+     * @param delimiter Collapse keys sharing a common prefix up to the first occurrence of this
+     *   delimiter (typically `/`) into the `folders` array.
+     * @param cursor Opaque pagination cursor returned as `next_cursor` by a previous call. Resume
+     *   listing after the last item of the previous page.
      * @param limit Maximum number of items (objects + folders) to return.
      */
     fun listBucketsObjects(
@@ -186,22 +216,26 @@ object Buckets {
         delimiter: String? = null,
         cursor: String? = null,
         limit: Int? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BucketObjectsListResponse {
         return listBucketsObjectsWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            bucketName,
-            prefix,
-            delimiter,
-            cursor,
-            limit,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                bucketName,
+                prefix,
+                delimiter,
+                cursor,
+                limit,
+                options,
+            )
+            .data
     }
 
-    /** [listBucketsObjects], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBucketsObjects], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun listBucketsObjectsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -211,13 +245,17 @@ object Buckets {
         delimiter: String? = null,
         cursor: String? = null,
         limit: Int? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BucketObjectsListResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("bucket_name", bucketName, Validation.LengthOpts(min = 1, max = 255))
+        Validation.validateLength(
+            "bucket_name",
+            bucketName,
+            Validation.LengthOpts(min = 1, max = 255),
+        )
 
         if (limit != null) {
             Validation.validateRange("limit", limit, Validation.RangeOpts(min = 1.0, max = 1000.0))
@@ -230,34 +268,36 @@ object Buckets {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/buckets" +
                     "/${SdkClient.encodePathSegment(bucketName, name = "bucket_name")}/objects",
                 config = clientConfig,
-                query = mapOf(
-                    "prefix" to SdkClient.queryValue(prefix),
-                    "delimiter" to SdkClient.queryValue(delimiter),
-                    "cursor" to SdkClient.queryValue(cursor),
-                    "limit" to SdkClient.queryValue(limit)
-                ),
+                query =
+                    mapOf(
+                        "prefix" to SdkClient.queryValue(prefix),
+                        "delimiter" to SdkClient.queryValue(delimiter),
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listBucketsObjects",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Lists objects visible in the named bucket on the specified branch, including those inherited from ancestor
-     * branches. Listing is served by the user's session (no customer S3 credentials required). When `delimiter` is
-     * supplied (typically `/`), keys are collapsed into common prefixes (`folders`) so callers can render a
-     * folder-style browser; keys that do not contain the delimiter after `prefix` are returned as `objects`. **Note**:
-     * This endpoint is currently in Beta.
+     * Lists objects visible in the named bucket on the specified branch, including those inherited
+     * from ancestor branches. Listing is served by the user's session (no customer S3 credentials
+     * required). When `delimiter` is supplied (typically `/`), keys are collapsed into common
+     * prefixes (`folders`) so callers can render a folder-style browser; keys that do not contain
+     * the delimiter after `prefix` are returned as `objects`. **Note**: This endpoint is currently
+     * in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param bucketName The bucket name
      * @param prefix Only list objects whose key starts with this prefix.
-     * @param delimiter Collapse keys sharing a common prefix up to the first
-     *   occurrence of this delimiter (typically `/`) into the `folders` array.
-     * @param cursor Opaque pagination cursor returned as `next_cursor` by a previous
-     *   call. Resume listing after the last item of the previous page.
+     * @param delimiter Collapse keys sharing a common prefix up to the first occurrence of this
+     *   delimiter (typically `/`) into the `folders` array.
+     * @param cursor Opaque pagination cursor returned as `next_cursor` by a previous call. Resume
+     *   listing after the last item of the previous page.
      * @param limit Maximum number of items (objects + folders) to return.
      */
     fun listBucketsObjectsPaginated(
@@ -269,7 +309,7 @@ object Buckets {
         delimiter: String? = null,
         cursor: String? = null,
         limit: Int? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Sequence<BucketObject> =
         sdkItems(
             listBucketsObjectsPages(
@@ -281,7 +321,7 @@ object Buckets {
                 delimiter,
                 cursor,
                 limit,
-                options
+                options,
             )
         )
 
@@ -295,34 +335,37 @@ object Buckets {
         delimiter: String? = null,
         cursor: String? = null,
         limit: Int? = null,
-        options: RequestOptions? = null
-    ): Sequence<SdkPage<BucketObjectsListResponse, BucketObject>> = sdkPages(cursor) { position ->
-        val answer = listBucketsObjects(
-            clientConfig,
-            projectId,
-            branchId,
-            bucketName,
-            prefix,
-            delimiter,
-            position,
-            limit,
-            options
-        )
-        val found = answer.objects.orEmpty()
-        if (found.isEmpty()) return@sdkPages null
-        val next = if (answer.isTruncated) answer.nextCursor?.takeIf { it.isNotEmpty() } else null
-        Triple(answer, found, next)
-    }
+        options: RequestOptions? = null,
+    ): Sequence<SdkPage<BucketObjectsListResponse, BucketObject>> =
+        sdkPages(cursor) { position ->
+            val answer =
+                listBucketsObjects(
+                    clientConfig,
+                    projectId,
+                    branchId,
+                    bucketName,
+                    prefix,
+                    delimiter,
+                    position,
+                    limit,
+                    options,
+                )
+            val found = answer.objects.orEmpty()
+            if (found.isEmpty()) return@sdkPages null
+            val next =
+                if (answer.isTruncated) answer.nextCursor?.takeIf { it.isNotEmpty() } else null
+            Triple(answer, found, next)
+        }
 
     /**
-     * Deletes the named object from the bucket on the specified branch. Served by the user's session (no customer S3
-     * credentials required). **Note**: This endpoint is currently in Beta.
+     * Deletes the named object from the bucket on the specified branch. Served by the user's
+     * session (no customer S3 credentials required). **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param bucketName The bucket name
-     * @param objectKey The object key. Keys may contain `/`; the `/` characters of
-     *   nested keys must be percent-encoded (`%2F`) in the path segment.
+     * @param objectKey The object key. Keys may contain `/`; the `/` characters of nested keys must
+     *   be percent-encoded (`%2F`) in the path segment.
      */
     fun deleteBucketsObject(
         clientConfig: ClientConfig,
@@ -330,34 +373,46 @@ object Buckets {
         branchId: String,
         bucketName: String,
         objectKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteBucketsObjectWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            bucketName,
-            objectKey,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                bucketName,
+                objectKey,
+                options,
+            )
+            .data
     }
 
-    /** [deleteBucketsObject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBucketsObject], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun deleteBucketsObjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         bucketName: String,
         objectKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("bucket_name", bucketName, Validation.LengthOpts(min = 1, max = 255))
+        Validation.validateLength(
+            "bucket_name",
+            bucketName,
+            Validation.LengthOpts(min = 1, max = 255),
+        )
 
-        Validation.validateLength("object_key", objectKey, Validation.LengthOpts(min = 1, max = 1024))
+        Validation.validateLength(
+            "object_key",
+            objectKey,
+            Validation.LengthOpts(min = 1, max = 1024),
+        )
 
         return SdkClient.request<Unit>(
             SdkClient.RequestSpec(
@@ -370,23 +425,25 @@ object Buckets {
                 operationId = "deleteBucketsObject",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Streams the raw bytes of the named object from the bucket on the specified branch, including objects inherited
-     * from ancestor branches. Served by the user's session (no customer S3 credentials required). The body is returned
-     * as `application/octet-stream` so a browser treats it as a download; the `Content-Length` and `ETag` response
-     * headers echo the stored object metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES RULE (#7029): the
-     * successful 200 body is the raw…
+     * Streams the raw bytes of the named object from the bucket on the specified branch, including
+     * objects inherited from ancestor branches. Served by the user's session (no customer S3
+     * credentials required). The body is returned as `application/octet-stream` so a browser treats
+     * it as a download; the `Content-Length` and `ETag` response headers echo the stored object
+     * metadata. BINARY-STREAM EXCEPTION TO THE BUILD-GENERATED-TYPES RULE (#7029): the successful
+     * 200 body is the raw…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param bucketName The bucket name
-     * @param objectKey The object key. Keys may contain `/`; the `/` characters of
-     *   nested keys must be percent-encoded (`%2F`) in the path segment.
+     * @param objectKey The object key. Keys may contain `/`; the `/` characters of nested keys must
+     *   be percent-encoded (`%2F`) in the path segment.
      */
     fun getBucketsObject(
         clientConfig: ClientConfig,
@@ -394,27 +451,46 @@ object Buckets {
         branchId: String,
         bucketName: String,
         objectKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ByteArray {
-        return getBucketsObjectWithRawResponse(clientConfig, projectId, branchId, bucketName, objectKey, options).data
+        return getBucketsObjectWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                bucketName,
+                objectKey,
+                options,
+            )
+            .data
     }
 
-    /** [getBucketsObject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBucketsObject], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun getBucketsObjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         bucketName: String,
         objectKey: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ByteArray> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("bucket_name", bucketName, Validation.LengthOpts(min = 1, max = 255))
+        Validation.validateLength(
+            "bucket_name",
+            bucketName,
+            Validation.LengthOpts(min = 1, max = 255),
+        )
 
-        Validation.validateLength("object_key", objectKey, Validation.LengthOpts(min = 1, max = 1024))
+        Validation.validateLength(
+            "object_key",
+            objectKey,
+            Validation.LengthOpts(min = 1, max = 1024),
+        )
 
         return SdkClient.request<ByteArray>(
             SdkClient.RequestSpec(
@@ -427,24 +503,25 @@ object Buckets {
                 operationId = "getBucketsObject",
                 decoder = SdkClient.ResponseDecoder.BYTES,
                 options = options,
-                errors = mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single call. Intended to
-     * back a "delete folder" action in an object browser: a `prefix` of `app/avatars/` removes every object beneath
-     * that folder. Served by the user's session (no customer S3 credentials required). `prefix` must be non-empty, end
-     * with `/`, be at most 1024 bytes, and contain no control characters - a partial-segment prefix cannot accidentally
+     * Soft-deletes every object on the specified branch whose key starts with `prefix`, in a single
+     * call. Intended to back a "delete folder" action in an object browser: a `prefix` of
+     * `app/avatars/` removes every object beneath that folder. Served by the user's session (no
+     * customer S3 credentials required). `prefix` must be non-empty, end with `/`, be at most 1024
+     * bytes, and contain no control characters - a partial-segment prefix cannot accidentally
      * delete sibling keys. Returns…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param bucketName The bucket name
-     * @param prefix The key prefix (folder) to delete. Must be non-empty and end
-     *   with `/`. Every object on this branch whose key starts with this prefix is
-     *   soft-deleted.
+     * @param prefix The key prefix (folder) to delete. Must be non-empty and end with `/`. Every
+     *   object on this branch whose key starts with this prefix is soft-deleted.
      */
     fun deleteBucketsObjectsByPrefix(
         clientConfig: ClientConfig,
@@ -452,21 +529,22 @@ object Buckets {
         branchId: String,
         bucketName: String,
         prefix: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BucketObjectsDeletePrefixResponse {
         return deleteBucketsObjectsByPrefixWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            bucketName,
-            prefix,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                bucketName,
+                prefix,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteBucketsObjectsByPrefix], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteBucketsObjectsByPrefix], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteBucketsObjectsByPrefixWithRawResponse(
         clientConfig: ClientConfig,
@@ -474,13 +552,17 @@ object Buckets {
         branchId: String,
         bucketName: String,
         prefix: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BucketObjectsDeletePrefixResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("bucket_name", bucketName, Validation.LengthOpts(min = 1, max = 255))
+        Validation.validateLength(
+            "bucket_name",
+            bucketName,
+            Validation.LengthOpts(min = 1, max = 255),
+        )
 
         Validation.validateLength("prefix", prefix, Validation.LengthOpts(min = 1, max = 1024))
 
@@ -495,31 +577,32 @@ object Buckets {
                 query = mapOf("prefix" to SdkClient.queryValue(prefix)),
                 operationId = "deleteBucketsObjectsByPrefix",
                 options = options,
-                errors = mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Returns a presigned URL that transfers bytes directly to or from the object's bucket on the specified branch,
-     * without the caller ever handling S3 credentials. The `operation` field selects the direction: - `upload` returns
-     * a presigned `PUT` URL (the caller `PUT`s the file bytes straight to `url` with the returned `headers`).
-     * Authorized with project write access. - `download` returns a presigned `GET` URL (the caller `GET`s the bytes
-     * straight from `url`). Authorized with…
+     * Returns a presigned URL that transfers bytes directly to or from the object's bucket on the
+     * specified branch, without the caller ever handling S3 credentials. The `operation` field
+     * selects the direction: - `upload` returns a presigned `PUT` URL (the caller `PUT`s the file
+     * bytes straight to `url` with the returned `headers`). Authorized with project write access. -
+     * `download` returns a presigned `GET` URL (the caller `GET`s the bytes straight from `url`).
+     * Authorized with…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param bucketName The bucket name
-     * @param objectKey The object key. Keys may contain `/`; the `/` characters of
-     *   nested keys must be percent-encoded (`%2F`) in the path segment.
-     * @param operation The transfer direction. `upload` returns a presigned `PUT`
-     *   URL; `download` returns a presigned `GET` URL.
-     * @param contentType The `Content-Type` to bind into the signed request. Only
-     *   meaningful for `upload`: when set, the caller MUST send the same
-     *   `Content-Type` header on the `PUT`, and the value is echoed back in the
-     *   response `headers`. Ignored for `download`.
-     * @param expiresInSeconds How long the presigned URL stays valid, in seconds.
-     *   Defaults to 900 (15 minutes); capped at 604800 (7 days).
+     * @param objectKey The object key. Keys may contain `/`; the `/` characters of nested keys must
+     *   be percent-encoded (`%2F`) in the path segment.
+     * @param operation The transfer direction. `upload` returns a presigned `PUT` URL; `download`
+     *   returns a presigned `GET` URL.
+     * @param contentType The `Content-Type` to bind into the signed request. Only meaningful for
+     *   `upload`: when set, the caller MUST send the same `Content-Type` header on the `PUT`, and
+     *   the value is echoed back in the response `headers`. Ignored for `download`.
+     * @param expiresInSeconds How long the presigned URL stays valid, in seconds. Defaults to 900
+     *   (15 minutes); capped at 604800 (7 days).
      */
     fun presignBucketsObject(
         clientConfig: ClientConfig,
@@ -530,22 +613,26 @@ object Buckets {
         operation: PresignRequestOperationEnum,
         contentType: String? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): PresignResponse {
         return presignBucketsObjectWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            bucketName,
-            objectKey,
-            operation,
-            contentType,
-            expiresInSeconds,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                bucketName,
+                objectKey,
+                operation,
+                contentType,
+                expiresInSeconds,
+                options,
+            )
+            .data
     }
 
-    /** [presignBucketsObject], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [presignBucketsObject], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun presignBucketsObjectWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -555,21 +642,29 @@ object Buckets {
         operation: PresignRequestOperationEnum,
         contentType: String? = null,
         expiresInSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<PresignResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("bucket_name", bucketName, Validation.LengthOpts(min = 1, max = 255))
+        Validation.validateLength(
+            "bucket_name",
+            bucketName,
+            Validation.LengthOpts(min = 1, max = 255),
+        )
 
-        Validation.validateLength("object_key", objectKey, Validation.LengthOpts(min = 1, max = 1024))
+        Validation.validateLength(
+            "object_key",
+            objectKey,
+            Validation.LengthOpts(min = 1, max = 1024),
+        )
 
         if (expiresInSeconds != null) {
             Validation.validateRange(
                 "expires_in_seconds",
                 expiresInSeconds,
-                Validation.RangeOpts(min = 1.0, max = 604800.0)
+                Validation.RangeOpts(min = 1.0, max = 604800.0),
             )
         }
 
@@ -581,16 +676,17 @@ object Buckets {
                     "/${SdkClient.encodePathSegment(bucketName, name = "bucket_name")}/objects" +
                     "/${SdkClient.encodePathSegment(objectKey, name = "object_key")}/presign",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "operation" to operation,
-                    "content_type" to SdkClient.omitIfNull(contentType),
-                    "expires_in_seconds" to
-                            SdkClient.omitIfNull(expiresInSeconds)),
+                body =
+                    SdkClient.bodyMap(
+                        "operation" to operation,
+                        "content_type" to SdkClient.omitIfNull(contentType),
+                        "expires_in_seconds" to SdkClient.omitIfNull(expiresInSeconds),
+                    ),
                 operationId = "presignBucketsObject",
                 options = options,
-                errors = mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java),
             )
         )
     }
-
 }

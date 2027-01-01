@@ -11,8 +11,9 @@ import dev.octri.showcase.neon.models.dataapi.DataAPISettings
 
 class DataApiNamespace(private val clientConfig: ClientConfig) {
     /**
-     * Creates a new instance of Neon Data API in the specified branch. The Data API exposes a REST interface over the
-     * branch database. The `database_name` path parameter determines which database the API serves.
+     * Creates a new instance of Neon Data API in the specified branch. The Data API exposes a REST
+     * interface over the branch database. The `database_name` path parameter determines which
+     * database the API serves.
      */
     fun create(
         projectId: String,
@@ -25,7 +26,7 @@ class DataApiNamespace(private val clientConfig: ClientConfig) {
         addDefaultGrants: Boolean? = null,
         skipAuthSchema: Boolean? = null,
         settings: DataAPISettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAPICreateResponse {
         return dev.octri.showcase.neon.methods.DataApi.createDataApi(
             clientConfig,
@@ -39,20 +40,21 @@ class DataApiNamespace(private val clientConfig: ClientConfig) {
             addDefaultGrants,
             skipAuthSchema,
             settings,
-            options
+            options,
         )
     }
 
     /**
-     * Updates the Neon Data API configuration for the specified branch. You can optionally provide settings to update
-     * the Data API configuration. The schema cache is always refreshed as part of this operation.
+     * Updates the Neon Data API configuration for the specified branch. You can optionally provide
+     * settings to update the Data API configuration. The schema cache is always refreshed as part
+     * of this operation.
      */
     fun update(
         projectId: String,
         branchId: String,
         databaseName: String,
         settings: DataAPISettings? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
         return dev.octri.showcase.neon.methods.DataApi.updateDataApi(
             clientConfig,
@@ -60,56 +62,63 @@ class DataApiNamespace(private val clientConfig: ClientConfig) {
             branchId,
             databaseName,
             settings,
-            options
+            options,
         )
     }
 
     /**
-     * Deletes the Neon Data API for the specified branch. Existing connections using the Data API endpoint will fail
-     * after deletion.
+     * Deletes the Neon Data API for the specified branch. Existing connections using the Data API
+     * endpoint will fail after deletion.
      */
     fun delete(
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): EmptyResponse {
         return dev.octri.showcase.neon.methods.DataApi.deleteDataApi(
             clientConfig,
             projectId,
             branchId,
             databaseName,
-            options
+            options,
         )
     }
 
     /**
-     * Retrieves the Neon Data API configuration for the specified branch, including endpoint URL, enabled state, and
-     * database settings.
+     * Retrieves the Neon Data API configuration for the specified branch, including endpoint URL,
+     * enabled state, and database settings.
      */
     fun get(
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DataAPIReponse {
         return dev.octri.showcase.neon.methods.DataApi.getDataApi(
             clientConfig,
             projectId,
             branchId,
             databaseName,
-            options
+            options,
         )
     }
 
-    /** These operations, each returning its [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * These operations, each returning its [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun withRawResponse(): WithRawResponse = WithRawResponse(clientConfig)
 
-    /** The operations of [DataApiNamespace], returning the [SdkResponse] envelope around each result. */
+    /**
+     * The operations of [DataApiNamespace], returning the [SdkResponse] envelope around each
+     * result.
+     */
     class WithRawResponse internal constructor(private val clientConfig: ClientConfig) {
         /**
-         * Creates a new instance of Neon Data API in the specified branch. The Data API exposes a REST interface over
-         * the branch database. The `database_name` path parameter determines which database the API serves.
+         * Creates a new instance of Neon Data API in the specified branch. The Data API exposes a
+         * REST interface over the branch database. The `database_name` path parameter determines
+         * which database the API serves.
          */
         fun create(
             projectId: String,
@@ -122,7 +131,7 @@ class DataApiNamespace(private val clientConfig: ClientConfig) {
             addDefaultGrants: Boolean? = null,
             skipAuthSchema: Boolean? = null,
             settings: DataAPISettings? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DataAPICreateResponse> {
             return dev.octri.showcase.neon.methods.DataApi.createDataApiWithRawResponse(
                 clientConfig,
@@ -136,20 +145,21 @@ class DataApiNamespace(private val clientConfig: ClientConfig) {
                 addDefaultGrants,
                 skipAuthSchema,
                 settings,
-                options
+                options,
             )
         }
 
         /**
-         * Updates the Neon Data API configuration for the specified branch. You can optionally provide settings to
-         * update the Data API configuration. The schema cache is always refreshed as part of this operation.
+         * Updates the Neon Data API configuration for the specified branch. You can optionally
+         * provide settings to update the Data API configuration. The schema cache is always
+         * refreshed as part of this operation.
          */
         fun update(
             projectId: String,
             branchId: String,
             databaseName: String,
             settings: DataAPISettings? = null,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyResponse> {
             return dev.octri.showcase.neon.methods.DataApi.updateDataApiWithRawResponse(
                 clientConfig,
@@ -157,47 +167,46 @@ class DataApiNamespace(private val clientConfig: ClientConfig) {
                 branchId,
                 databaseName,
                 settings,
-                options
+                options,
             )
         }
 
         /**
-         * Deletes the Neon Data API for the specified branch. Existing connections using the Data API endpoint will
-         * fail after deletion.
+         * Deletes the Neon Data API for the specified branch. Existing connections using the Data
+         * API endpoint will fail after deletion.
          */
         fun delete(
             projectId: String,
             branchId: String,
             databaseName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<EmptyResponse> {
             return dev.octri.showcase.neon.methods.DataApi.deleteDataApiWithRawResponse(
                 clientConfig,
                 projectId,
                 branchId,
                 databaseName,
-                options
+                options,
             )
         }
 
         /**
-         * Retrieves the Neon Data API configuration for the specified branch, including endpoint URL, enabled state,
-         * and database settings.
+         * Retrieves the Neon Data API configuration for the specified branch, including endpoint
+         * URL, enabled state, and database settings.
          */
         fun get(
             projectId: String,
             branchId: String,
             databaseName: String,
-            options: RequestOptions? = null
+            options: RequestOptions? = null,
         ): SdkResponse<DataAPIReponse> {
             return dev.octri.showcase.neon.methods.DataApi.getDataApiWithRawResponse(
                 clientConfig,
                 projectId,
                 branchId,
                 databaseName,
-                options
+                options,
             )
         }
-
     }
 }

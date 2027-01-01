@@ -13,8 +13,9 @@ typealias ProjectBranchLogDuration = String
 
 data class ProjectBranchLogFieldsResponse(
     /**
-     * Log field names observed on this branch, each usable as `field_name` on the log field-values endpoint. Computed
-     * per branch rather than fixed by this specification, so clients should not assume a particular set.
+     * Log field names observed on this branch, each usable as `field_name` on the log field-values
+     * endpoint. Computed per branch rather than fixed by this specification, so clients should not
+     * assume a particular set.
      */
     val fields: List<String>
 ) : SdkResource()
@@ -22,71 +23,50 @@ data class ProjectBranchLogFieldsResponse(
 data class ProjectBranchLogFieldValuesResponse(
     val values: List<String>,
     /**
-     * True when more distinct values exist than were returned, because either the requested `limit` or the server's own
-     * scan cap was reached. A caller that filters on a partial list is choosing from an arbitrary subset, so narrow
-     * `since` or `source` and ask again when this is `true`.
+     * True when more distinct values exist than were returned, because either the requested `limit`
+     * or the server's own scan cap was reached. A caller that filters on a partial list is choosing
+     * from an arbitrary subset, so narrow `since` or `source` and ask again when this is `true`.
      */
-    @JsonProperty("is_truncated") val isTruncated: Boolean
+    @JsonProperty("is_truncated") val isTruncated: Boolean,
 ) : SdkResource()
 
 data class ProjectBranchLogRecord(
-    /**
-     * The OpenTelemetry record timestamp in UTC.
-     */
+    /** The OpenTelemetry record timestamp in UTC. */
     val timestamp: OffsetDateTime,
     /**
-     * The OpenTelemetry log body rendered as text. A body that is already a string is returned verbatim. Any other
-     * OpenTelemetry `AnyValue` body — notably the structured key/value body that `storage` records always carry — is
-     * rendered as compact JSON with its keys sorted alphabetically, for example
-     * `{"bytes":1024,"operation":"GET","object_key":"a/b.png"}`.
+     * The OpenTelemetry log body rendered as text. A body that is already a string is returned
+     * verbatim. Any other OpenTelemetry `AnyValue` body — notably the structured key/value body
+     * that `storage` records always carry — is rendered as compact JSON with its keys sorted
+     * alphabetically, for example `{"bytes":1024,"operation":"GET","object_key":"a/b.png"}`.
      */
     val message: String,
-    /**
-     * Customer-defined OpenTelemetry log and resource attributes.
-     */
+    /** Customer-defined OpenTelemetry log and resource attributes. */
     val attributes: Map<String, Any>,
-    /**
-     * The Neon service that emitted the log record.
-     */
+    /** The Neon service that emitted the log record. */
     val source: ProjectBranchLogSource? = null,
-    /**
-     * The Neon identifier of the service instance that emitted the record.
-     */
+    /** The Neon identifier of the service instance that emitted the record. */
     @JsonProperty("entity_id") val entityId: String? = null,
-    /**
-     * The OpenTelemetry `service.name` resource attribute.
-     */
+    /** The OpenTelemetry `service.name` resource attribute. */
     @JsonProperty("service_name") val serviceName: String? = null,
-    /**
-     * The OpenTelemetry instrumentation scope name.
-     */
+    /** The OpenTelemetry instrumentation scope name. */
     @JsonProperty("scope_name") val scopeName: String? = null,
-    /**
-     * The numeric OpenTelemetry severity.
-     */
+    /** The numeric OpenTelemetry severity. */
     @JsonProperty("severity_number") val severityNumber: Long? = null,
-    /**
-     * The original OpenTelemetry severity text.
-     */
+    /** The original OpenTelemetry severity text. */
     @JsonProperty("severity_text") val severityText: String? = null,
-    /**
-     * The OpenTelemetry trace ID, when the record belongs to a trace.
-     */
+    /** The OpenTelemetry trace ID, when the record belongs to a trace. */
     @JsonProperty("trace_id") val traceId: String? = null,
-    /**
-     * The OpenTelemetry span ID, when the record belongs to a span.
-     */
-    @JsonProperty("span_id") val spanId: String? = null
+    /** The OpenTelemetry span ID, when the record belongs to a span. */
+    @JsonProperty("span_id") val spanId: String? = null,
 ) : SdkResource()
 
-/**
- * The Neon service that emitted the log record.
- */
-class ProjectBranchLogSource private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectBranchLogSource && value == other.value
+/** The Neon service that emitted the log record. */
+class ProjectBranchLogSource private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectBranchLogSource && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -96,7 +76,8 @@ class ProjectBranchLogSource private constructor(
         @JvmField val PG_ENDPOINT = ProjectBranchLogSource("pg_endpoint")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectBranchLogSource(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectBranchLogSource(value)
     }
 }
 
@@ -104,41 +85,51 @@ data class ProjectBranchLogsInvalidQuery(
     val code: String,
     val message: String,
     /**
-     * Machine-readable reason why the request was rejected: - `time_range_too_large`: the requested window spans more
-     * than seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both
-     * `since` and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was
-     * issued for a different query. - `unknown_field`: the requested `field_name` is not one of the fields the log
-     * fields endpoint reports for this…
+     * Machine-readable reason why the request was rejected: - `time_range_too_large`: the requested
+     * window spans more than seven days. - `invalid_time_range`: `end_time` is not after
+     * `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. -
+     * `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different
+     * query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields
+     * endpoint reports for this…
      */
-    val reason: ProjectBranchLogsInvalidQueryReasonEnum
+    val reason: ProjectBranchLogsInvalidQueryReasonEnum,
 ) : SdkResource(), dev.octri.showcase.neon.ErrorBody
 
 /**
- * Machine-readable reason why the request was rejected: - `time_range_too_large`: the requested window spans more than
- * seven days. - `invalid_time_range`: `end_time` is not after `start_time`. - `conflicting_time_range`: both `since`
- * and `start_time` were supplied. - `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a
- * different query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields endpoint
- * reports for this…
+ * Machine-readable reason why the request was rejected: - `time_range_too_large`: the requested
+ * window spans more than seven days. - `invalid_time_range`: `end_time` is not after
+ * `start_time`. - `conflicting_time_range`: both `since` and `start_time` were supplied. -
+ * `invalid_cursor`: the supplied `cursor` is malformed, expired, or was issued for a different
+ * query. - `unknown_field`: the requested `field_name` is not one of the fields the log fields
+ * endpoint reports for this…
  */
-class ProjectBranchLogsInvalidQueryReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectBranchLogsInvalidQueryReasonEnum && value == other.value
+class ProjectBranchLogsInvalidQueryReasonEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectBranchLogsInvalidQueryReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
-        @JvmField val TIME_RANGE_TOO_LARGE = ProjectBranchLogsInvalidQueryReasonEnum("time_range_too_large")
-        @JvmField val INVALID_TIME_RANGE = ProjectBranchLogsInvalidQueryReasonEnum("invalid_time_range")
-        @JvmField val CONFLICTING_TIME_RANGE = ProjectBranchLogsInvalidQueryReasonEnum("conflicting_time_range")
+        @JvmField
+        val TIME_RANGE_TOO_LARGE = ProjectBranchLogsInvalidQueryReasonEnum("time_range_too_large")
+        @JvmField
+        val INVALID_TIME_RANGE = ProjectBranchLogsInvalidQueryReasonEnum("invalid_time_range")
+        @JvmField
+        val CONFLICTING_TIME_RANGE =
+            ProjectBranchLogsInvalidQueryReasonEnum("conflicting_time_range")
         @JvmField val INVALID_CURSOR = ProjectBranchLogsInvalidQueryReasonEnum("invalid_cursor")
         @JvmField val UNKNOWN_FIELD = ProjectBranchLogsInvalidQueryReasonEnum("unknown_field")
         @JvmField val INVALID_LOGQL = ProjectBranchLogsInvalidQueryReasonEnum("invalid_logql")
-        @JvmField val CONFLICTING_FILTERS = ProjectBranchLogsInvalidQueryReasonEnum("conflicting_filters")
+        @JvmField
+        val CONFLICTING_FILTERS = ProjectBranchLogsInvalidQueryReasonEnum("conflicting_filters")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectBranchLogsInvalidQueryReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectBranchLogsInvalidQueryReasonEnum(value)
     }
 }
 
@@ -146,116 +137,110 @@ data class ProjectBranchLogsNotAvailable(
     val code: String,
     val message: String,
     /**
-     * Machine-readable reason why logs cannot be read: - `branch_not_found`: the project or branch does not exist, or
-     * the caller does not have access to it. - `telemetry_not_enabled`: the branch exists but is not collecting
-     * telemetry, so it has no logs to serve.
+     * Machine-readable reason why logs cannot be read: - `branch_not_found`: the project or branch
+     * does not exist, or the caller does not have access to it. - `telemetry_not_enabled`: the
+     * branch exists but is not collecting telemetry, so it has no logs to serve.
      */
-    val reason: ProjectBranchLogsNotAvailableReasonEnum
+    val reason: ProjectBranchLogsNotAvailableReasonEnum,
 ) : SdkResource(), dev.octri.showcase.neon.ErrorBody
 
 /**
- * Machine-readable reason why logs cannot be read: - `branch_not_found`: the project or branch does not exist, or the
- * caller does not have access to it. - `telemetry_not_enabled`: the branch exists but is not collecting telemetry, so
- * it has no logs to serve.
+ * Machine-readable reason why logs cannot be read: - `branch_not_found`: the project or branch does
+ * not exist, or the caller does not have access to it. - `telemetry_not_enabled`: the branch exists
+ * but is not collecting telemetry, so it has no logs to serve.
  */
-class ProjectBranchLogsNotAvailableReasonEnum private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectBranchLogsNotAvailableReasonEnum && value == other.value
+class ProjectBranchLogsNotAvailableReasonEnum
+private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectBranchLogsNotAvailableReasonEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
 
         @JvmField val BRANCH_NOT_FOUND = ProjectBranchLogsNotAvailableReasonEnum("branch_not_found")
-        @JvmField val TELEMETRY_NOT_ENABLED = ProjectBranchLogsNotAvailableReasonEnum("telemetry_not_enabled")
+        @JvmField
+        val TELEMETRY_NOT_ENABLED = ProjectBranchLogsNotAvailableReasonEnum("telemetry_not_enabled")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectBranchLogsNotAvailableReasonEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectBranchLogsNotAvailableReasonEnum(value)
     }
 }
 
 data class ProjectBranchLogsQueryRequest(
     /**
-     * Length of the query window, ending at `end_time` or at the current time when `end_time` is omitted. Mutually
-     * exclusive with `start_time`. Prefer this over computing absolute bounds when the caller only means "the last
-     * hour".
+     * Length of the query window, ending at `end_time` or at the current time when `end_time` is
+     * omitted. Mutually exclusive with `start_time`. Prefer this over computing absolute bounds
+     * when the caller only means "the last hour".
      */
     val since: ProjectBranchLogDuration? = null,
     /**
-     * Inclusive beginning of the query window. Mutually exclusive with `since`. Defaults to one hour before `end_time`,
-     * or one hour before the current time when both bounds are omitted.
+     * Inclusive beginning of the query window. Mutually exclusive with `since`. Defaults to one
+     * hour before `end_time`, or one hour before the current time when both bounds are omitted.
      */
     @JsonProperty("start_time") val startTime: OffsetDateTime? = null,
-    /**
-     * Exclusive end of the query window. Defaults to the current time.
-     */
+    /** Exclusive end of the query window. Defaults to the current time. */
     @JsonProperty("end_time") val endTime: OffsetDateTime? = null,
-    /**
-     * Maximum number of log records to return per page.
-     */
+    /** Maximum number of log records to return per page. */
     val limit: Long? = null,
     /**
-     * Opaque pagination cursor returned as `next_cursor` by a previous call. Resume the query after the last record of
-     * the previous page, repeating the time range and every filter unchanged.
+     * Opaque pagination cursor returned as `next_cursor` by a previous call. Resume the query after
+     * the last record of the previous page, repeating the time range and every filter unchanged.
      */
     val cursor: String? = null,
     /**
      * Order matching records by timestamp. `desc`, the default, returns the newest records first.
      */
     @JsonProperty("sort_order") val sortOrder: ProjectBranchLogsQueryRequestSortOrderEnum? = null,
-    /**
-     * The Neon service that emitted the log record.
-     */
+    /** The Neon service that emitted the log record. */
     val source: ProjectBranchLogSource? = null,
-    /**
-     * Match the OpenTelemetry `service.name` resource attribute exactly.
-     */
+    /** Match the OpenTelemetry `service.name` resource attribute exactly. */
     @JsonProperty("service_name") val serviceName: String? = null,
-    /**
-     * Match the OpenTelemetry instrumentation scope name exactly.
-     */
+    /** Match the OpenTelemetry instrumentation scope name exactly. */
     @JsonProperty("scope_name") val scopeName: String? = null,
     /**
-     * An OpenTelemetry severity level. A minimum severity includes every higher level in this order: `trace`, `debug`,
-     * `info`, `warn`, `error`, `fatal`.
+     * An OpenTelemetry severity level. A minimum severity includes every higher level in this
+     * order: `trace`, `debug`, `info`, `warn`, `error`, `fatal`.
      */
     @JsonProperty("minimum_severity") val minimumSeverity: ProjectBranchLogSeverity? = null,
-    /**
-     * Match the OpenTelemetry severity text exactly.
-     */
+    /** Match the OpenTelemetry severity text exactly. */
     @JsonProperty("severity_text") val severityText: String? = null,
     /**
-     * Match records whose rendered `message` contains this case-sensitive substring. Records with a structured body are
-     * matched against their JSON rendering, so the substring meets JSON syntax rather than prose: a bare key name such
-     * as `operation` matches every record carrying that key, and `http_status: 200` matches none, because the rendering
-     * contains `"http_status":200` with no space.
+     * Match records whose rendered `message` contains this case-sensitive substring. Records with a
+     * structured body are matched against their JSON rendering, so the substring meets JSON syntax
+     * rather than prose: a bare key name such as `operation` matches every record carrying that
+     * key, and `http_status: 200` matches none, because the rendering contains `"http_status":200`
+     * with no space.
      */
     @JsonProperty("body_contains") val bodyContains: String? = null,
     /**
-     * Match records associated with this OpenTelemetry trace ID. W3C Trace Context defines a trace ID as 32 lowercase
-     * hex digits, and that is what is stored, so an uppercase value is rejected rather than silently matching nothing.
+     * Match records associated with this OpenTelemetry trace ID. W3C Trace Context defines a trace
+     * ID as 32 lowercase hex digits, and that is what is stored, so an uppercase value is rejected
+     * rather than silently matching nothing.
      */
     @JsonProperty("trace_id") val traceId: String? = null,
     /**
-     * Escape hatch for selections the structured filters cannot express: a raw LogQL expression, evaluated against this
-     * branch's log stream. Only stream selectors and line filters are accepted — no aggregations and no parser stages.
-     * Supplying this alongside any structured filter is rejected with `conflicting_filters` rather than silently
-     * ignoring one of them. `limit`, `sort_order`, and the time window still apply. This field passes the underlying
+     * Escape hatch for selections the structured filters cannot express: a raw LogQL expression,
+     * evaluated against this branch's log stream. Only stream selectors and line filters are
+     * accepted — no aggregations and no parser stages. Supplying this alongside any structured
+     * filter is rejected with `conflicting_filters` rather than silently ignoring one of them.
+     * `limit`, `sort_order`, and the time window still apply. This field passes the underlying
      * query language through to the…
      */
-    val logql: String? = null
+    val logql: String? = null,
 ) : SdkResource()
 
-/**
- * Order matching records by timestamp. `desc`, the default, returns the newest records first.
- */
-class ProjectBranchLogsQueryRequestSortOrderEnum private constructor(
-    @get:JsonValue val value: String,
-) {
+/** Order matching records by timestamp. `desc`, the default, returns the newest records first. */
+class ProjectBranchLogsQueryRequestSortOrderEnum
+private constructor(@get:JsonValue val value: String) {
     override fun equals(other: Any?): Boolean =
         other is ProjectBranchLogsQueryRequestSortOrderEnum && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -264,19 +249,21 @@ class ProjectBranchLogsQueryRequestSortOrderEnum private constructor(
         @JvmField val DESC = ProjectBranchLogsQueryRequestSortOrderEnum("desc")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectBranchLogsQueryRequestSortOrderEnum(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectBranchLogsQueryRequestSortOrderEnum(value)
     }
 }
 
 /**
- * An OpenTelemetry severity level. A minimum severity includes every higher level in this order: `trace`, `debug`,
- * `info`, `warn`, `error`, `fatal`.
+ * An OpenTelemetry severity level. A minimum severity includes every higher level in this order:
+ * `trace`, `debug`, `info`, `warn`, `error`, `fatal`.
  */
-class ProjectBranchLogSeverity private constructor(
-    @get:JsonValue val value: String,
-) {
-    override fun equals(other: Any?): Boolean = other is ProjectBranchLogSeverity && value == other.value
+class ProjectBranchLogSeverity private constructor(@get:JsonValue val value: String) {
+    override fun equals(other: Any?): Boolean =
+        other is ProjectBranchLogSeverity && value == other.value
+
     override fun hashCode(): Int = value.hashCode()
+
     override fun toString(): String = value
 
     companion object {
@@ -289,18 +276,18 @@ class ProjectBranchLogSeverity private constructor(
         @JvmField val FATAL = ProjectBranchLogSeverity("fatal")
 
         @JsonCreator(mode = JsonCreator.Mode.DELEGATING)
-        @JvmStatic fun fromValue(value: String) = ProjectBranchLogSeverity(value)
+        @JvmStatic
+        fun fromValue(value: String) = ProjectBranchLogSeverity(value)
     }
 }
 
 data class ProjectBranchLogsQueryResponse(
     val logs: List<ProjectBranchLogRecord>,
-    /**
-     * True when more records matched than were returned.
-     */
+    /** True when more records matched than were returned. */
     @JsonProperty("is_truncated") val isTruncated: Boolean,
     /**
-     * Pagination cursor to pass as `cursor` on the next request. Empty when the response is not truncated.
+     * Pagination cursor to pass as `cursor` on the next request. Empty when the response is not
+     * truncated.
      */
-    @JsonProperty("next_cursor") val nextCursor: String? = null
+    @JsonProperty("next_cursor") val nextCursor: String? = null,
 ) : SdkResource()

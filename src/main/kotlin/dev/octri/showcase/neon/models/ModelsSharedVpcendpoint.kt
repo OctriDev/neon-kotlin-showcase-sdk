@@ -7,19 +7,16 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class VPCEndpoint(
-    /**
-     * Cloud provider identifier for the VPC endpoint.
-     */
+    /** Cloud provider identifier for the VPC endpoint. */
     @JsonProperty("vpc_endpoint_id") val vpcEndpointId: String,
-    /**
-     * A descriptive label for the VPC endpoint
-     */
-    val label: String
+    /** A descriptive label for the VPC endpoint */
+    val label: String,
 ) : SdkResource()
 
 data class VPCEndpointAssignment(
     /**
-     * Human-readable name for the VPC endpoint assignment, used to identify it within the organization.
+     * Human-readable name for the VPC endpoint assignment, used to identify it within the
+     * organization.
      */
     val label: String
 ) : SdkResource()

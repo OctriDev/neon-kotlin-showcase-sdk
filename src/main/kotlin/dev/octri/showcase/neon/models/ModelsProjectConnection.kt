@@ -7,15 +7,14 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class ConnectionURIResponse(
-    /**
-     * The connection URI.
-     */
+    /** The connection URI. */
     val uri: String
 ) : SdkResource()
 
 data class ConnectionURIsResponse(
     /**
-     * Connection URIs for the project. Each entry contains credentials and should be treated as sensitive.
+     * Connection URIs for the project. Each entry contains credentials and should be treated as
+     * sensitive.
      */
     @JsonProperty("connection_uris") val connectionUris: List<ConnectionDetails>
 ) : SdkResource()

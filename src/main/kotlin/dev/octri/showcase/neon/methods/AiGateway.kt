@@ -15,9 +15,10 @@ import dev.octri.showcase.neon.models.GeneralError
 object AiGateway {
 
     /**
-     * Returns the AI Gateway endpoint host for the specified branch, used to render code-snippet base URLs. A 200
-     * response means the branch is registered and this region serves the AI gateway. A 404 response includes a `reason`
-     * field indicating why the gateway is unavailable. **Note**: This endpoint is currently in Beta.
+     * Returns the AI Gateway endpoint host for the specified branch, used to render code-snippet
+     * base URLs. A 200 response means the branch is registered and this region serves the AI
+     * gateway. A 404 response includes a `reason` field indicating why the gateway is unavailable.
+     * **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -26,17 +27,20 @@ object AiGateway {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): BranchAiGateway {
         return getAiGatewayWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getAiGateway], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAiGateway], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getAiGatewayWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<BranchAiGateway> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -51,9 +55,12 @@ object AiGateway {
                 config = clientConfig,
                 operationId = "getAiGateway",
                 options = options,
-                errors = mapOf("404" to BranchAiGatewayNotEnabled::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf(
+                        "404" to BranchAiGatewayNotEnabled::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
-
 }

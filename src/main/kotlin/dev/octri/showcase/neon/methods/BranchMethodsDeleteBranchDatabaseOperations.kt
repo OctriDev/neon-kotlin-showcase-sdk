@@ -17,7 +17,8 @@ import dev.octri.showcase.neon.models.RolesResponse
 
 internal object BranchMethodsDeleteBranchDatabaseOperation {
     /**
-     * Deletes the specified database from the branch. For related information, see Manage databases.
+     * Deletes the specified database from the branch. For related information, see Manage
+     * databases.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -28,18 +29,28 @@ internal object BranchMethodsDeleteBranchDatabaseOperation {
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): DatabaseOperations {
-        return deleteBranchDatabaseWithRawResponse(clientConfig, projectId, branchId, databaseName, options).data
+        return deleteBranchDatabaseWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                databaseName,
+                options,
+            )
+            .data
     }
 
-    /** [deleteBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBranchDatabase], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun deleteBranchDatabaseWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         databaseName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<DatabaseOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -54,7 +65,7 @@ internal object BranchMethodsDeleteBranchDatabaseOperation {
                 config = clientConfig,
                 operationId = "deleteBranchDatabase",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -62,7 +73,8 @@ internal object BranchMethodsDeleteBranchDatabaseOperation {
 
 internal object BranchMethodsListBranchRolesOperation {
     /**
-     * Retrieves a list of Postgres roles from the specified branch. For related information, see Manage roles.
+     * Retrieves a list of Postgres roles from the specified branch. For related information, see
+     * Manage roles.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -71,17 +83,20 @@ internal object BranchMethodsListBranchRolesOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RolesResponse {
         return listBranchRolesWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listBranchRoles], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listBranchRoles], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listBranchRolesWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RolesResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -95,7 +110,7 @@ internal object BranchMethodsListBranchRolesOperation {
                 config = clientConfig,
                 operationId = "listBranchRoles",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -103,9 +118,10 @@ internal object BranchMethodsListBranchRolesOperation {
 
 internal object BranchMethodsCreateBranchRoleOperation {
     /**
-     * Creates a Postgres role in the specified branch. For related information, see Manage roles. Connections
-     * established to the active compute endpoint will be dropped. If the compute endpoint is idle, the endpoint becomes
-     * active for a short period of time and is suspended afterward.
+     * Creates a Postgres role in the specified branch. For related information, see Manage roles.
+     * Connections established to the active compute endpoint will be dropped. If the compute
+     * endpoint is idle, the endpoint becomes active for a short period of time and is suspended
+     * afterward.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -116,18 +132,22 @@ internal object BranchMethodsCreateBranchRoleOperation {
         projectId: String,
         branchId: String,
         role: BranchMethods.RoleCreateRequestRole,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleOperations {
-        return createBranchRoleWithRawResponse(clientConfig, projectId, branchId, role, options).data
+        return createBranchRoleWithRawResponse(clientConfig, projectId, branchId, role, options)
+            .data
     }
 
-    /** [createBranchRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createBranchRole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun createBranchRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         role: BranchMethods.RoleCreateRequestRole,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -142,7 +162,7 @@ internal object BranchMethodsCreateBranchRoleOperation {
                 body = SdkClient.bodyMap("role" to role),
                 operationId = "createBranchRole",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -150,8 +170,8 @@ internal object BranchMethodsCreateBranchRoleOperation {
 
 internal object BranchMethodsGetBranchRoleOperation {
     /**
-     * Retrieves details about the specified role. In Neon, the terms "role" and "user" are synonymous. For related
-     * information, see Manage roles.
+     * Retrieves details about the specified role. In Neon, the terms "role" and "user" are
+     * synonymous. For related information, see Manage roles.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -162,18 +182,22 @@ internal object BranchMethodsGetBranchRoleOperation {
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleResponse {
-        return getBranchRoleWithRawResponse(clientConfig, projectId, branchId, roleName, options).data
+        return getBranchRoleWithRawResponse(clientConfig, projectId, branchId, roleName, options)
+            .data
     }
 
-    /** [getBranchRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBranchRole], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getBranchRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -188,7 +212,7 @@ internal object BranchMethodsGetBranchRoleOperation {
                 config = clientConfig,
                 operationId = "getBranchRole",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -196,7 +220,8 @@ internal object BranchMethodsGetBranchRoleOperation {
 
 internal object BranchMethodsDeleteBranchRoleOperation {
     /**
-     * Deletes the specified Postgres role from the branch. For related information, see Manage roles.
+     * Deletes the specified Postgres role from the branch. For related information, see Manage
+     * roles.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -207,18 +232,22 @@ internal object BranchMethodsDeleteBranchRoleOperation {
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleOperations {
-        return deleteBranchRoleWithRawResponse(clientConfig, projectId, branchId, roleName, options).data
+        return deleteBranchRoleWithRawResponse(clientConfig, projectId, branchId, roleName, options)
+            .data
     }
 
-    /** [deleteBranchRole], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteBranchRole], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun deleteBranchRoleWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -233,7 +262,7 @@ internal object BranchMethodsDeleteBranchRoleOperation {
                 config = clientConfig,
                 operationId = "deleteBranchRole",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -241,7 +270,8 @@ internal object BranchMethodsDeleteBranchRoleOperation {
 
 internal object BranchMethodsGetBranchRolePasswordOperation {
     /**
-     * Retrieves the password for the specified Postgres role, if possible. For related information, see Manage roles.
+     * Retrieves the password for the specified Postgres role, if possible. For related information,
+     * see Manage roles.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -252,18 +282,28 @@ internal object BranchMethodsGetBranchRolePasswordOperation {
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RolePasswordResponse {
-        return getBranchRolePasswordWithRawResponse(clientConfig, projectId, branchId, roleName, options).data
+        return getBranchRolePasswordWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
+            .data
     }
 
-    /** [getBranchRolePassword], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getBranchRolePassword], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun getBranchRolePasswordWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RolePasswordResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -278,11 +318,12 @@ internal object BranchMethodsGetBranchRolePasswordOperation {
                 config = clientConfig,
                 operationId = "getBranchRolePassword",
                 options = options,
-                errors = mapOf(
-                    "404" to GeneralError::class.java,
-                    "412" to GeneralError::class.java,
-                    "default" to GeneralError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to GeneralError::class.java,
+                        "412" to GeneralError::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
@@ -290,10 +331,11 @@ internal object BranchMethodsGetBranchRolePasswordOperation {
 
 internal object BranchMethodsResetBranchRolePasswordOperation {
     /**
-     * Resets the password for the specified Postgres role. Returns a new password and operations. The new password is
-     * ready to use when the last operation finishes. The old password remains valid until last operation finishes.
-     * Connections to the compute endpoint are dropped. If idle, the compute endpoint becomes active for a short period
-     * of time. For related information, see Manage roles.
+     * Resets the password for the specified Postgres role. Returns a new password and operations.
+     * The new password is ready to use when the last operation finishes. The old password remains
+     * valid until last operation finishes. Connections to the compute endpoint are dropped. If
+     * idle, the compute endpoint becomes active for a short period of time. For related
+     * information, see Manage roles.
      *
      * @param projectId The Neon project ID
      * @param branchId The branch ID
@@ -304,20 +346,28 @@ internal object BranchMethodsResetBranchRolePasswordOperation {
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RoleOperations {
-        return resetBranchRolePasswordWithRawResponse(clientConfig, projectId, branchId, roleName, options).data
+        return resetBranchRolePasswordWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                roleName,
+                options,
+            )
+            .data
     }
 
     /**
-     * [resetBranchRolePassword], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [resetBranchRolePassword], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun resetBranchRolePasswordWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         roleName: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RoleOperations> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -332,7 +382,7 @@ internal object BranchMethodsResetBranchRolePasswordOperation {
                 config = clientConfig,
                 operationId = "resetBranchRolePassword",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

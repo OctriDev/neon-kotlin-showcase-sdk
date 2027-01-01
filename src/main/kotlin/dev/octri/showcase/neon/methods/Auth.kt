@@ -42,14 +42,14 @@ import kotlin.Deprecated
 
 object Auth {
     /**
-     * Retrieves the Neon Auth integration details for the specified branch,
-     * including the auth provider type and integration status.
+     * Retrieves the Neon Auth integration details for the specified branch, including the auth
+     * provider type and integration status.
      */
     fun getAuth(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthIntegration =
         dev.octri.showcase.neon.methods.AuthGetAuthOperation.getAuth(
             clientConfig,
@@ -59,14 +59,14 @@ object Auth {
         )
 
     /**
-     * Retrieves the Neon Auth integration details for the specified branch,
-     * including the auth provider type and integration status.
+     * Retrieves the Neon Auth integration details for the specified branch, including the auth
+     * provider type and integration status.
      */
     fun getAuthWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthIntegration> =
         dev.octri.showcase.neon.methods.AuthGetAuthOperation.getAuthWithRawResponse(
             clientConfig,
@@ -77,8 +77,8 @@ object Auth {
 
     /**
      * Enables Neon Auth for the specified branch by connecting it to an authentication provider.
-     * Creating the integration provisions the `neon_auth` schema in the branch database, which stores user identity
-     * data synchronized from the provider.
+     * Creating the integration provisions the `neon_auth` schema in the branch database, which
+     * stores user identity data synchronized from the provider.
      */
     fun createAuth(
         clientConfig: ClientConfig,
@@ -86,7 +86,7 @@ object Auth {
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         databaseName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateIntegrationResponse =
         dev.octri.showcase.neon.methods.AuthCreateAuthOperation.createAuth(
             clientConfig,
@@ -99,8 +99,8 @@ object Auth {
 
     /**
      * Enables Neon Auth for the specified branch by connecting it to an authentication provider.
-     * Creating the integration provisions the `neon_auth` schema in the branch database, which stores user identity
-     * data synchronized from the provider.
+     * Creating the integration provisions the `neon_auth` schema in the branch database, which
+     * stores user identity data synchronized from the provider.
      */
     fun createAuthWithRawResponse(
         clientConfig: ClientConfig,
@@ -108,7 +108,7 @@ object Auth {
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         databaseName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthCreateIntegrationResponse> =
         dev.octri.showcase.neon.methods.AuthCreateAuthOperation.createAuthWithRawResponse(
             clientConfig,
@@ -120,18 +120,17 @@ object Auth {
         )
 
     /**
-     * Disables the Neon Auth integration for the specified branch, removing the connection
-     * to the authentication provider.
-     * If `delete_data` is `true`, also deletes the `neon_auth` schema and all associated tables
-     * from the branch database.
-     * The integration can be re-enabled by calling `POST /projects/{project_id}/branches/{branch_id}/auth`.
+     * Disables the Neon Auth integration for the specified branch, removing the connection to the
+     * authentication provider. If `delete_data` is `true`, also deletes the `neon_auth` schema and
+     * all associated tables from the branch database. The integration can be re-enabled by calling
+     * `POST /projects/{project_id}/branches/{branch_id}/auth`.
      */
     fun disableAuth(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         deleteData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.neon.methods.AuthDisableAuthOperation.disableAuth(
             clientConfig,
@@ -142,18 +141,17 @@ object Auth {
         )
 
     /**
-     * Disables the Neon Auth integration for the specified branch, removing the connection
-     * to the authentication provider.
-     * If `delete_data` is `true`, also deletes the `neon_auth` schema and all associated tables
-     * from the branch database.
-     * The integration can be re-enabled by calling `POST /projects/{project_id}/branches/{branch_id}/auth`.
+     * Disables the Neon Auth integration for the specified branch, removing the connection to the
+     * authentication provider. If `delete_data` is `true`, also deletes the `neon_auth` schema and
+     * all associated tables from the branch database. The integration can be re-enabled by calling
+     * `POST /projects/{project_id}/branches/{branch_id}/auth`.
      */
     fun disableAuthWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         deleteData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.neon.methods.AuthDisableAuthOperation.disableAuthWithRawResponse(
             clientConfig,
@@ -164,14 +162,14 @@ object Auth {
         )
 
     /**
-     * Lists the trusted domains in the redirect URI whitelist for the specified branch.
-     * Only domains in this list are permitted as redirect targets after authentication.
+     * Lists the trusted domains in the redirect URI whitelist for the specified branch. Only
+     * domains in this list are permitted as redirect targets after authentication.
      */
     fun listAuthTrustedDomains(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthRedirectURIWhitelistResponse =
         dev.octri.showcase.neon.methods.AuthListAuthTrustedDomainsOperation.listAuthTrustedDomains(
             clientConfig,
@@ -181,25 +179,26 @@ object Auth {
         )
 
     /**
-     * Lists the trusted domains in the redirect URI whitelist for the specified branch.
-     * Only domains in this list are permitted as redirect targets after authentication.
+     * Lists the trusted domains in the redirect URI whitelist for the specified branch. Only
+     * domains in this list are permitted as redirect targets after authentication.
      */
     fun listAuthTrustedDomainsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthRedirectURIWhitelistResponse> =
-        dev.octri.showcase.neon.methods.AuthListAuthTrustedDomainsOperation.listAuthTrustedDomainsWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthListAuthTrustedDomainsOperation
+            .listAuthTrustedDomainsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Adds a domain to the redirect URI whitelist for the specified branch.
-     * Only domains in this list are permitted as redirect targets after authentication.
+     * Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this
+     * list are permitted as redirect targets after authentication.
      */
     fun addAuthTrustedDomain(
         clientConfig: ClientConfig,
@@ -207,7 +206,7 @@ object Auth {
         branchId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.neon.methods.AuthAddAuthTrustedDomainOperation.addAuthTrustedDomain(
             clientConfig,
@@ -219,8 +218,8 @@ object Auth {
         )
 
     /**
-     * Adds a domain to the redirect URI whitelist for the specified branch.
-     * Only domains in this list are permitted as redirect targets after authentication.
+     * Adds a domain to the redirect URI whitelist for the specified branch. Only domains in this
+     * list are permitted as redirect targets after authentication.
      */
     fun addAuthTrustedDomainWithRawResponse(
         clientConfig: ClientConfig,
@@ -228,20 +227,21 @@ object Auth {
         branchId: String,
         domain: String,
         authProvider: NeonAuthSupportedAuthProvider,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.neon.methods.AuthAddAuthTrustedDomainOperation.addAuthTrustedDomainWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            domain,
-            authProvider,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthAddAuthTrustedDomainOperation
+            .addAuthTrustedDomainWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                domain,
+                authProvider,
+                options,
+            )
 
     /**
-     * Removes a domain from the redirect URI whitelist for the specified branch.
-     * After removal, the domain can no longer be used as a redirect target after authentication.
+     * Removes a domain from the redirect URI whitelist for the specified branch. After removal, the
+     * domain can no longer be used as a redirect target after authentication.
      */
     fun deleteAuthTrustedDomain(
         clientConfig: ClientConfig,
@@ -249,20 +249,21 @@ object Auth {
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.neon.methods.AuthDeleteAuthTrustedDomainOperation.deleteAuthTrustedDomain(
-            clientConfig,
-            projectId,
-            branchId,
-            authProvider,
-            domains,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthDeleteAuthTrustedDomainOperation
+            .deleteAuthTrustedDomain(
+                clientConfig,
+                projectId,
+                branchId,
+                authProvider,
+                domains,
+                options,
+            )
 
     /**
-     * Removes a domain from the redirect URI whitelist for the specified branch.
-     * After removal, the domain can no longer be used as a redirect target after authentication.
+     * Removes a domain from the redirect URI whitelist for the specified branch. After removal, the
+     * domain can no longer be used as a redirect target after authentication.
      */
     fun deleteAuthTrustedDomainWithRawResponse(
         clientConfig: ClientConfig,
@@ -270,21 +271,22 @@ object Auth {
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         domains: List<NeonAuthDeleteDomainFromRedirectURIWhitelistItem>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.neon.methods.AuthDeleteAuthTrustedDomainOperation.deleteAuthTrustedDomainWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            authProvider,
-            domains,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthDeleteAuthTrustedDomainOperation
+            .deleteAuthTrustedDomainWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                authProvider,
+                domains,
+                options,
+            )
 
     /**
-     * Creates a new user in the Neon Auth user directory for the specified branch.
-     * The user is created in the `neon_auth.users_sync` table and can immediately authenticate
-     * using the branch's configured auth providers.
+     * Creates a new user in the Neon Auth user directory for the specified branch. The user is
+     * created in the `neon_auth.users_sync` table and can immediately authenticate using the
+     * branch's configured auth providers.
      */
     fun createAuthUser(
         clientConfig: ClientConfig,
@@ -292,7 +294,7 @@ object Auth {
         branchId: String,
         email: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateNewUserResponse =
         dev.octri.showcase.neon.methods.AuthCreateAuthUserOperation.createAuthUser(
             clientConfig,
@@ -304,9 +306,9 @@ object Auth {
         )
 
     /**
-     * Creates a new user in the Neon Auth user directory for the specified branch.
-     * The user is created in the `neon_auth.users_sync` table and can immediately authenticate
-     * using the branch's configured auth providers.
+     * Creates a new user in the Neon Auth user directory for the specified branch. The user is
+     * created in the `neon_auth.users_sync` table and can immediately authenticate using the
+     * branch's configured auth providers.
      */
     fun createAuthUserWithRawResponse(
         clientConfig: ClientConfig,
@@ -314,7 +316,7 @@ object Auth {
         branchId: String,
         email: String,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthCreateNewUserResponse> =
         dev.octri.showcase.neon.methods.AuthCreateAuthUserOperation.createAuthUserWithRawResponse(
             clientConfig,
@@ -334,7 +336,7 @@ object Auth {
         projectId: String,
         branchId: String,
         authUserId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.neon.methods.AuthDeleteAuthUserOperation.deleteAuthUser(
             clientConfig,
@@ -353,7 +355,7 @@ object Auth {
         projectId: String,
         branchId: String,
         authUserId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
         dev.octri.showcase.neon.methods.AuthDeleteAuthUserOperation.deleteAuthUserWithRawResponse(
             clientConfig,
@@ -364,8 +366,8 @@ object Auth {
         )
 
     /**
-     * Updates the role of a user in the Neon Auth user directory for the specified branch.
-     * The role controls the user's level of access within the Neon Auth integration.
+     * Updates the role of a user in the Neon Auth user directory for the specified branch. The role
+     * controls the user's level of access within the Neon Auth integration.
      */
     fun updateAuthUserRole(
         clientConfig: ClientConfig,
@@ -373,7 +375,7 @@ object Auth {
         branchId: String,
         authUserId: String,
         roles: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): UpdateNeonAuthUserRoleResponse =
         dev.octri.showcase.neon.methods.AuthUpdateAuthUserRoleOperation.updateAuthUserRole(
             clientConfig,
@@ -385,8 +387,8 @@ object Auth {
         )
 
     /**
-     * Updates the role of a user in the Neon Auth user directory for the specified branch.
-     * The role controls the user's level of access within the Neon Auth integration.
+     * Updates the role of a user in the Neon Auth user directory for the specified branch. The role
+     * controls the user's level of access within the Neon Auth integration.
      */
     fun updateAuthUserRoleWithRawResponse(
         clientConfig: ClientConfig,
@@ -394,25 +396,24 @@ object Auth {
         branchId: String,
         authUserId: String,
         roles: List<String>,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<UpdateNeonAuthUserRoleResponse> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthUserRoleOperation.updateAuthUserRoleWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            authUserId,
-            roles,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthUserRoleOperation
+            .updateAuthUserRoleWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                authUserId,
+                roles,
+                options,
+            )
 
-    /**
-     * Lists the OAuth providers configured for the specified branch's Neon Auth integration.
-     */
+    /** Lists the OAuth providers configured for the specified branch's Neon Auth integration. */
     fun listAuthOauthProviders(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNeonAuthOauthProvidersResponse =
         dev.octri.showcase.neon.methods.AuthListAuthOauthProvidersOperation.listAuthOauthProviders(
             clientConfig,
@@ -421,25 +422,24 @@ object Auth {
             options,
         )
 
-    /**
-     * Lists the OAuth providers configured for the specified branch's Neon Auth integration.
-     */
+    /** Lists the OAuth providers configured for the specified branch's Neon Auth integration. */
     fun listAuthOauthProvidersWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNeonAuthOauthProvidersResponse> =
-        dev.octri.showcase.neon.methods.AuthListAuthOauthProvidersOperation.listAuthOauthProvidersWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthListAuthOauthProvidersOperation
+            .listAuthOauthProvidersWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Adds an OAuth provider configuration to the specified branch's Neon Auth integration.
-     * After adding, users can authenticate using the configured provider.
+     * Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After
+     * adding, users can authenticate using the configured provider.
      */
     fun addAuthOauthProvider(
         clientConfig: ClientConfig,
@@ -449,7 +449,7 @@ object Auth {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider =
         dev.octri.showcase.neon.methods.AuthAddAuthOauthProviderOperation.addAuthOauthProvider(
             clientConfig,
@@ -463,8 +463,8 @@ object Auth {
         )
 
     /**
-     * Adds an OAuth provider configuration to the specified branch's Neon Auth integration.
-     * After adding, users can authenticate using the configured provider.
+     * Adds an OAuth provider configuration to the specified branch's Neon Auth integration. After
+     * adding, users can authenticate using the configured provider.
      */
     fun addAuthOauthProviderWithRawResponse(
         clientConfig: ClientConfig,
@@ -474,22 +474,21 @@ object Auth {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOauthProvider> =
-        dev.octri.showcase.neon.methods.AuthAddAuthOauthProviderOperation.addAuthOauthProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            id,
-            clientId,
-            clientSecret,
-            microsoftTenantId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthAddAuthOauthProviderOperation
+            .addAuthOauthProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                id,
+                clientId,
+                clientSecret,
+                microsoftTenantId,
+                options,
+            )
 
-    /**
-     * Updates an OAuth provider for the specified project.
-     */
+    /** Updates an OAuth provider for the specified project. */
     fun updateAuthOauthProvider(
         clientConfig: ClientConfig,
         projectId: String,
@@ -498,22 +497,21 @@ object Auth {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOauthProvider =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthOauthProviderOperation.updateAuthOauthProvider(
-            clientConfig,
-            projectId,
-            branchId,
-            oauthProviderId,
-            clientId,
-            clientSecret,
-            microsoftTenantId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthOauthProviderOperation
+            .updateAuthOauthProvider(
+                clientConfig,
+                projectId,
+                branchId,
+                oauthProviderId,
+                clientId,
+                clientSecret,
+                microsoftTenantId,
+                options,
+            )
 
-    /**
-     * Updates an OAuth provider for the specified project.
-     */
+    /** Updates an OAuth provider for the specified project. */
     fun updateAuthOauthProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -522,66 +520,64 @@ object Auth {
         clientId: String? = null,
         clientSecret: String? = null,
         microsoftTenantId: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOauthProvider> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthOauthProviderOperation.updateAuthOauthProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            oauthProviderId,
-            clientId,
-            clientSecret,
-            microsoftTenantId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthOauthProviderOperation
+            .updateAuthOauthProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                oauthProviderId,
+                clientId,
+                clientSecret,
+                microsoftTenantId,
+                options,
+            )
 
-    /**
-     * Deletes an OAuth provider from the specified project.
-     */
+    /** Deletes an OAuth provider from the specified project. */
     fun deleteAuthOauthProvider(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         oauthProviderId: NeonAuthOauthProviderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
-        dev.octri.showcase.neon.methods.AuthDeleteAuthOauthProviderOperation.deleteAuthOauthProvider(
-            clientConfig,
-            projectId,
-            branchId,
-            oauthProviderId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthDeleteAuthOauthProviderOperation
+            .deleteAuthOauthProvider(
+                clientConfig,
+                projectId,
+                branchId,
+                oauthProviderId,
+                options,
+            )
 
-    /**
-     * Deletes an OAuth provider from the specified project.
-     */
+    /** Deletes an OAuth provider from the specified project. */
     fun deleteAuthOauthProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         oauthProviderId: NeonAuthOauthProviderId,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.neon.methods.AuthDeleteAuthOauthProviderOperation.deleteAuthOauthProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            oauthProviderId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthDeleteAuthOauthProviderOperation
+            .deleteAuthOauthProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                oauthProviderId,
+                options,
+            )
 
     /**
-     * Sends a test email using the SMTP server settings supplied in the request body to verify connectivity and
-     * credentials.
-     * The request body must include the full SMTP server settings
-     * (`host`, `port`, `username`, `password`, `sender_email`, `sender_name`) and the `recipient_email` address.
-     * Deprecated: to test a branch's already-saved configuration, use `sendNeonAuthEmailProviderTest`, which
-     * reuses the stored SMTP password server-side so the caller never has to re-supply (or be able to read) it.
-     * This endpoint remains available for testing an unsaved full configuration and for non-Better-Auth providers.
+     * Sends a test email using the SMTP server settings supplied in the request body to verify
+     * connectivity and credentials. The request body must include the full SMTP server settings
+     * (`host`, `port`, `username`, `password`, `sender_email`, `sender_name`) and the
+     * `recipient_email` address. Deprecated: to test a branch's already-saved configuration, use
+     * `sendNeonAuthEmailProviderTest`, which reuses the stored SMTP password server-side so the
+     * caller never has to re-supply (or be able to read) it. This endpoint remains available for
+     * testing an unsaved full configuration and for non-Better-Auth providers.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -596,7 +592,7 @@ object Auth {
         senderEmail: String,
         senderName: String,
         recipientEmail: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendNeonAuthTestEmailResponse =
         dev.octri.showcase.neon.methods.AuthSendAuthTestEmailOperation.sendAuthTestEmail(
             clientConfig,
@@ -613,16 +609,15 @@ object Auth {
         )
 
     /**
-     * Sends a test email using the SMTP server settings supplied in the request body to verify connectivity and
-     * credentials.
-     * The request body must include the full SMTP server settings
-     * (`host`, `port`, `username`, `password`, `sender_email`, `sender_name`) and the `recipient_email` address.
-     * Deprecated: to test a branch's already-saved configuration, use `sendNeonAuthEmailProviderTest`, which
-     * reuses the stored SMTP password server-side so the caller never has to re-supply (or be able to read) it.
-     * This endpoint remains available for testing an unsaved full configuration and for non-Better-Auth providers.
+     * Sends a test email using the SMTP server settings supplied in the request body to verify
+     * connectivity and credentials. The request body must include the full SMTP server settings
+     * (`host`, `port`, `username`, `password`, `sender_email`, `sender_name`) and the
+     * `recipient_email` address. Deprecated: to test a branch's already-saved configuration, use
+     * `sendNeonAuthEmailProviderTest`, which reuses the stored SMTP password server-side so the
+     * caller never has to re-supply (or be able to read) it. This endpoint remains available for
+     * testing an unsaved full configuration and for non-Better-Auth providers.
      *
-     * @deprecated This operation is deprecated and may be removed in a future
-     *   release.
+     * @deprecated This operation is deprecated and may be removed in a future release.
      */
     @Deprecated("This operation is deprecated and may be removed in a future release.")
     @Suppress("DEPRECATION")
@@ -637,105 +632,110 @@ object Auth {
         senderEmail: String,
         senderName: String,
         recipientEmail: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SendNeonAuthTestEmailResponse> =
-        dev.octri.showcase.neon.methods.AuthSendAuthTestEmailOperation.sendAuthTestEmailWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            host,
-            port,
-            username,
-            password,
-            senderEmail,
-            senderName,
-            recipientEmail,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthSendAuthTestEmailOperation
+            .sendAuthTestEmailWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                host,
+                port,
+                username,
+                password,
+                senderEmail,
+                senderName,
+                recipientEmail,
+                options,
+            )
 
     /**
      * Sends a test email using the branch's already-saved custom SMTP configuration. Only the
      * `recipient_email` is provided — the stored SMTP settings and password are used server-side,
      * so the caller does not need to re-supply (or be able to read) the password. This avoids the
      * GET response's masked password being sent back, which would fail SMTP authentication.
-     * Requires a configured custom SMTP provider on a Better Auth integration. A shared provider,
-     * a missing configuration, or a non-Better-Auth integration is rejected.
+     * Requires a configured custom SMTP provider on a Better Auth integration. A shared provider, a
+     * missing configuration, or a non-Better-Auth integration is rejected.
      */
     fun sendAuthEmailProviderTest(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         recipientEmail: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SendNeonAuthTestEmailResponse =
-        dev.octri.showcase.neon.methods.AuthSendAuthEmailProviderTestOperation.sendAuthEmailProviderTest(
-            clientConfig,
-            projectId,
-            branchId,
-            recipientEmail,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthSendAuthEmailProviderTestOperation
+            .sendAuthEmailProviderTest(
+                clientConfig,
+                projectId,
+                branchId,
+                recipientEmail,
+                options,
+            )
 
     /**
      * Sends a test email using the branch's already-saved custom SMTP configuration. Only the
      * `recipient_email` is provided — the stored SMTP settings and password are used server-side,
      * so the caller does not need to re-supply (or be able to read) the password. This avoids the
      * GET response's masked password being sent back, which would fail SMTP authentication.
-     * Requires a configured custom SMTP provider on a Better Auth integration. A shared provider,
-     * a missing configuration, or a non-Better-Auth integration is rejected.
+     * Requires a configured custom SMTP provider on a Better Auth integration. A shared provider, a
+     * missing configuration, or a non-Better-Auth integration is rejected.
      */
     fun sendAuthEmailProviderTestWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         recipientEmail: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<SendNeonAuthTestEmailResponse> =
-        dev.octri.showcase.neon.methods.AuthSendAuthEmailProviderTestOperation.sendAuthEmailProviderTestWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            recipientEmail,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthSendAuthEmailProviderTestOperation
+            .sendAuthEmailProviderTestWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                recipientEmail,
+                options,
+            )
 
     /**
-     * Retrieves the email and password authentication configuration for the specified branch's Neon Auth integration,
-     * including whether it is enabled and the email verification method.
+     * Retrieves the email and password authentication configuration for the specified branch's Neon
+     * Auth integration, including whether it is enabled and the email verification method.
      */
     fun getAuthEmailAndPasswordConfig(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailAndPasswordConfig =
-        dev.octri.showcase.neon.methods.AuthGetAuthEmailAndPasswordConfigOperation.getAuthEmailAndPasswordConfig(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthEmailAndPasswordConfigOperation
+            .getAuthEmailAndPasswordConfig(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Retrieves the email and password authentication configuration for the specified branch's Neon Auth integration,
-     * including whether it is enabled and the email verification method.
+     * Retrieves the email and password authentication configuration for the specified branch's Neon
+     * Auth integration, including whether it is enabled and the email verification method.
      */
     fun getAuthEmailAndPasswordConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailAndPasswordConfig> =
-        dev.octri.showcase.neon.methods.AuthGetAuthEmailAndPasswordConfigOperation.getAuthEmailAndPasswordConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthEmailAndPasswordConfigOperation
+            .getAuthEmailAndPasswordConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the email and password authentication configuration for the specified branch's Neon Auth integration.
-     * Only the fields provided in the request body are updated.
+     * Updates the email and password authentication configuration for the specified branch's Neon
+     * Auth integration. Only the fields provided in the request body are updated.
      */
     fun updateAuthEmailAndPasswordConfig(
         clientConfig: ClientConfig,
@@ -748,25 +748,26 @@ object Auth {
         sendVerificationEmailOnSignUp: Boolean? = null,
         sendVerificationEmailOnSignIn: Boolean? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailAndPasswordConfig =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailAndPasswordConfigOperation.updateAuthEmailAndPasswordConfig(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            emailVerificationMethod,
-            requireEmailVerification,
-            autoSignInAfterVerification,
-            sendVerificationEmailOnSignUp,
-            sendVerificationEmailOnSignIn,
-            disableSignUp,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailAndPasswordConfigOperation
+            .updateAuthEmailAndPasswordConfig(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                emailVerificationMethod,
+                requireEmailVerification,
+                autoSignInAfterVerification,
+                sendVerificationEmailOnSignUp,
+                sendVerificationEmailOnSignIn,
+                disableSignUp,
+                options,
+            )
 
     /**
-     * Updates the email and password authentication configuration for the specified branch's Neon Auth integration.
-     * Only the fields provided in the request body are updated.
+     * Updates the email and password authentication configuration for the specified branch's Neon
+     * Auth integration. Only the fields provided in the request body are updated.
      */
     fun updateAuthEmailAndPasswordConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -779,21 +780,22 @@ object Auth {
         sendVerificationEmailOnSignUp: Boolean? = null,
         sendVerificationEmailOnSignIn: Boolean? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailAndPasswordConfig> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailAndPasswordConfigOperation.updateAuthEmailAndPasswordConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            emailVerificationMethod,
-            requireEmailVerification,
-            autoSignInAfterVerification,
-            sendVerificationEmailOnSignUp,
-            sendVerificationEmailOnSignIn,
-            disableSignUp,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailAndPasswordConfigOperation
+            .updateAuthEmailAndPasswordConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                emailVerificationMethod,
+                requireEmailVerification,
+                autoSignInAfterVerification,
+                sendVerificationEmailOnSignUp,
+                sendVerificationEmailOnSignIn,
+                disableSignUp,
+                options,
+            )
 
     /**
      * Retrieves the email provider configuration for the specified branch's Neon Auth integration,
@@ -803,7 +805,7 @@ object Auth {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailServerConfigResponse =
         dev.octri.showcase.neon.methods.AuthGetAuthEmailProviderOperation.getAuthEmailProvider(
             clientConfig,
@@ -820,66 +822,70 @@ object Auth {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailServerConfigResponse> =
-        dev.octri.showcase.neon.methods.AuthGetAuthEmailProviderOperation.getAuthEmailProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthEmailProviderOperation
+            .getAuthEmailProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the email provider configuration for a branch's Neon Auth integration. Use the `standard` fields to
-     * configure SMTP settings and the sender identity; Better Auth integrations merge omitted fields, while Legacy
-     * Stack Auth integrations require all six standard fields on each update. Returns the updated email provider
-     * configuration.
+     * Updates the email provider configuration for a branch's Neon Auth integration. Use the
+     * `standard` fields to configure SMTP settings and the sender identity; Better Auth
+     * integrations merge omitted fields, while Legacy Stack Auth integrations require all six
+     * standard fields on each update. Returns the updated email provider configuration.
      */
     fun updateAuthEmailProvider(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         body: NeonAuthEmailServerConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthEmailServerConfigResponse =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailProviderOperation.updateAuthEmailProvider(
-            clientConfig,
-            projectId,
-            branchId,
-            body,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailProviderOperation
+            .updateAuthEmailProvider(
+                clientConfig,
+                projectId,
+                branchId,
+                body,
+                options,
+            )
 
     /**
-     * Updates the email provider configuration for a branch's Neon Auth integration. Use the `standard` fields to
-     * configure SMTP settings and the sender identity; Better Auth integrations merge omitted fields, while Legacy
-     * Stack Auth integrations require all six standard fields on each update. Returns the updated email provider
-     * configuration.
+     * Updates the email provider configuration for a branch's Neon Auth integration. Use the
+     * `standard` fields to configure SMTP settings and the sender identity; Better Auth
+     * integrations merge omitted fields, while Legacy Stack Auth integrations require all six
+     * standard fields on each update. Returns the updated email provider configuration.
      */
     fun updateAuthEmailProviderWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         body: NeonAuthEmailServerConfig,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthEmailServerConfigResponse> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailProviderOperation.updateAuthEmailProviderWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            body,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthEmailProviderOperation
+            .updateAuthEmailProviderWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                body,
+                options,
+            )
 
     /**
-     * Retrieves the localhost allow setting for the specified branch's Neon Auth integration.
-     * When enabled, authentication flows work from `localhost` without adding it to the redirect URI whitelist.
+     * Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When
+     * enabled, authentication flows work from `localhost` without adding it to the redirect URI
+     * whitelist.
      */
     fun getAuthAllowLocalhost(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthAllowLocalhostResponse =
         dev.octri.showcase.neon.methods.AuthGetAuthAllowLocalhostOperation.getAuthAllowLocalhost(
             clientConfig,
@@ -889,70 +895,76 @@ object Auth {
         )
 
     /**
-     * Retrieves the localhost allow setting for the specified branch's Neon Auth integration.
-     * When enabled, authentication flows work from `localhost` without adding it to the redirect URI whitelist.
+     * Retrieves the localhost allow setting for the specified branch's Neon Auth integration. When
+     * enabled, authentication flows work from `localhost` without adding it to the redirect URI
+     * whitelist.
      */
     fun getAuthAllowLocalhostWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthAllowLocalhostResponse> =
-        dev.octri.showcase.neon.methods.AuthGetAuthAllowLocalhostOperation.getAuthAllowLocalhostWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthAllowLocalhostOperation
+            .getAuthAllowLocalhostWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the localhost allow setting for the specified branch's Neon Auth integration.
-     * When enabled, authentication flows work from `localhost` without adding it to the redirect URI whitelist.
+     * Updates the localhost allow setting for the specified branch's Neon Auth integration. When
+     * enabled, authentication flows work from `localhost` without adding it to the redirect URI
+     * whitelist.
      */
     fun updateAuthAllowLocalhost(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         allowLocalhost: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthAllowLocalhostResponse =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthAllowLocalhostOperation.updateAuthAllowLocalhost(
-            clientConfig,
-            projectId,
-            branchId,
-            allowLocalhost,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthAllowLocalhostOperation
+            .updateAuthAllowLocalhost(
+                clientConfig,
+                projectId,
+                branchId,
+                allowLocalhost,
+                options,
+            )
 
     /**
-     * Updates the localhost allow setting for the specified branch's Neon Auth integration.
-     * When enabled, authentication flows work from `localhost` without adding it to the redirect URI whitelist.
+     * Updates the localhost allow setting for the specified branch's Neon Auth integration. When
+     * enabled, authentication flows work from `localhost` without adding it to the redirect URI
+     * whitelist.
      */
     fun updateAuthAllowLocalhostWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         allowLocalhost: Boolean,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthAllowLocalhostResponse> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthAllowLocalhostOperation.updateAuthAllowLocalhostWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            allowLocalhost,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthAllowLocalhostOperation
+            .updateAuthAllowLocalhostWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                allowLocalhost,
+                options,
+            )
 
     /**
-     * Returns all plugin configurations for Neon Auth in a single response.
-     * This endpoint aggregates organization, email provider, email and password,
-     * OAuth providers, and localhost settings.
+     * Returns all plugin configurations for Neon Auth in a single response. This endpoint
+     * aggregates organization, email provider, email and password, OAuth providers, and localhost
+     * settings.
      */
     fun getAuthPluginConfigs(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthPluginConfigs =
         dev.octri.showcase.neon.methods.AuthGetAuthPluginConfigsOperation.getAuthPluginConfigs(
             clientConfig,
@@ -962,26 +974,27 @@ object Auth {
         )
 
     /**
-     * Returns all plugin configurations for Neon Auth in a single response.
-     * This endpoint aggregates organization, email provider, email and password,
-     * OAuth providers, and localhost settings.
+     * Returns all plugin configurations for Neon Auth in a single response. This endpoint
+     * aggregates organization, email provider, email and password, OAuth providers, and localhost
+     * settings.
      */
     fun getAuthPluginConfigsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthPluginConfigs> =
-        dev.octri.showcase.neon.methods.AuthGetAuthPluginConfigsOperation.getAuthPluginConfigsWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthPluginConfigsOperation
+            .getAuthPluginConfigsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the organization plugin configuration for Neon Auth.
-     * The organization plugin enables multi-tenant organization support.
+     * Updates the organization plugin configuration for Neon Auth. The organization plugin enables
+     * multi-tenant organization support.
      */
     fun updateAuthOrganizationPlugin(
         clientConfig: ClientConfig,
@@ -992,23 +1005,24 @@ object Auth {
         membershipLimit: Int? = null,
         creatorRole: NeonAuthOrganizationConfigUpdateCreatorRoleEnum? = null,
         sendInvitationEmail: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOrganizationConfig =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthOrganizationPluginOperation.updateAuthOrganizationPlugin(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            organizationLimit,
-            membershipLimit,
-            creatorRole,
-            sendInvitationEmail,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthOrganizationPluginOperation
+            .updateAuthOrganizationPlugin(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                organizationLimit,
+                membershipLimit,
+                creatorRole,
+                sendInvitationEmail,
+                options,
+            )
 
     /**
-     * Updates the organization plugin configuration for Neon Auth.
-     * The organization plugin enables multi-tenant organization support.
+     * Updates the organization plugin configuration for Neon Auth. The organization plugin enables
+     * multi-tenant organization support.
      */
     fun updateAuthOrganizationPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -1019,30 +1033,31 @@ object Auth {
         membershipLimit: Int? = null,
         creatorRole: NeonAuthOrganizationConfigUpdateCreatorRoleEnum? = null,
         sendInvitationEmail: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOrganizationConfig> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthOrganizationPluginOperation.updateAuthOrganizationPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            organizationLimit,
-            membershipLimit,
-            creatorRole,
-            sendInvitationEmail,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthOrganizationPluginOperation
+            .updateAuthOrganizationPluginWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                organizationLimit,
+                membershipLimit,
+                creatorRole,
+                sendInvitationEmail,
+                options,
+            )
 
     /**
-     * Updates the auth configuration for the branch.
-     * Currently supports updating the application name used in auth emails.
+     * Updates the auth configuration for the branch. Currently supports updating the application
+     * name used in auth emails.
      */
     fun updateAuthConfig(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthConfigResponse =
         dev.octri.showcase.neon.methods.AuthUpdateAuthConfigOperation.updateAuthConfig(
             clientConfig,
@@ -1053,27 +1068,28 @@ object Auth {
         )
 
     /**
-     * Updates the auth configuration for the branch.
-     * Currently supports updating the application name used in auth emails.
+     * Updates the auth configuration for the branch. Currently supports updating the application
+     * name used in auth emails.
      */
     fun updateAuthConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         name: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthConfigResponse> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthConfigOperation.updateAuthConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            name,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthConfigOperation
+            .updateAuthConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                name,
+                options,
+            )
 
     /**
-     * Updates the magic link plugin configuration for Neon Auth.
-     * The magic link plugin enables passwordless authentication via email magic links.
+     * Updates the magic link plugin configuration for Neon Auth. The magic link plugin enables
+     * passwordless authentication via email magic links.
      */
     fun updateAuthMagicLinkPlugin(
         clientConfig: ClientConfig,
@@ -1082,21 +1098,22 @@ object Auth {
         enabled: Boolean? = null,
         expiresIn: Int? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthMagicLinkConfig =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthMagicLinkPluginOperation.updateAuthMagicLinkPlugin(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            expiresIn,
-            disableSignUp,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthMagicLinkPluginOperation
+            .updateAuthMagicLinkPlugin(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                expiresIn,
+                disableSignUp,
+                options,
+            )
 
     /**
-     * Updates the magic link plugin configuration for Neon Auth.
-     * The magic link plugin enables passwordless authentication via email magic links.
+     * Updates the magic link plugin configuration for Neon Auth. The magic link plugin enables
+     * passwordless authentication via email magic links.
      */
     fun updateAuthMagicLinkPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -1105,58 +1122,61 @@ object Auth {
         enabled: Boolean? = null,
         expiresIn: Int? = null,
         disableSignUp: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthMagicLinkConfig> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthMagicLinkPluginOperation.updateAuthMagicLinkPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            expiresIn,
-            disableSignUp,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthMagicLinkPluginOperation
+            .updateAuthMagicLinkPluginWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                expiresIn,
+                disableSignUp,
+                options,
+            )
 
     /**
-     * Returns the phone number plugin configuration for Neon Auth.
-     * The phone number plugin enables phone-based OTP authentication.
+     * Returns the phone number plugin configuration for Neon Auth. The phone number plugin enables
+     * phone-based OTP authentication.
      */
     fun getAuthPhoneNumberPlugin(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthPhoneNumberConfig =
-        dev.octri.showcase.neon.methods.AuthGetAuthPhoneNumberPluginOperation.getAuthPhoneNumberPlugin(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthPhoneNumberPluginOperation
+            .getAuthPhoneNumberPlugin(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Returns the phone number plugin configuration for Neon Auth.
-     * The phone number plugin enables phone-based OTP authentication.
+     * Returns the phone number plugin configuration for Neon Auth. The phone number plugin enables
+     * phone-based OTP authentication.
      */
     fun getAuthPhoneNumberPluginWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthPhoneNumberConfig> =
-        dev.octri.showcase.neon.methods.AuthGetAuthPhoneNumberPluginOperation.getAuthPhoneNumberPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthPhoneNumberPluginOperation
+            .getAuthPhoneNumberPluginWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the phone number plugin configuration for Neon Auth.
-     * Only the fields provided in the request body are updated; omitted fields retain their current values.
-     * The phone number plugin enables phone-based OTP authentication.
-     * OTP codes are delivered via the `send.otp` webhook event with `delivery_preference: "sms"`.
-     * A webhook must be configured with the `send.otp` event enabled for SMS delivery to work.
+     * Updates the phone number plugin configuration for Neon Auth. Only the fields provided in the
+     * request body are updated; omitted fields retain their current values. The phone number plugin
+     * enables phone-based OTP authentication. OTP codes are delivered via the `send.otp` webhook
+     * event with `delivery_preference: "sms"`. A webhook must be configured with the `send.otp`
+     * event enabled for SMS delivery to work.
      */
     fun updateAuthPhoneNumberPlugin(
         clientConfig: ClientConfig,
@@ -1164,23 +1184,24 @@ object Auth {
         branchId: String,
         enabled: Boolean? = null,
         otpExpiresIn: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthPhoneNumberConfig =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthPhoneNumberPluginOperation.updateAuthPhoneNumberPlugin(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            otpExpiresIn,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthPhoneNumberPluginOperation
+            .updateAuthPhoneNumberPlugin(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                otpExpiresIn,
+                options,
+            )
 
     /**
-     * Updates the phone number plugin configuration for Neon Auth.
-     * Only the fields provided in the request body are updated; omitted fields retain their current values.
-     * The phone number plugin enables phone-based OTP authentication.
-     * OTP codes are delivered via the `send.otp` webhook event with `delivery_preference: "sms"`.
-     * A webhook must be configured with the `send.otp` event enabled for SMS delivery to work.
+     * Updates the phone number plugin configuration for Neon Auth. Only the fields provided in the
+     * request body are updated; omitted fields retain their current values. The phone number plugin
+     * enables phone-based OTP authentication. OTP codes are delivered via the `send.otp` webhook
+     * event with `delivery_preference: "sms"`. A webhook must be configured with the `send.otp`
+     * event enabled for SMS delivery to work.
      */
     fun updateAuthPhoneNumberPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -1188,59 +1209,60 @@ object Auth {
         branchId: String,
         enabled: Boolean? = null,
         otpExpiresIn: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthPhoneNumberConfig> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthPhoneNumberPluginOperation.updateAuthPhoneNumberPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            otpExpiresIn,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthPhoneNumberPluginOperation
+            .updateAuthPhoneNumberPluginWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                otpExpiresIn,
+                options,
+            )
 
     /**
-     * Returns the OAuth provider plugin configuration for Neon Auth.
-     * The OAuth provider plugin lets Neon Auth act as an OAuth 2.1 authorization server for your own clients, such as
-     * MCP clients.
+     * Returns the OAuth provider plugin configuration for Neon Auth. The OAuth provider plugin lets
+     * Neon Auth act as an OAuth 2.1 authorization server for your own clients, such as MCP clients.
      */
     fun getAuthOAuthProviderPlugin(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthProviderConfig =
-        dev.octri.showcase.neon.methods.AuthGetAuthOAuthProviderPluginOperation.getAuthOAuthProviderPlugin(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthOAuthProviderPluginOperation
+            .getAuthOAuthProviderPlugin(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Returns the OAuth provider plugin configuration for Neon Auth.
-     * The OAuth provider plugin lets Neon Auth act as an OAuth 2.1 authorization server for your own clients, such as
-     * MCP clients.
+     * Returns the OAuth provider plugin configuration for Neon Auth. The OAuth provider plugin lets
+     * Neon Auth act as an OAuth 2.1 authorization server for your own clients, such as MCP clients.
      */
     fun getAuthOAuthProviderPluginWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthProviderConfig> =
-        dev.octri.showcase.neon.methods.AuthGetAuthOAuthProviderPluginOperation.getAuthOAuthProviderPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthOAuthProviderPluginOperation
+            .getAuthOAuthProviderPluginWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the OAuth provider plugin configuration for Neon Auth.
-     * Only the fields provided in the request body are updated; omitted fields retain their current values.
-     * A provided `resources` list replaces the stored list.
-     * A provided `mcp` object replaces the stored MCP configuration and must include `resource`.
-     * The plugin can only be enabled on the project's root branch.
+     * Updates the OAuth provider plugin configuration for Neon Auth. Only the fields provided in
+     * the request body are updated; omitted fields retain their current values. A provided
+     * `resources` list replaces the stored list. A provided `mcp` object replaces the stored MCP
+     * configuration and must include `resource`. The plugin can only be enabled on the project's
+     * root branch.
      */
     fun updateAuthOAuthProviderPlugin(
         clientConfig: ClientConfig,
@@ -1251,26 +1273,27 @@ object Auth {
         consentPage: String? = null,
         mcp: NeonAuthOAuthProviderMcpUpdate? = null,
         resources: List<NeonAuthOAuthProviderResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthProviderConfig =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthOAuthProviderPluginOperation.updateAuthOAuthProviderPlugin(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            loginPage,
-            consentPage,
-            mcp,
-            resources,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthOAuthProviderPluginOperation
+            .updateAuthOAuthProviderPlugin(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                loginPage,
+                consentPage,
+                mcp,
+                resources,
+                options,
+            )
 
     /**
-     * Updates the OAuth provider plugin configuration for Neon Auth.
-     * Only the fields provided in the request body are updated; omitted fields retain their current values.
-     * A provided `resources` list replaces the stored list.
-     * A provided `mcp` object replaces the stored MCP configuration and must include `resource`.
-     * The plugin can only be enabled on the project's root branch.
+     * Updates the OAuth provider plugin configuration for Neon Auth. Only the fields provided in
+     * the request body are updated; omitted fields retain their current values. A provided
+     * `resources` list replaces the stored list. A provided `mcp` object replaces the stored MCP
+     * configuration and must include `resource`. The plugin can only be enabled on the project's
+     * root branch.
      */
     fun updateAuthOAuthProviderPluginWithRawResponse(
         clientConfig: ClientConfig,
@@ -1281,29 +1304,30 @@ object Auth {
         consentPage: String? = null,
         mcp: NeonAuthOAuthProviderMcpUpdate? = null,
         resources: List<NeonAuthOAuthProviderResource>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthProviderConfig> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthOAuthProviderPluginOperation.updateAuthOAuthProviderPluginWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            loginPage,
-            consentPage,
-            mcp,
-            resources,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthOAuthProviderPluginOperation
+            .updateAuthOAuthProviderPluginWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                loginPage,
+                consentPage,
+                mcp,
+                resources,
+                options,
+            )
 
     /**
-     * Lists the OAuth clients registered for the branch's Neon Auth OAuth provider.
-     * Client secrets are never returned.
+     * Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets
+     * are never returned.
      */
     fun listAuthOAuthClients(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListNeonAuthOAuthClientsResponse =
         dev.octri.showcase.neon.methods.AuthListAuthOAuthClientsOperation.listAuthOAuthClients(
             clientConfig,
@@ -1313,26 +1337,27 @@ object Auth {
         )
 
     /**
-     * Lists the OAuth clients registered for the branch's Neon Auth OAuth provider.
-     * Client secrets are never returned.
+     * Lists the OAuth clients registered for the branch's Neon Auth OAuth provider. Client secrets
+     * are never returned.
      */
     fun listAuthOAuthClientsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListNeonAuthOAuthClientsResponse> =
-        dev.octri.showcase.neon.methods.AuthListAuthOAuthClientsOperation.listAuthOAuthClientsWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthListAuthOAuthClientsOperation
+            .listAuthOAuthClientsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Registers an OAuth client with the branch's Neon Auth OAuth provider.
-     * For `confidential` clients the response includes the `client_secret`, which is shown only once.
-     * Every entry in `resources` must be configured on the OAuth provider plugin.
+     * Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential`
+     * clients the response includes the `client_secret`, which is shown only once. Every entry in
+     * `resources` must be configured on the OAuth provider plugin.
      */
     fun createAuthOAuthClient(
         clientConfig: ClientConfig,
@@ -1343,7 +1368,7 @@ object Auth {
         type: NeonAuthOAuthClientType,
         resources: List<String>,
         skipConsent: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClientCreated =
         dev.octri.showcase.neon.methods.AuthCreateAuthOAuthClientOperation.createAuthOAuthClient(
             clientConfig,
@@ -1358,9 +1383,9 @@ object Auth {
         )
 
     /**
-     * Registers an OAuth client with the branch's Neon Auth OAuth provider.
-     * For `confidential` clients the response includes the `client_secret`, which is shown only once.
-     * Every entry in `resources` must be configured on the OAuth provider plugin.
+     * Registers an OAuth client with the branch's Neon Auth OAuth provider. For `confidential`
+     * clients the response includes the `client_secret`, which is shown only once. Every entry in
+     * `resources` must be configured on the OAuth provider plugin.
      */
     fun createAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
@@ -1371,30 +1396,31 @@ object Auth {
         type: NeonAuthOAuthClientType,
         resources: List<String>,
         skipConsent: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClientCreated> =
-        dev.octri.showcase.neon.methods.AuthCreateAuthOAuthClientOperation.createAuthOAuthClientWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            name,
-            redirectUris,
-            type,
-            resources,
-            skipConsent,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthCreateAuthOAuthClientOperation
+            .createAuthOAuthClientWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                name,
+                redirectUris,
+                type,
+                resources,
+                skipConsent,
+                options,
+            )
 
     /**
-     * Returns an OAuth client registered with the branch's Neon Auth OAuth provider.
-     * The client secret is never returned.
+     * Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client
+     * secret is never returned.
      */
     fun getAuthOAuthClient(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClient =
         dev.octri.showcase.neon.methods.AuthGetAuthOAuthClientOperation.getAuthOAuthClient(
             clientConfig,
@@ -1405,27 +1431,28 @@ object Auth {
         )
 
     /**
-     * Returns an OAuth client registered with the branch's Neon Auth OAuth provider.
-     * The client secret is never returned.
+     * Returns an OAuth client registered with the branch's Neon Auth OAuth provider. The client
+     * secret is never returned.
      */
     fun getAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClient> =
-        dev.octri.showcase.neon.methods.AuthGetAuthOAuthClientOperation.getAuthOAuthClientWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthOAuthClientOperation
+            .getAuthOAuthClientWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                options,
+            )
 
     /**
-     * Updates an OAuth client. Only the fields provided in the request body are updated.
-     * A provided `resources` list replaces the client's stored list. The client `type` cannot be changed.
+     * Updates an OAuth client. Only the fields provided in the request body are updated. A provided
+     * `resources` list replaces the client's stored list. The client `type` cannot be changed.
      */
     fun updateAuthOAuthClient(
         clientConfig: ClientConfig,
@@ -1437,7 +1464,7 @@ object Auth {
         skipConsent: Boolean? = null,
         disabled: Boolean? = null,
         resources: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClient =
         dev.octri.showcase.neon.methods.AuthUpdateAuthOAuthClientOperation.updateAuthOAuthClient(
             clientConfig,
@@ -1453,8 +1480,8 @@ object Auth {
         )
 
     /**
-     * Updates an OAuth client. Only the fields provided in the request body are updated.
-     * A provided `resources` list replaces the client's stored list. The client `type` cannot be changed.
+     * Updates an OAuth client. Only the fields provided in the request body are updated. A provided
+     * `resources` list replaces the client's stored list. The client `type` cannot be changed.
      */
     fun updateAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
@@ -1466,30 +1493,29 @@ object Auth {
         skipConsent: Boolean? = null,
         disabled: Boolean? = null,
         resources: List<String>? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClient> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthOAuthClientOperation.updateAuthOAuthClientWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            clientId,
-            name,
-            redirectUris,
-            skipConsent,
-            disabled,
-            resources,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthOAuthClientOperation
+            .updateAuthOAuthClientWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                name,
+                redirectUris,
+                skipConsent,
+                disabled,
+                resources,
+                options,
+            )
 
-    /**
-     * Deletes an OAuth client. Tokens already issued to the client are not revoked.
-     */
+    /** Deletes an OAuth client. Tokens already issued to the client are not revoked. */
     fun deleteAuthOAuthClient(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit =
         dev.octri.showcase.neon.methods.AuthDeleteAuthOAuthClientOperation.deleteAuthOAuthClient(
             clientConfig,
@@ -1499,71 +1525,72 @@ object Auth {
             options,
         )
 
-    /**
-     * Deletes an OAuth client. Tokens already issued to the client are not revoked.
-     */
+    /** Deletes an OAuth client. Tokens already issued to the client are not revoked. */
     fun deleteAuthOAuthClientWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> =
-        dev.octri.showcase.neon.methods.AuthDeleteAuthOAuthClientOperation.deleteAuthOAuthClientWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthDeleteAuthOAuthClientOperation
+            .deleteAuthOAuthClientWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                options,
+            )
 
     /**
-     * Generates a new secret for a confidential OAuth client and invalidates the previous one.
-     * The new secret is shown only once.
+     * Generates a new secret for a confidential OAuth client and invalidates the previous one. The
+     * new secret is shown only once.
      */
     fun rotateAuthOAuthClientSecret(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthOAuthClientSecret =
-        dev.octri.showcase.neon.methods.AuthRotateAuthOAuthClientSecretOperation.rotateAuthOAuthClientSecret(
-            clientConfig,
-            projectId,
-            branchId,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthRotateAuthOAuthClientSecretOperation
+            .rotateAuthOAuthClientSecret(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                options,
+            )
 
     /**
-     * Generates a new secret for a confidential OAuth client and invalidates the previous one.
-     * The new secret is shown only once.
+     * Generates a new secret for a confidential OAuth client and invalidates the previous one. The
+     * new secret is shown only once.
      */
     fun rotateAuthOAuthClientSecretWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         clientId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthOAuthClientSecret> =
-        dev.octri.showcase.neon.methods.AuthRotateAuthOAuthClientSecretOperation.rotateAuthOAuthClientSecretWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            clientId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthRotateAuthOAuthClientSecretOperation
+            .rotateAuthOAuthClientSecretWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                clientId,
+                options,
+            )
 
     /**
-     * Returns the webhook configuration for the specified branch's Neon Auth integration,
-     * including the endpoint URL and the events that trigger it.
+     * Returns the webhook configuration for the specified branch's Neon Auth integration, including
+     * the endpoint URL and the events that trigger it.
      */
     fun getAuthWebhookConfig(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthWebhookConfig =
         dev.octri.showcase.neon.methods.AuthGetAuthWebhookConfigOperation.getAuthWebhookConfig(
             clientConfig,
@@ -1573,25 +1600,26 @@ object Auth {
         )
 
     /**
-     * Returns the webhook configuration for the specified branch's Neon Auth integration,
-     * including the endpoint URL and the events that trigger it.
+     * Returns the webhook configuration for the specified branch's Neon Auth integration, including
+     * the endpoint URL and the events that trigger it.
      */
     fun getAuthWebhookConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthWebhookConfig> =
-        dev.octri.showcase.neon.methods.AuthGetAuthWebhookConfigOperation.getAuthWebhookConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthGetAuthWebhookConfigOperation
+            .getAuthWebhookConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                options,
+            )
 
     /**
-     * Updates the webhook configuration for the specified branch's Neon Auth integration.
-     * Webhooks notify an external endpoint when auth events occur, such as user creation or sign-in.
+     * Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks
+     * notify an external endpoint when auth events occur, such as user creation or sign-in.
      */
     fun updateAuthWebhookConfig(
         clientConfig: ClientConfig,
@@ -1601,22 +1629,23 @@ object Auth {
         webhookUrl: String? = null,
         enabledEvents: List<NeonAuthWebhookConfigEnabledEventsItemEnum>? = null,
         timeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthWebhookConfig =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthWebhookConfigOperation.updateAuthWebhookConfig(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            webhookUrl,
-            enabledEvents,
-            timeoutSeconds,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthWebhookConfigOperation
+            .updateAuthWebhookConfig(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                webhookUrl,
+                enabledEvents,
+                timeoutSeconds,
+                options,
+            )
 
     /**
-     * Updates the webhook configuration for the specified branch's Neon Auth integration.
-     * Webhooks notify an external endpoint when auth events occur, such as user creation or sign-in.
+     * Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks
+     * notify an external endpoint when auth events occur, such as user creation or sign-in.
      */
     fun updateAuthWebhookConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -1626,16 +1655,17 @@ object Auth {
         webhookUrl: String? = null,
         enabledEvents: List<NeonAuthWebhookConfigEnabledEventsItemEnum>? = null,
         timeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthWebhookConfig> =
-        dev.octri.showcase.neon.methods.AuthUpdateAuthWebhookConfigOperation.updateAuthWebhookConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            webhookUrl,
-            enabledEvents,
-            timeoutSeconds,
-            options,
-        )
+        dev.octri.showcase.neon.methods.AuthUpdateAuthWebhookConfigOperation
+            .updateAuthWebhookConfigWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                webhookUrl,
+                enabledEvents,
+                timeoutSeconds,
+                options,
+            )
 }

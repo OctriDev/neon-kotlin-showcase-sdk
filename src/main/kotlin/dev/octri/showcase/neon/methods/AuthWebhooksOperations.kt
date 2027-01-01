@@ -14,8 +14,8 @@ import dev.octri.showcase.neon.models.NeonAuthWebhookConfigEnabledEventsItemEnum
 
 internal object AuthGetAuthWebhookConfigOperation {
     /**
-     * Returns the webhook configuration for the specified branch's Neon Auth integration, including the endpoint URL
-     * and the events that trigger it.
+     * Returns the webhook configuration for the specified branch's Neon Auth integration, including
+     * the endpoint URL and the events that trigger it.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -24,17 +24,20 @@ internal object AuthGetAuthWebhookConfigOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthWebhookConfig {
         return getAuthWebhookConfigWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getAuthWebhookConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuthWebhookConfig], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun getAuthWebhookConfigWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthWebhookConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -49,7 +52,7 @@ internal object AuthGetAuthWebhookConfigOperation {
                 config = clientConfig,
                 operationId = "getAuthWebhookConfig",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -57,18 +60,18 @@ internal object AuthGetAuthWebhookConfigOperation {
 
 internal object AuthUpdateAuthWebhookConfigOperation {
     /**
-     * Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks notify an external
-     * endpoint when auth events occur, such as user creation or sign-in.
+     * Updates the webhook configuration for the specified branch's Neon Auth integration. Webhooks
+     * notify an external endpoint when auth events occur, such as user creation or sign-in.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param enabled Whether the webhook is active.
      * @param webhookUrl Destination URL that receives webhook event payloads.
-     * @param enabledEvents Event types that trigger this webhook. Covers user
-     *   lifecycle, email/OTP delivery, organization invitations, and phone
-     *   verification events; see the enum for exact values.
-     * @param timeoutSeconds Maximum time, in seconds, to wait for a response from
-     *   the webhook endpoint.
+     * @param enabledEvents Event types that trigger this webhook. Covers user lifecycle, email/OTP
+     *   delivery, organization invitations, and phone verification events; see the enum for exact
+     *   values.
+     * @param timeoutSeconds Maximum time, in seconds, to wait for a response from the webhook
+     *   endpoint.
      */
     fun updateAuthWebhookConfig(
         clientConfig: ClientConfig,
@@ -78,22 +81,24 @@ internal object AuthUpdateAuthWebhookConfigOperation {
         webhookUrl: String? = null,
         enabledEvents: List<NeonAuthWebhookConfigEnabledEventsItemEnum>? = null,
         timeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthWebhookConfig {
         return updateAuthWebhookConfigWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            enabled,
-            webhookUrl,
-            enabledEvents,
-            timeoutSeconds,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                enabled,
+                webhookUrl,
+                enabledEvents,
+                timeoutSeconds,
+                options,
+            )
+            .data
     }
 
     /**
-     * [updateAuthWebhookConfig], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [updateAuthWebhookConfig], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun updateAuthWebhookConfigWithRawResponse(
         clientConfig: ClientConfig,
@@ -103,14 +108,18 @@ internal object AuthUpdateAuthWebhookConfigOperation {
         webhookUrl: String? = null,
         enabledEvents: List<NeonAuthWebhookConfigEnabledEventsItemEnum>? = null,
         timeoutSeconds: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthWebhookConfig> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
         if (timeoutSeconds != null) {
-            Validation.validateRange("timeout_seconds", timeoutSeconds, Validation.RangeOpts(min = 1.0, max = 10.0))
+            Validation.validateRange(
+                "timeout_seconds",
+                timeoutSeconds,
+                Validation.RangeOpts(min = 1.0, max = 10.0),
+            )
         }
 
         return SdkClient.request<NeonAuthWebhookConfig>(
@@ -120,15 +129,16 @@ internal object AuthUpdateAuthWebhookConfigOperation {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth" +
                     "/webhooks",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "enabled" to enabled,
-                    "webhook_url" to SdkClient.omitIfNull(webhookUrl),
-                    "enabled_events" to SdkClient.omitIfNull(enabledEvents),
-                    "timeout_seconds" to SdkClient.omitIfNull(timeoutSeconds)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "enabled" to enabled,
+                        "webhook_url" to SdkClient.omitIfNull(webhookUrl),
+                        "enabled_events" to SdkClient.omitIfNull(enabledEvents),
+                        "timeout_seconds" to SdkClient.omitIfNull(timeoutSeconds),
+                    ),
                 operationId = "updateAuthWebhookConfig",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

@@ -28,11 +28,9 @@ object Functions {
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param cursor A cursor to use in pagination. A cursor defines your place in
-     *   the data list. Include `response.pagination.next` in subsequent API calls to
-     *   fetch next page of the list.
-     * @param limit Specify a value from 1 to 1000 to limit number of functions in
-     *   the response
+     * @param cursor A cursor to use in pagination. A cursor defines your place in the data list.
+     *   Include `response.pagination.next` in subsequent API calls to fetch next page of the list.
+     * @param limit Specify a value from 1 to 1000 to limit number of functions in the response
      */
     fun listFunctions(
         clientConfig: ClientConfig,
@@ -40,19 +38,30 @@ object Functions {
         branchId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFunctionsResponse {
-        return listFunctionsWithRawResponse(clientConfig, projectId, branchId, cursor, limit, options).data
+        return listFunctionsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                cursor,
+                limit,
+                options,
+            )
+            .data
     }
 
-    /** [listFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listFunctionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListFunctionsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -68,10 +77,14 @@ object Functions {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/functions",
                 config = clientConfig,
-                query = mapOf("cursor" to SdkClient.queryValue(cursor), "limit" to SdkClient.queryValue(limit)),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listFunctions",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -88,18 +101,21 @@ object Functions {
         projectId: String,
         branchId: String,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonFunctionResponse {
         return getFunctionsWithRawResponse(clientConfig, projectId, branchId, slug, options).data
     }
 
-    /** [getFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getFunctionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonFunctionResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -116,24 +132,25 @@ object Functions {
                 config = clientConfig,
                 operationId = "getFunctions",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Updates the function's mutable metadata — currently only the display `name`. A string sets the display name;
-     * `null` clears it, after which the function's `name` falls back to its slug. Leading and trailing whitespace is
-     * trimmed; a whitespace-only name is rejected. Acts only on a function owned by the branch: a slug that is only
-     * inherited from an ancestor branch returns 404 — rename it on the branch that owns it. Like every other change on
-     * a branch, a rename is isolated per…
+     * Updates the function's mutable metadata — currently only the display `name`. A string sets
+     * the display name; `null` clears it, after which the function's `name` falls back to its slug.
+     * Leading and trailing whitespace is trimmed; a whitespace-only name is rejected. Acts only on
+     * a function owned by the branch: a slug that is only inherited from an ancestor branch returns
+     * 404 — rename it on the branch that owns it. Like every other change on a branch, a rename is
+     * isolated per…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param slug The function slug
-     * @param name New display name for the function. `null` clears the display name;
-     *   the function's `name` then falls back to its slug. Leading and trailing
-     *   whitespace is trimmed; a whitespace-only name is rejected.
+     * @param name New display name for the function. `null` clears the display name; the function's
+     *   `name` then falls back to its slug. Leading and trailing whitespace is trimmed; a
+     *   whitespace-only name is rejected.
      */
     fun updateFunctions(
         clientConfig: ClientConfig,
@@ -141,19 +158,30 @@ object Functions {
         branchId: String,
         slug: String,
         name: String?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonFunctionResponse {
-        return updateFunctionsWithRawResponse(clientConfig, projectId, branchId, slug, name, options).data
+        return updateFunctionsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                slug,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [updateFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun updateFunctionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         slug: String,
         name: String?,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonFunctionResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -162,7 +190,7 @@ object Functions {
         Validation.validatePattern("slug", slug, "^[a-z0-9]{1,20}$")
 
         if (name != null) {
-        Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
+            Validation.validateLength("name", name, Validation.LengthOpts(min = 1, max = 256))
         }
 
         return SdkClient.request<NeonFunctionResponse>(
@@ -175,7 +203,7 @@ object Functions {
                 body = SdkClient.bodyMap("name" to name),
                 operationId = "updateFunctions",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -192,18 +220,21 @@ object Functions {
         projectId: String,
         branchId: String,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
         return deleteFunctionsWithRawResponse(clientConfig, projectId, branchId, slug, options).data
     }
 
-    /** [deleteFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteFunctions], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun deleteFunctionsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         slug: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -221,35 +252,35 @@ object Functions {
                 operationId = "deleteFunctions",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Creates a deployment for a function on a branch. Supply at least one of `zip`, `environment`, or `runtime`;
-     * omitted fields inherit the function's latest version. The first deployment must include `zip`, and the newest
-     * deployment becomes active.
+     * Creates a deployment for a function on a branch. Supply at least one of `zip`, `environment`,
+     * or `runtime`; omitted fields inherit the function's latest version. The first deployment must
+     * include `zip`, and the newest deployment becomes active.
      *
-     * Creates a deployment for the function. Supply any subset of zip, environment, and runtime; omitted fields inherit
-     * the function's latest version. At least one field must be supplied. The first deployment of a function must
-     * include zip. The newest deployment becomes active. **Note**: This endpoint is currently in Beta.
+     * Creates a deployment for the function. Supply any subset of zip, environment, and runtime;
+     * omitted fields inherit the function's latest version. At least one field must be supplied.
+     * The first deployment of a function must include zip. The newest deployment becomes active.
+     * **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
      * @param slug The function slug
-     * @param zip Optional ZIP archive of the function source code. Omit to reuse the
-     *   latest version's bundle (a config-only change). Required for the first
-     *   deployment of a function. Place `index.mjs` or `index.js` at the archive root,
-     *   without a containing directory. If both exist, `index.mjs` is loaded. Export a
-     *   request handler function or an object with a `fetch` method. Use `export
-     *   default` for ESM or `module.exports` for CommonJS; prefer `index.mjs` for ESM.
-     *   Upload JavaScript ready to run…
-     * @param environment Optional JSON object (a string-to-string map) of
-     *   environment variables for the deployment, e.g. {"KEY":"VALUE"}. Carried as a
-     *   JSON-encoded string because multipart form data does not support typed object
-     *   parts. Values are write-only: they are encrypted at rest, and responses carry
-     *   only the variable names (the `environment` array), never the values.
+     * @param zip Optional ZIP archive of the function source code. Omit to reuse the latest
+     *   version's bundle (a config-only change). Required for the first deployment of a function.
+     *   Place `index.mjs` or `index.js` at the archive root, without a containing directory. If
+     *   both exist, `index.mjs` is loaded. Export a request handler function or an object with a
+     *   `fetch` method. Use `export default` for ESM or `module.exports` for CommonJS; prefer
+     *   `index.mjs` for ESM. Upload JavaScript ready to run…
+     * @param environment Optional JSON object (a string-to-string map) of environment variables for
+     *   the deployment, e.g. {"KEY":"VALUE"}. Carried as a JSON-encoded string because multipart
+     *   form data does not support typed object parts. Values are write-only: they are encrypted at
+     *   rest, and responses carry only the variable names (the `environment` array), never the
+     *   values.
      */
     fun createFunctionsDeployment(
         clientConfig: ClientConfig,
@@ -259,22 +290,24 @@ object Functions {
         zip: SdkClient.UploadFile? = null,
         runtime: FunctionDeployRequestRuntimeEnum? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonFunctionDeploymentResponse {
         return createFunctionsDeploymentWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            slug,
-            zip,
-            runtime,
-            environment,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                slug,
+                zip,
+                runtime,
+                environment,
+                options,
+            )
+            .data
     }
 
     /**
-     * [createFunctionsDeployment], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [createFunctionsDeployment], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun createFunctionsDeploymentWithRawResponse(
         clientConfig: ClientConfig,
@@ -284,7 +317,7 @@ object Functions {
         zip: SdkClient.UploadFile? = null,
         runtime: FunctionDeployRequestRuntimeEnum? = null,
         environment: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonFunctionDeploymentResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -299,24 +332,27 @@ object Functions {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/functions" +
                     "/${SdkClient.encodePathSegment(slug, name = "slug")}/deployments",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "zip" to SdkClient.omitIfNull(zip),
-                    "runtime" to SdkClient.omitIfNull(runtime),
-                    "environment" to SdkClient.omitIfNull(environment)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "zip" to SdkClient.omitIfNull(zip),
+                        "runtime" to SdkClient.omitIfNull(runtime),
+                        "environment" to SdkClient.omitIfNull(environment),
+                    ),
                 contentType = "multipart/form-data",
                 operationId = "createFunctionsDeployment",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Lists the complete project-bounded set of triggers visible on the branch, ordered by `trigger_id`. An inherited
-     * trigger keeps its project-wide ID and configuration, and is disabled on the child until explicitly enabled there.
-     * The supported trigger types are `schedule` and `storage_object_created`. A storage-object-created trigger watches
-     * one exact bucket and fires only after an object upload succeeds. **Note**: This endpoint is currently in Beta.
+     * Lists the complete project-bounded set of triggers visible on the branch, ordered by
+     * `trigger_id`. An inherited trigger keeps its project-wide ID and configuration, and is
+     * disabled on the child until explicitly enabled there. The supported trigger types are
+     * `schedule` and `storage_object_created`. A storage-object-created trigger watches one exact
+     * bucket and fires only after an object upload succeeds. **Note**: This endpoint is currently
+     * in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -325,17 +361,20 @@ object Functions {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggersListResponse {
         return listFunctionsTriggersWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listFunctionsTriggers], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listFunctionsTriggers], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun listFunctionsTriggersWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TriggersListResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -349,21 +388,23 @@ object Functions {
                 config = clientConfig,
                 operationId = "listFunctionsTriggers",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Creates a trigger for a function visible on a branch. Set `type` to `schedule` or `storage_object_created` and
-     * provide the matching configuration; schedule expressions use five numeric cron fields interpreted in UTC. The
-     * trigger name must be unique among triggers visible on the branch, including inherited triggers.
+     * Creates a trigger for a function visible on a branch. Set `type` to `schedule` or
+     * `storage_object_created` and provide the matching configuration; schedule expressions use
+     * five numeric cron fields interpreted in UTC. The trigger name must be unique among triggers
+     * visible on the branch, including inherited triggers.
      *
-     * Creates a trigger for a Function visible on the branch. The required `type` discriminator selects the
-     * trigger-specific configuration. The supported types are `schedule` and `storage_object_created`. A schedule
-     * trigger uses a numeric five-field cron expression interpreted in UTC. A storage-object-created trigger fires only
-     * after a successful upload to one exact bucket and may narrow matches to an object-key prefix. The name must be
-     * unique among triggers visible on the branch,…
+     * Creates a trigger for a Function visible on the branch. The required `type` discriminator
+     * selects the trigger-specific configuration. The supported types are `schedule` and
+     * `storage_object_created`. A schedule trigger uses a numeric five-field cron expression
+     * interpreted in UTC. A storage-object-created trigger fires only after a successful upload to
+     * one exact bucket and may narrow matches to an object-key prefix. The name must be unique
+     * among triggers visible on the branch,…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -373,18 +414,28 @@ object Functions {
         projectId: String,
         branchId: String,
         body: TriggerCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
-        return createFunctionsTriggerWithRawResponse(clientConfig, projectId, branchId, body, options).data
+        return createFunctionsTriggerWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [createFunctionsTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createFunctionsTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun createFunctionsTriggerWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         body: TriggerCreateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TriggerResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -399,7 +450,7 @@ object Functions {
                 body = body,
                 operationId = "createFunctionsTrigger",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -417,24 +468,38 @@ object Functions {
         projectId: String,
         branchId: String,
         triggerId: TriggerID,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
-        return getFunctionsTriggerWithRawResponse(clientConfig, projectId, branchId, triggerId, options).data
+        return getFunctionsTriggerWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                triggerId,
+                options,
+            )
+            .data
     }
 
-    /** [getFunctionsTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getFunctionsTrigger], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun getFunctionsTriggerWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         triggerId: TriggerID,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TriggerResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("trigger_id", triggerId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "trigger_id",
+            triggerId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
         Validation.validatePattern("trigger_id", triggerId, "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,127}$")
 
         return SdkClient.request<TriggerResponse>(
@@ -446,22 +511,24 @@ object Functions {
                 config = clientConfig,
                 operationId = "getFunctionsTrigger",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Updates a branch trigger using a partial configuration. Set `type` to the existing trigger kind and provide at
-     * least one other field to change; supported kinds are `schedule` and `storage_object_created`. Editing an
-     * inherited trigger creates a child-local shadow that remains disabled unless you explicitly enable it; disabling a
-     * trigger does not cancel occurrences already committed for delivery.
+     * Updates a branch trigger using a partial configuration. Set `type` to the existing trigger
+     * kind and provide at least one other field to change; supported kinds are `schedule` and
+     * `storage_object_created`. Editing an inherited trigger creates a child-local shadow that
+     * remains disabled unless you explicitly enable it; disabling a trigger does not cancel
+     * occurrences already committed for delivery.
      *
-     * Applies a partial update. The required `type` discriminator must identify the existing trigger kind. The
-     * supported types are `schedule` and `storage_object_created`. Editing an inherited trigger creates a child-local
-     * shadow with the same `trigger_id`; it remains disabled unless this request explicitly enables it. For a schedule
-     * trigger, updating the schedule or enabled state increments `version` and recomputes `next_run_at`. Disabling
-     * stops future scheduling but does not…
+     * Applies a partial update. The required `type` discriminator must identify the existing
+     * trigger kind. The supported types are `schedule` and `storage_object_created`. Editing an
+     * inherited trigger creates a child-local shadow with the same `trigger_id`; it remains
+     * disabled unless this request explicitly enables it. For a schedule trigger, updating the
+     * schedule or enabled state increments `version` and recomputes `next_run_at`. Disabling stops
+     * future scheduling but does not…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -473,25 +540,40 @@ object Functions {
         branchId: String,
         triggerId: TriggerID,
         body: TriggerUpdateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): TriggerResponse {
-        return updateFunctionTriggerWithRawResponse(clientConfig, projectId, branchId, triggerId, body, options).data
+        return updateFunctionTriggerWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                triggerId,
+                body,
+                options,
+            )
+            .data
     }
 
-    /** [updateFunctionTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [updateFunctionTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun updateFunctionTriggerWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         triggerId: TriggerID,
         body: TriggerUpdateRequest,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<TriggerResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("trigger_id", triggerId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "trigger_id",
+            triggerId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
         Validation.validatePattern("trigger_id", triggerId, "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,127}$")
 
         return SdkClient.request<TriggerResponse>(
@@ -504,16 +586,16 @@ object Functions {
                 body = body,
                 operationId = "updateFunctionTrigger",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Deletes a branch-local trigger or writes a branch-local tombstone for an inherited trigger so it does not
-     * reappear. Deletion stops future scheduling or storage-event matching but does not cancel invocations already
-     * committed for delivery. The supported trigger types are `schedule` and `storage_object_created`. **Note**: This
-     * endpoint is currently in Beta.
+     * Deletes a branch-local trigger or writes a branch-local tombstone for an inherited trigger so
+     * it does not reappear. Deletion stops future scheduling or storage-event matching but does not
+     * cancel invocations already committed for delivery. The supported trigger types are `schedule`
+     * and `storage_object_created`. **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -524,24 +606,38 @@ object Functions {
         projectId: String,
         branchId: String,
         triggerId: TriggerID,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteFunctionsTriggerWithRawResponse(clientConfig, projectId, branchId, triggerId, options).data
+        return deleteFunctionsTriggerWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                triggerId,
+                options,
+            )
+            .data
     }
 
-    /** [deleteFunctionsTrigger], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [deleteFunctionsTrigger], returning the [SdkResponse] envelope: status code, headers, request
+     * ID and latency.
+     */
     fun deleteFunctionsTriggerWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         triggerId: TriggerID,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
         Validation.validatePattern("branch_id", branchId, "^[a-z0-9-]{1,60}$")
 
-        Validation.validateLength("trigger_id", triggerId, Validation.LengthOpts(min = 1, max = 128))
+        Validation.validateLength(
+            "trigger_id",
+            triggerId,
+            Validation.LengthOpts(min = 1, max = 128),
+        )
         Validation.validatePattern("trigger_id", triggerId, "^[A-Za-z0-9][A-Za-z0-9_.\\-]{0,127}$")
 
         return SdkClient.request<Unit>(
@@ -554,30 +650,29 @@ object Functions {
                 operationId = "deleteFunctionsTrigger",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points it at a target
-     * entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type: function` is supported (an unsupported
-     * type is rejected with `400`), where `entity_id` is the function slug and the function must already exist on the
-     * branch (else `404`). The response includes the `cname_target` the customer must point their domain at with a
-     * CNAME record; the domain goes live…
+     * Registers a customer-owned domain (for example `dashboard.acme.com`) on the branch and points
+     * it at a target entity, chosen by `entity_type` + `entity_id`. In v1 only `entity_type:
+     * function` is supported (an unsupported type is rejected with `400`), where `entity_id` is the
+     * function slug and the function must already exist on the branch (else `404`). The response
+     * includes the `cname_target` the customer must point their domain at with a CNAME record; the
+     * domain goes live…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param domain The custom domain to register (for example
-     *   `dashboard.acme.com`). Case-insensitive; normalized to lowercase (a trailing
-     *   root dot is stripped, so the 254-char bound admits a fully-qualified name
-     *   whose normalized form is 253 chars). Neon-managed and internal hostnames are
-     *   rejected.
-     * @param entityType The kind of branch entity to point the domain at. v1
-     *   supports only `function`; any other value is rejected with
-     *   `invalid_entity_type`.
-     * @param entityId The target entity's identifier within the branch. For
-     *   `function` this is the function slug (which must already exist on the branch).
+     * @param domain The custom domain to register (for example `dashboard.acme.com`).
+     *   Case-insensitive; normalized to lowercase (a trailing root dot is stripped, so the 254-char
+     *   bound admits a fully-qualified name whose normalized form is 253 chars). Neon-managed and
+     *   internal hostnames are rejected.
+     * @param entityType The kind of branch entity to point the domain at. v1 supports only
+     *   `function`; any other value is rejected with `invalid_entity_type`.
+     * @param entityId The target entity's identifier within the branch. For `function` this is the
+     *   function slug (which must already exist on the branch).
      */
     fun registerFunctionsCustomDomain(
         clientConfig: ClientConfig,
@@ -586,22 +681,23 @@ object Functions {
         domain: String,
         entityType: String,
         entityId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CustomDomain {
         return registerFunctionsCustomDomainWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            domain,
-            entityType,
-            entityId,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                domain,
+                entityType,
+                entityId,
+                options,
+            )
+            .data
     }
 
     /**
-     * [registerFunctionsCustomDomain], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [registerFunctionsCustomDomain], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun registerFunctionsCustomDomainWithRawResponse(
         clientConfig: ClientConfig,
@@ -610,7 +706,7 @@ object Functions {
         domain: String,
         entityType: String,
         entityId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CustomDomain> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -618,7 +714,11 @@ object Functions {
 
         Validation.validateLength("domain", domain, Validation.LengthOpts(min = 3, max = 254))
 
-        Validation.validateLength("entity_type", entityType, Validation.LengthOpts(min = 1, max = 32))
+        Validation.validateLength(
+            "entity_type",
+            entityType,
+            Validation.LengthOpts(min = 1, max = 32),
+        )
 
         Validation.validateLength("entity_id", entityId, Validation.LengthOpts(min = 1, max = 255))
 
@@ -629,25 +729,28 @@ object Functions {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}" +
                     "/custom-domains",
                 config = clientConfig,
-                body = SdkClient.bodyMap("domain" to domain, "entity_type" to entityType, "entity_id" to entityId),
+                body =
+                    SdkClient.bodyMap(
+                        "domain" to domain,
+                        "entity_type" to entityType,
+                        "entity_id" to entityId,
+                    ),
                 operationId = "registerFunctionsCustomDomain",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Lists all custom domains registered on the branch, across every target entity. **Note**: This endpoint is
-     * currently in Beta.
+     * Lists all custom domains registered on the branch, across every target entity. **Note**: This
+     * endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param cursor A cursor to use in pagination. A cursor defines your place in
-     *   the data list. Include `response.pagination.next` in subsequent API calls to
-     *   fetch next page of the list.
-     * @param limit Specify a value from 1 to 1000 to limit number of domains in the
-     *   response
+     * @param cursor A cursor to use in pagination. A cursor defines your place in the data list.
+     *   Include `response.pagination.next` in subsequent API calls to fetch next page of the list.
+     * @param limit Specify a value from 1 to 1000 to limit number of domains in the response
      */
     fun listFunctionsCustomDomains(
         clientConfig: ClientConfig,
@@ -655,13 +758,22 @@ object Functions {
         branchId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListFunctionsCustomDomainsResponse {
-        return listFunctionsCustomDomainsWithRawResponse(clientConfig, projectId, branchId, cursor, limit, options).data
+        return listFunctionsCustomDomainsWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                cursor,
+                limit,
+                options,
+            )
+            .data
     }
 
     /**
-     * [listFunctionsCustomDomains], returning the [SdkResponse] envelope: status code, headers, request ID and latency.
+     * [listFunctionsCustomDomains], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun listFunctionsCustomDomainsWithRawResponse(
         clientConfig: ClientConfig,
@@ -669,7 +781,7 @@ object Functions {
         branchId: String,
         cursor: String? = null,
         limit: Long? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListFunctionsCustomDomainsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -686,17 +798,21 @@ object Functions {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}" +
                     "/custom-domains",
                 config = clientConfig,
-                query = mapOf("cursor" to SdkClient.queryValue(cursor), "limit" to SdkClient.queryValue(limit)),
+                query =
+                    mapOf(
+                        "cursor" to SdkClient.queryValue(cursor),
+                        "limit" to SdkClient.queryValue(limit),
+                    ),
                 operationId = "listFunctionsCustomDomains",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Removes a custom domain registered on the branch and stops routing it. **Note**: This endpoint is currently in
-     * Beta.
+     * Removes a custom domain registered on the branch and stops routing it. **Note**: This
+     * endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -707,21 +823,28 @@ object Functions {
         projectId: String,
         branchId: String,
         domain: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return deleteFunctionsCustomDomainWithRawResponse(clientConfig, projectId, branchId, domain, options).data
+        return deleteFunctionsCustomDomainWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                domain,
+                options,
+            )
+            .data
     }
 
     /**
-     * [deleteFunctionsCustomDomain], returning the [SdkResponse] envelope: status code, headers, request ID and
-     * latency.
+     * [deleteFunctionsCustomDomain], returning the [SdkResponse] envelope: status code, headers,
+     * request ID and latency.
      */
     fun deleteFunctionsCustomDomainWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         domain: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -740,9 +863,8 @@ object Functions {
                 operationId = "deleteFunctionsCustomDomain",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
-
 }

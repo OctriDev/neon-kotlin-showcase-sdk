@@ -8,16 +8,17 @@ import dev.octri.showcase.neon.SdkResource
 data class ListOperationResponse(
     val operations: List<Operation>,
     /**
-     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example, an ID or timestamp),
-     * so pass it back unchanged.
+     * Cursor-based pagination. The `cursor` value reflects the endpoint's sort field (for example,
+     * an ID or timestamp), so pass it back unchanged.
      */
-    val pagination: Pagination? = null
+    val pagination: Pagination? = null,
 ) : SdkResource()
 
 data class OperationResponse(
     /**
-     * An asynchronous action Neon performs on your resources (for example, starting a compute or creating a branch).
-     * Fields such as `action`, `status`, and `total_duration_ms` describe the operation and its progress.
+     * An asynchronous action Neon performs on your resources (for example, starting a compute or
+     * creating a branch). Fields such as `action`, `status`, and `total_duration_ms` describe the
+     * operation and its progress.
      */
     val operation: Operation
 ) : SdkResource()

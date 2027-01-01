@@ -6,8 +6,6 @@ package dev.octri.showcase.neon.models
 import dev.octri.showcase.neon.SdkResource
 
 data class ListNeonAuthOauthProvidersResponse(
-    /**
-     * OAuth providers configured for Neon Auth on the project.
-     */
+    /** OAuth providers configured for Neon Auth on the project. */
     val providers: List<NeonAuthOauthProvider>
 ) : SdkResource()

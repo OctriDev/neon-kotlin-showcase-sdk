@@ -15,8 +15,8 @@ import dev.octri.showcase.neon.models.NeonAuthSupportedAuthProvider
 
 internal object AuthGetAuthOperation {
     /**
-     * Retrieves the Neon Auth integration details for the specified branch, including the auth provider type and
-     * integration status.
+     * Retrieves the Neon Auth integration details for the specified branch, including the auth
+     * provider type and integration status.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -25,17 +25,20 @@ internal object AuthGetAuthOperation {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthIntegration {
         return getAuthWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [getAuth], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [getAuth], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun getAuthWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthIntegration> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -49,7 +52,7 @@ internal object AuthGetAuthOperation {
                 config = clientConfig,
                 operationId = "getAuth",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -57,18 +60,18 @@ internal object AuthGetAuthOperation {
 
 internal object AuthCreateAuthOperation {
     /**
-     * Enables Neon Auth for the specified branch by connecting it to an authentication provider. Creating the
-     * integration provisions the `neon_auth` schema in the branch database, which stores user identity data
-     * synchronized from the provider.
+     * Enables Neon Auth for the specified branch by connecting it to an authentication provider.
+     * Creating the integration provisions the `neon_auth` schema in the branch database, which
+     * stores user identity data synchronized from the provider.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param authProvider Authentication provider integrated with this Neon Auth
-     *   configuration. `better_auth` integrates with Better Auth (the current,
-     *   recommended provider). `stack` integrates with Stack Auth (deprecated). `mock`
-     *   is a simulated provider for local development and testing only.
-     * @param databaseName Name of the database to enable Neon Auth on. When omitted,
-     *   the integration uses the project's default database.
+     * @param authProvider Authentication provider integrated with this Neon Auth configuration.
+     *   `better_auth` integrates with Better Auth (the current, recommended provider). `stack`
+     *   integrates with Stack Auth (deprecated). `mock` is a simulated provider for local
+     *   development and testing only.
+     * @param databaseName Name of the database to enable Neon Auth on. When omitted, the
+     *   integration uses the project's default database.
      */
     fun createAuth(
         clientConfig: ClientConfig,
@@ -76,19 +79,30 @@ internal object AuthCreateAuthOperation {
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         databaseName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): NeonAuthCreateIntegrationResponse {
-        return createAuthWithRawResponse(clientConfig, projectId, branchId, authProvider, databaseName, options).data
+        return createAuthWithRawResponse(
+                clientConfig,
+                projectId,
+                branchId,
+                authProvider,
+                databaseName,
+                options,
+            )
+            .data
     }
 
-    /** [createAuth], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createAuth], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun createAuthWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         authProvider: NeonAuthSupportedAuthProvider,
         databaseName: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<NeonAuthCreateIntegrationResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -100,13 +114,14 @@ internal object AuthCreateAuthOperation {
                 "/projects/${SdkClient.encodePathSegment(projectId, name = "project_id")}" +
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}/auth",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "auth_provider" to authProvider,
-                    "database_name" to SdkClient.omitIfNull(databaseName)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "auth_provider" to authProvider,
+                        "database_name" to SdkClient.omitIfNull(databaseName),
+                    ),
                 operationId = "createAuth",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -114,10 +129,10 @@ internal object AuthCreateAuthOperation {
 
 internal object AuthDisableAuthOperation {
     /**
-     * Disables the Neon Auth integration for the specified branch, removing the connection to the authentication
-     * provider. If `delete_data` is `true`, also deletes the `neon_auth` schema and all associated tables from the
-     * branch database. The integration can be re-enabled by calling `POST
-     * /projects/{project_id}/branches/{branch_id}/auth`.
+     * Disables the Neon Auth integration for the specified branch, removing the connection to the
+     * authentication provider. If `delete_data` is `true`, also deletes the `neon_auth` schema and
+     * all associated tables from the branch database. The integration can be re-enabled by calling
+     * `POST /projects/{project_id}/branches/{branch_id}/auth`.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -128,18 +143,22 @@ internal object AuthDisableAuthOperation {
         projectId: String,
         branchId: String,
         deleteData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return disableAuthWithRawResponse(clientConfig, projectId, branchId, deleteData, options).data
+        return disableAuthWithRawResponse(clientConfig, projectId, branchId, deleteData, options)
+            .data
     }
 
-    /** [disableAuth], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [disableAuth], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun disableAuthWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         deleteData: Boolean? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -155,7 +174,7 @@ internal object AuthDisableAuthOperation {
                 operationId = "disableAuth",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }

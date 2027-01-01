@@ -19,20 +19,21 @@ import dev.octri.showcase.neon.models.RotateCredentialResponse
 object Credentials {
 
     /**
-     * Creates a scoped service credential for a specified project branch. Provide `scopes` and `principal_type` to
-     * define the credential's capabilities and principal. The endpoint is in beta, and returns `api_token` and
-     * `s3_secret_access_key` only once; they are not stored server-side.
+     * Creates a scoped service credential for a specified project branch. Provide `scopes` and
+     * `principal_type` to define the credential's capabilities and principal. The endpoint is in
+     * beta, and returns `api_token` and `s3_secret_access_key` only once; they are not stored
+     * server-side.
      *
-     * Issues a new scoped service credential anchored to the specified branch. The response carries `api_token` and
-     * `s3_secret_access_key` exactly once — they are not stored server-side. **Note**: This endpoint is currently in
-     * Beta.
+     * Issues a new scoped service credential anchored to the specified branch. The response carries
+     * `api_token` and `s3_secret_access_key` exactly once — they are not stored server-side.
+     * **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
-     * @param principalType Principal type for the credential. Only `user` is
-     *   customer-managed and accepted here. `function` and `system` credentials are
-     *   platform-internal (e.g. function-serve auto-mint, presign signer) and are
-     *   never issued through the customer-facing API.
+     * @param principalType Principal type for the credential. Only `user` is customer-managed and
+     *   accepted here. `function` and `system` credentials are platform-internal (e.g.
+     *   function-serve auto-mint, presign signer) and are never issued through the customer-facing
+     *   API.
      * @param name Free-form customer label for the credential.
      */
     fun createCredential(
@@ -42,20 +43,24 @@ object Credentials {
         scopes: List<CredentialScope>,
         principalType: CreateCredentialRequestPrincipalTypeEnum,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CreateCredentialResponse {
         return createCredentialWithRawResponse(
-            clientConfig,
-            projectId,
-            branchId,
-            scopes,
-            principalType,
-            name,
-            options
-        ).data
+                clientConfig,
+                projectId,
+                branchId,
+                scopes,
+                principalType,
+                name,
+                options,
+            )
+            .data
     }
 
-    /** [createCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [createCredential], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun createCredentialWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
@@ -63,7 +68,7 @@ object Credentials {
         scopes: List<CredentialScope>,
         principalType: CreateCredentialRequestPrincipalTypeEnum,
         name: String? = null,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CreateCredentialResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -82,21 +87,22 @@ object Credentials {
                     "/branches/${SdkClient.encodePathSegment(branchId, name = "branch_id")}" +
                     "/credentials",
                 config = clientConfig,
-                body = SdkClient.bodyMap(
-                    "scopes" to scopes,
-                    "principal_type" to principalType,
-                    "name" to SdkClient.omitIfNull(name)
-                ),
+                body =
+                    SdkClient.bodyMap(
+                        "scopes" to scopes,
+                        "principal_type" to principalType,
+                        "name" to SdkClient.omitIfNull(name),
+                    ),
                 operationId = "createCredential",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Returns metadata for customer-issued credentials on the branch. Secrets are never included. **Note**: This
-     * endpoint is currently in Beta.
+     * Returns metadata for customer-issued credentials on the branch. Secrets are never included.
+     * **Note**: This endpoint is currently in Beta.
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -105,17 +111,20 @@ object Credentials {
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): ListCredentialsResponse {
         return listCredentialsWithRawResponse(clientConfig, projectId, branchId, options).data
     }
 
-    /** [listCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [listCredentials], returning the [SdkResponse] envelope: status code, headers, request ID and
+     * latency.
+     */
     fun listCredentialsWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<ListCredentialsResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -130,7 +139,7 @@ object Credentials {
                 config = clientConfig,
                 operationId = "listCredentials",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
@@ -147,18 +156,22 @@ object Credentials {
         projectId: String,
         branchId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): Unit {
-        return revokeCredentialWithRawResponse(clientConfig, projectId, branchId, tokenId, options).data
+        return revokeCredentialWithRawResponse(clientConfig, projectId, branchId, tokenId, options)
+            .data
     }
 
-    /** [revokeCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revokeCredential], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun revokeCredentialWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<Unit> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -174,17 +187,19 @@ object Credentials {
                 operationId = "revokeCredential",
                 decoder = SdkClient.ResponseDecoder.EMPTY,
                 options = options,
-                errors = mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java)
+                errors =
+                    mapOf("404" to GeneralError::class.java, "default" to GeneralError::class.java),
             )
         )
     }
 
     /**
-     * Returns the live `api_token` and `s3_secret_access_key` of an existing credential, so a credential whose issuance
-     * response was lost can be recovered without minting a new one. This is a POST with an explicit `/reveal` verb so
-     * the secrets never ride a GET, where they would land in access logs, browser history and proxy caches. Revoked and
-     * expired credentials return 404, as does a `token_id` that does not belong to this project. A credential issued
-     * before secret retrieval was…
+     * Returns the live `api_token` and `s3_secret_access_key` of an existing credential, so a
+     * credential whose issuance response was lost can be recovered without minting a new one. This
+     * is a POST with an explicit `/reveal` verb so the secrets never ride a GET, where they would
+     * land in access logs, browser history and proxy caches. Revoked and expired credentials return
+     * 404, as does a `token_id` that does not belong to this project. A credential issued before
+     * secret retrieval was…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -195,18 +210,22 @@ object Credentials {
         projectId: String,
         branchId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): CredentialSecret {
-        return revealCredentialWithRawResponse(clientConfig, projectId, branchId, tokenId, options).data
+        return revealCredentialWithRawResponse(clientConfig, projectId, branchId, tokenId, options)
+            .data
     }
 
-    /** [revealCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [revealCredential], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun revealCredentialWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<CredentialSecret> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -221,21 +240,23 @@ object Credentials {
                 config = clientConfig,
                 operationId = "revealCredential",
                 options = options,
-                errors = mapOf(
-                    "404" to GeneralError::class.java,
-                    "409" to GeneralError::class.java,
-                    "default" to GeneralError::class.java
-                )
+                errors =
+                    mapOf(
+                        "404" to GeneralError::class.java,
+                        "409" to GeneralError::class.java,
+                        "default" to GeneralError::class.java,
+                    ),
             )
         )
     }
 
     /**
-     * Replaces the secret material on an existing scoped credential in place. `token_id` is preserved — it is the
-     * `AWS_ACCESS_KEY_ID` for S3-compatible clients, so the access key id your application already holds keeps working
-     * and only the secret changes. This is the analog of resetting a Postgres password, not of issuing a second
-     * credential. The response carries the new `api_token` and `s3_secret_access_key` exactly once. Rotation is **not**
-     * idempotent: retrying after an…
+     * Replaces the secret material on an existing scoped credential in place. `token_id` is
+     * preserved — it is the `AWS_ACCESS_KEY_ID` for S3-compatible clients, so the access key id
+     * your application already holds keeps working and only the secret changes. This is the analog
+     * of resetting a Postgres password, not of issuing a second credential. The response carries
+     * the new `api_token` and `s3_secret_access_key` exactly once. Rotation is **not** idempotent:
+     * retrying after an…
      *
      * @param projectId The Neon project ID
      * @param branchId The Neon branch ID
@@ -246,18 +267,22 @@ object Credentials {
         projectId: String,
         branchId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): RotateCredentialResponse {
-        return rotateCredentialWithRawResponse(clientConfig, projectId, branchId, tokenId, options).data
+        return rotateCredentialWithRawResponse(clientConfig, projectId, branchId, tokenId, options)
+            .data
     }
 
-    /** [rotateCredential], returning the [SdkResponse] envelope: status code, headers, request ID and latency. */
+    /**
+     * [rotateCredential], returning the [SdkResponse] envelope: status code, headers, request ID
+     * and latency.
+     */
     fun rotateCredentialWithRawResponse(
         clientConfig: ClientConfig,
         projectId: String,
         branchId: String,
         tokenId: String,
-        options: RequestOptions? = null
+        options: RequestOptions? = null,
     ): SdkResponse<RotateCredentialResponse> {
         Validation.validatePattern("project_id", projectId, "^[a-z0-9-]{1,60}$")
 
@@ -272,9 +297,8 @@ object Credentials {
                 config = clientConfig,
                 operationId = "rotateCredential",
                 options = options,
-                errors = mapOf("default" to GeneralError::class.java)
+                errors = mapOf("default" to GeneralError::class.java),
             )
         )
     }
-
 }

@@ -7,9 +7,7 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class Realtime(
-    /**
-     * Whether Realtime is enabled for the branch.
-     */
+    /** Whether Realtime is enabled for the branch. */
     val enabled: Boolean,
     /**
      * Whether a provisioning, settings, rotation or deprovisioning change is still being applied.
@@ -17,17 +15,18 @@ data class Realtime(
     val pending: Boolean,
     @JsonProperty("invocation_url") val invocationUrl: String? = null,
     val revision: Int? = null,
-    @JsonProperty("allowed_origins") val allowedOrigins: List<String>? = null
+    @JsonProperty("allowed_origins") val allowedOrigins: List<String>? = null,
 ) : SdkResource()
 
 data class RealtimeSecret(
     /**
-     * The key the application backend issues Realtime tokens with, `nrt_live_1` followed by the unpadded base64url
-     * 32-byte AES-256-GCM key.
+     * The key the application backend issues Realtime tokens with, `nrt_live_1` followed by the
+     * unpadded base64url 32-byte AES-256-GCM key.
      */
     val secret: String,
     /**
-     * Whether a change is still being applied. After a rotation, the secret changes when this becomes false.
+     * Whether a change is still being applied. After a rotation, the secret changes when this
+     * becomes false.
      */
-    val pending: Boolean
+    val pending: Boolean,
 ) : SdkResource()

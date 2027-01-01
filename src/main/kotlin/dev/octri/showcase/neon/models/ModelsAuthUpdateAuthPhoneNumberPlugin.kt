@@ -7,12 +7,8 @@ import com.fasterxml.jackson.annotation.JsonProperty
 import dev.octri.showcase.neon.SdkResource
 
 data class NeonAuthPhoneNumberConfigUpdate(
-    /**
-     * Whether the phone number plugin is enabled.
-     */
+    /** Whether the phone number plugin is enabled. */
     val enabled: Boolean? = null,
-    /**
-     * Time in seconds before the OTP expires
-     */
-    @JsonProperty("otp_expires_in") val otpExpiresIn: Long? = null
+    /** Time in seconds before the OTP expires */
+    @JsonProperty("otp_expires_in") val otpExpiresIn: Long? = null,
 ) : SdkResource()
